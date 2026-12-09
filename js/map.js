@@ -705,7 +705,10 @@
       maxNativeZoom: NATIVE_MAX,
       bounds: tileLayerBounds(preset),
       noWrap: true,
-      keepBuffer: 2
+      keepBuffer: 2,
+      // 瓦片集边缘存在缺图（如 twt672/10/6_-1.png），缺图位置用 1x1 透明像素兜底，
+      // 避免控制台里出现成片的 404，也不影响地图其余渲染
+      errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
     }).addTo(leafletMap);
     window._tileLayer = tileLayer;
 

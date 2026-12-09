@@ -7,6 +7,10 @@ const storyMedian = values => {
 };
 const storyFmtK = value => {
   if (!storyIsNumber(value)) return '—';
+  // 单位为「千条」：真实非零但不足 1k 的值若按一位小数取整会显示成「0k」，
+  // 与真实 0 值混淆（例如 15 条会显示 0k）。此处直接给出条数，精确不估算。
+  if (value > 0 && value < 1) return `${Math.round(value * 1000)} 条`;
+  if (value === 0) return '0 条';
   const fixed = value.toFixed(1);
   return `${fixed.endsWith('.0') ? fixed.slice(0, -2) : fixed}k`;
 };
@@ -526,14 +530,14 @@ function renderVersionHotspots() {
     const isHot = pct !== null && pct >= 90;
     const color = rColor(t.region);
 
-    return `<div style="border-left:3px solid ${color};background:var(--surface-elevated);border-radius:8px;padding:16px 18px;margin-bottom:12px;">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px;">
-        <div>
+    return `<div style="border-left:3px solid ${color};background:var(--surface-elevated);border-radius:8px;padding:16px 18px;margin-bottom:12px;min-width:0;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px;min-width:0;">
+        <div style="min-width:0;">
           <span style="display:inline-block;background:${color};color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600;">v${v}</span>
           <strong style="margin-left:8px;font-size:15px;">${t.name}</strong>
           ${isHot ? '<span style="margin-left:6px;font-size:11px;color:var(--chart-5);font-weight:600;"><img src="assets/img/deco/UI_ItemIcon_105.png" style="width:11px;height:11px;vertical-align:-1px;"/> 评论前 10%</span>' : ''}
         </div>
-        <div style="text-align:right;flex-shrink:0;">
+        <div style="text-align:right;flex:0 1 auto;min-width:0;max-width:46%;">
           <div style="font-size:18px;font-weight:700;color:${color};">
             <img src="assets/img/items/UI_ItemIcon_112001.png" style="width:14px;height:14px;vertical-align:-2px;margin-right:2px;" onerror="this.style.display='none'" title="来源：music.163.com 网易云单曲评论数（真实）"/>
             ${fmt(t.neteaseCmt)}

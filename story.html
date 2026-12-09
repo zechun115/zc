@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="css/optimize.css?v=20261108g">
 <link rel="stylesheet" href="css/page-hero.css?v=20261108g">
 <link rel="stylesheet" href="css/ui-polish.css?v=20261210l">
-<link rel="stylesheet" href="css/reading.css?v=20261210b">
+<link rel="stylesheet" href="css/reading.css?v=20261210c">
 <!-- 页面预加载：优化导航切换体验 -->
 <link rel="prefetch" href="index.html">
 <link rel="prefetch" href="character.html">
@@ -93,8 +93,10 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
   <div class="card">
     <h3>各版本剧情曲当前评论快照 <span class="method-tag">版本聚合比较</span></h3>
     <p class="subtitle">先在每个版本内取“有有效评论数”的剧情曲，再计算该版本评论中位数；柱上标注有效 n。所有指标来自同一次采集快照，因此这不是版本上线后的时间演化，也不能据此判断热度升降。</p>
-    <svg id="versionTrendSvg" viewBox="0 0 720 320" style="width:100%;height:auto;"></svg>
-    <div id="versionTrendLegend" style="display:flex;gap:16px;margin-top:8px;font-size:12px;"></div>
+    <div class="chart-scroll">
+      <svg id="versionTrendSvg" viewBox="0 0 720 320" style="width:100%;height:auto;min-width:640px;display:block;"></svg>
+    </div>
+    <div id="versionTrendLegend" style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:8px;font-size:12px;"></div>
   </div>
 
   <!-- 版本热点解读 -->
@@ -182,7 +184,7 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
 <script src="js/data.js?v=20261116"></script>
 <script src="js/avatar-map.js?v=20261108g"></script>
 <script src="js/nav.js?v=20261108g"></script>
-<script src="js/story.js?v=20261210"></script>
+<script src="js/story.js?v=20261210b"></script>
 <script src="js/page-hero.js?v=20261108g"></script>
 <script src="js/optimize.js?v=20261109b"></script>
 </body>

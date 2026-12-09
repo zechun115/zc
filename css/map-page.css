@@ -484,7 +484,8 @@
 }
 .data-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  /* 首页 KPI 共 7 张卡：列宽下限取 180px 才能在 1400px 容器内排成一行，避免第 7 张单独换行 */
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 18px;
   max-width: 1400px;
   margin: 0 auto;

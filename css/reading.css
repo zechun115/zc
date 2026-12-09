@@ -344,3 +344,20 @@ th { font-weight: 650; letter-spacing: 0.3px; }
 @media (prefers-reduced-motion: reduce) {
   .card, .rank-item, .chip, .nav-tab { transition: none; }
 }
+
+/* ==================== 图表窄屏横向滚动容器 ==================== */
+/* SVG 用 viewBox 等比缩放时，11px 轴标签在手机上会被缩到 5px 不可读；
+   窄屏下改为保持最小可读宽度、容器内部横向滚动，页面本身不产生横向溢出 */
+.chart-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 2px;
+}
+.chart-scroll::-webkit-scrollbar { height: 8px; }
+.chart-scroll::-webkit-scrollbar-thumb {
+  background: rgba(201, 162, 39, 0.35);
+  border-radius: 4px;
+}
+.chart-scroll::-webkit-scrollbar-track { background: transparent; }

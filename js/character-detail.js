@@ -483,7 +483,7 @@ function renderCharacterDetail(char) {
     <div class="card">
       <h3>${ic('assets/img/items/UI_ItemIcon_112002.png', 18, 18)}${region?.name}地区推荐音乐</h3>
       <p class="subtitle">按该地区综合热度排序的人工精选样本；这不是该角色专属曲目，也不代表该地区全部官方专辑的完整统计</p>
-      <div style="display:grid;gap:8px;">
+      <div style="display:grid;gap:8px;min-width:0;">
         ${(() => {
           const albumRegionTracks = typeof getTracksByRegion === 'function' ? getTracksByRegion(char.region) : [];
           const combinedTracks = albumRegionTracks.length > 0 
@@ -492,7 +492,7 @@ function renderCharacterDetail(char) {
           return combinedTracks.map(t => {
             const isAlbumData = !!(t.albumId || t.ncmId || t.trackName);
             return `
-            <div style="display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--border);border-radius:8px;transition:all 0.2s;">
+            <div style="display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--border);border-radius:8px;transition:all 0.2s;min-width:0;">
               <div style="width:40px;height:40px;border-radius:6px;background:${color}22;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
                 <img src="assets/img/items/UI_ItemIcon_112001.png" onerror="this.style.display='none'" style="width:24px;height:24px;object-fit:contain;"/>
               </div>

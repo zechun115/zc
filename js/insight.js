@@ -158,7 +158,11 @@ function renderExecutiveSummary() {
   }
 
   if (lim) {
-    lim.innerHTML = `分析局限：① 播放、收藏、弹幕虽来自同一支视频，但属于不同互动行为，不能换算为同一用户行为；② B站曲目播放量取搜索最相关视频，同专辑曲目可能共用同一支视频；③ 数据为 2026 年 10 月单次快照（网易云红心数为 2026-11-07 客户端 UI 粗粒度标签：999+/1w+/10w+/100w+，&lt;1000 为精确值，统计取下限不估算精确值），无法据此推断长期趋势；④ 曲目样本仅覆盖有真实接口数据的作品（${census.length} 首 / 官方收录 1909 首），存在收录偏差。`;
+    // 曲目样本分母说明：官方专辑曲目总数 / 去重后入样数 / 另计入的剧情曲与地区 BGM 数，全部动态计算，避免出现「样本数大于官方总数」的误读
+    const albumTrackTotal = (typeof ALBUMS !== 'undefined' ? ALBUMS : []).reduce((s, a) => s + ((a.tracks || []).length), 0);
+    const albumCensusN = census.filter(t => t.album).length;
+    const extraCensusN = census.length - albumCensusN;
+    lim.innerHTML = `分析局限：① 播放、收藏、弹幕虽来自同一支视频，但属于不同互动行为，不能换算为同一用户行为；② B站曲目播放量取搜索最相关视频，同专辑曲目可能共用同一支视频；③ 数据为 2026 年 11 月单次快照（网易云红心数为 2026-11-07 客户端 UI 粗粒度标签：999+/1w+/10w+/100w+，&lt;1000 为精确值，统计取下限不估算精确值），无法据此推断长期趋势；④ 曲目样本按中文曲名去重后共 <strong>${census.length}</strong> 首：其中官方专辑收录 ${albumTrackTotal} 首、去重后 ${albumCensusN} 首，另有剧情曲与地区 BGM ${extraCensusN} 首；仅计有真实接口数据的作品，存在收录偏差。`;
   }
 }
 
@@ -241,7 +245,9 @@ function renderPlatformMatrix() {
   });
   const maxR = Math.max(...ratioList);
 
-  let html = `<div class="story-heatmap" style="display:grid;grid-template-columns:110px repeat(${platforms.length},1fr);gap:1px;background:var(--border);border-radius:12px;overflow:hidden;border:1.5px solid var(--border-gold);box-shadow:var(--shadow-sm);min-width:560px;">`;
+  // 移动端保护：矩阵列宽固定（110px + 各平台列），窄屏下整体横向滚动，
+  // 避免 min-width:560px 撑破页面或列被裁掉看不到
+  let html = `<div class="heatmap-scroll"><div class="story-heatmap" style="display:grid;grid-template-columns:110px repeat(${platforms.length},1fr);gap:1px;background:var(--border);border-radius:12px;overflow:hidden;border:1.5px solid var(--border-gold);box-shadow:var(--shadow-sm);min-width:560px;">`;
   // 表头
   html += `<div style="background:var(--surface-elevated);padding:12px 10px;font-size:12px;font-weight:600;text-align:center;color:var(--gold-light);border-bottom:2px solid var(--gold-dark);">地区\平台</div>`;
   pfmCfg.forEach(p => html += `<div style="background:var(--surface-elevated);padding:12px 8px;font-size:12px;font-weight:600;text-align:center;color:var(--gold-light);border-bottom:2px solid var(--gold-dark);border-left:1px solid rgba(201,162,39,0.15);" title="数据来源：${p.src}" class="matrix-header">
@@ -269,7 +275,7 @@ function renderPlatformMatrix() {
       html += `<div class="heatmap-cell heat-cell ${cls}" data-v="${inten}" style="display:flex;align-items:center;justify-content:center;border-top:1px solid rgba(201,162,39,0.08);font-weight:${inten > 60 ? 700 : 600};font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:0.5px;${inten > 60 ? 'color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.35);' : ''}">${display}</div>`;
     });
   });
-  html += '</div>';
+  html += '</div></div>';
   // 图例（与 story-heatmap 完全一致）
   html += `<div class="legend legend-bottom" style="margin-top:14px;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
     <span style="font-size:11px;color:var(--text-tertiary);margin-right:6px;">相对全角色最大值</span>

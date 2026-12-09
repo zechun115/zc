@@ -32,7 +32,7 @@ function getRegionSvgUrl(region) {
 function rankAvatarHtml(name, color, bgGradient) {
   const url = (typeof getLocalAvatarUrl === 'function') ? getLocalAvatarUrl(name) : '';
   if (url) {
-    return `<img src="${url}" alt="${name}" class="rank-avatar-img" style="border-color:${color}44;" onerror="this.style.display='none';var n=this.nextElementSibling;if(n){n.style.display='flex';}" />` +
+    return `<img src="${url}" alt="${name}" class="rank-avatar-img" loading="lazy" decoding="async" style="border-color:${color}44;" onerror="this.style.display='none';var n=this.nextElementSibling;if(n){n.style.display='flex';}" />` +
       `<div class="rank-avatar-placeholder" style="color:${color};background:${bgGradient};border-color:${color}44;display:none;">${name[0]}</div>`;
   }
   return `<div class="rank-avatar-placeholder" style="color:${color};background:${bgGradient};border-color:${color}44;">${name[0]}</div>`;
@@ -305,7 +305,7 @@ window.renderCharCard = function(c) {
     <div class="char-card-corner char-card-corner-br"></div>
     <div class="char-card-region-badge">${regionSvgUrl ? `<img src="${regionSvgUrl}" alt="${rName(c.region)}" class="region-badge-img" />` : ''}</div>
     <div class="char-card-img-container">
-      ${avatarUrl ? `<img src="${avatarUrl}" class="char-card-avatar-img" alt="${c.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />` : ''}
+      ${avatarUrl ? `<img src="${avatarUrl}" class="char-card-avatar-img" alt="${c.name}" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />` : ''}
       <div class="char-card-avatar-placeholder" style="color:${color};background:${bgGradient};${avatarUrl ? 'display:none;' : ''}">
         <span class="char-card-avatar-initials">${c.name[0]}</span>
         <div class="char-card-avatar-glow" style="box-shadow:0 0 20px ${color}44;"></div>

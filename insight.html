@@ -11,10 +11,10 @@
 <title>数据洞察 - 原神音乐热度数据</title>
 <link rel="stylesheet" href="css/style.css?v=20261110a">
 <link rel="stylesheet" href="css/optimize.css?v=20261108g">
-<link rel="stylesheet" href="css/insight.css?v=20261108g">
+<link rel="stylesheet" href="css/insight.css?v=20261210">
 <link rel="stylesheet" href="css/page-hero.css?v=20261108g">
 <link rel="stylesheet" href="css/ui-polish.css?v=20261210l">
-<link rel="stylesheet" href="css/reading.css?v=20261210b">
+<link rel="stylesheet" href="css/reading.css?v=20261210c">
 <!-- 页面预加载：优化导航切换体验 -->
 <link rel="prefetch" href="index.html">
 <link rel="prefetch" href="character.html">
@@ -234,7 +234,7 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
         <span class="ds-value">描述统计·相关分析·分组比较·异常值检测</span>
       </div>
     </div>
-    <div class="ds-note">方法说明：① 角色目录共 122 名，播放、收藏、弹幕联合分析使用三项均完整的 <span id="noteCharN">105</span> 名有效角色，指标缺失者排除且不按 0 计入；单指标或双指标分析按各自有效样本计算并标注 n；② 曲目级样本为 <span id="noteTrackN">1753</span> 首具备真实指标的官方曲目（按中文曲名去重），无真实来源不计入；③ B站曲目播放量取逐首搜索中「标题确实包含该曲名」的最相关视频（2026-11-11 全量严格复核，每条留存 bvid 与视频标题，不再取搜索前几条的最大播放数），反映「曲目相关视频热度」而非严格单曲播放或全站总播放；④ 所有数值为 2026 年 11 月单次快照（角色级 11-02、网易云评论 11-04、红心 11-07/11-11/11-16 分批实测、B站播放 11-11），不构成时间序列趋势推断。分组结果用于描述当前样本，不支持因果识别；跨平台指标不可相加或换算。</div>
+    <div class="ds-note">方法说明：① 角色目录共 122 名，播放、收藏、弹幕联合分析使用三项均完整的 <span id="noteCharN">105</span> 名有效角色，指标缺失者排除且不按 0 计入；单指标或双指标分析按各自有效样本计算并标注 n；② 曲目级样本为 <span id="noteTrackN">1929</span> 首具备真实指标的曲目（专辑曲、剧情曲、地区 BGM 按中文曲名去重后合计），无真实来源不计入；③ B站曲目播放量取逐首搜索中「标题确实包含该曲名」的最相关视频（2026-11-11 全量严格复核，每条留存 bvid 与视频标题，不再取搜索前几条的最大播放数），反映「曲目相关视频热度」而非严格单曲播放或全站总播放；④ 所有数值为 2026 年 11 月单次快照（角色级 11-02、网易云评论 11-04、红心 11-07/11-11/11-16 分批实测、B站播放 11-11），不构成时间序列趋势推断。分组结果用于描述当前样本，不支持因果识别；跨平台指标不可相加或换算。</div>
     <div class="ds-note" style="margin-top:8px;color:var(--text-quaternary);">© 米哈游版权所有 · 本项目仅供个人学习与非商业用途 · 游戏素材来源：原神官方互动地图 / enka.network</div>
   </div>
 
@@ -244,7 +244,7 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
 <script src="js/char-music.js?v=20261110a"></script>
 <script src="js/avatar-map.js?v=20261108g"></script>
 <script src="js/nav.js?v=20261108g"></script>
-<script src="js/insight.js?v=20261108g"></script>
+<script src="js/insight.js?v=20261210"></script>
 <script src="js/page-hero.js?v=20261108g"></script>
 <script src="js/optimize.js?v=20261109b"></script>
 </body>

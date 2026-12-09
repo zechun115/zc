@@ -815,3 +815,20 @@ img {
   vertical-align: middle;
   object-fit: contain;
 }
+/* ==================== 矩阵横向滚动容器（窄屏保护） ==================== */
+/* 联动矩阵列宽固定，窄屏下改为内部横向滚动，页面本身不产生横向溢出 */
+.heatmap-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 12px;
+  max-width: 100%;
+  /* 滚动条留白，避免贴住卡片边缘 */
+  padding-bottom: 2px;
+}
+.heatmap-scroll::-webkit-scrollbar { height: 8px; }
+.heatmap-scroll::-webkit-scrollbar-thumb {
+  background: rgba(201, 162, 39, 0.35);
+  border-radius: 4px;
+}
+.heatmap-scroll::-webkit-scrollbar-track { background: transparent; }
