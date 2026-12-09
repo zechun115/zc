@@ -153,8 +153,9 @@
 .album-mini-top { display: flex; flex-direction: column; gap: 3px; margin-bottom: 7px; }
 .mini-heat {
   display: grid;
-  grid-template-columns: 24px 1fr 70px 30px;
-  gap: 5px; align-items: center;
+  /* 序号/曲名/热力条/分值：曲名列必须吃掉剩余宽度，否则只剩 2-3 个字可读 */
+  grid-template-columns: 16px minmax(0, 1fr) 38px 26px;
+  gap: 4px; align-items: center;
   font-size: 11px;
 }
 .mini-heat-no { font-weight: 700; text-align: center; }
@@ -173,10 +174,13 @@
   border-left: 2px dashed var(--border); padding-left: 6px;
 }
 .album-mini-actions {
-  display: flex; gap: 4px; justify-content: flex-end;
-  flex-wrap: wrap; row-gap: 4px; padding-top: 4px;
+  /* 卡片正文只有 ~174px：三个按钮一行放不下会换行成「B站」单独吊在右下的破形，
+     改为固定两行结构——第一行展开详情通栏，第二行两个平台链接等分 */
+  display: flex; gap: 4px; flex-wrap: wrap; row-gap: 4px; padding-top: 4px;
   border-top: 1px dashed var(--border);
 }
+.album-mini-actions .mini-expand { flex: 1 1 100%; text-align: center; }
+.album-mini-actions .mini-link { flex: 1 1 0; text-align: center; }
 .mini-btn {
   font-size: 10.5px; padding: 3px 7px; border-radius: 5px;
   border: 1px solid var(--border); background: transparent;

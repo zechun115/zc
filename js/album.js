@@ -34,6 +34,12 @@ let rankMetric = 'heat';
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
 })();
 
+/* ==================== 通用小工具 ==================== */
+// 曲名/专辑名里可能含引号，写入 title 属性前先转义，避免属性被截断
+function escAttr(s) {
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+}
+
 /* ==================== KPI 总览 ==================== */
 function renderStats() {
   const hasData = r => r && (typeof r.neteaseCmt === 'number' || typeof r.biliPlay === 'number' || (typeof favLowerBound === 'function' && favLowerBound(r.neteaseFav) !== null));
@@ -299,7 +305,7 @@ function renderAlbumGrid() {
             return `
             <div class="mini-heat">
               <span class="mini-heat-no" style="color:${color};">#${i + 1}</span>
-              <span class="mini-heat-name">${x.t.name.length > 14 ? x.t.name.slice(0, 14) + '…' : x.t.name}</span>
+              <span class="mini-heat-name" title="${escAttr(x.t.name)}">${escAttr(x.t.name)}</span>
               <div class="mini-heat-bar"><div class="mini-heat-fill" style="width:${x.h}%;background:${color};"></div></div>
               <span class="mini-heat-val">${x.h.toFixed(0)}</span>
             </div>`;

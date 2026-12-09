@@ -17,6 +17,9 @@ __pycache__/
 .env
 .env.*
 
+# 本地智能体工作目录（巡检记录/临时探针，不入库）
+.workbuddy/
+
 # 网易云登录态凭证（本地专用，绝不上传）
 tools/nc_cookie.json
 

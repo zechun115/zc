@@ -95,12 +95,19 @@
   }
 
   // 本地瓦片图层：索引规则与站点 getTileUrl 完全相同（延迟定义，避免 Leaflet 未加载时报错）
+  // 瓦片金字塔在右/下边缘被上游截断（如 twt672/10/6_*.png 上游即 404），
+  // 用 js/tile-coverage.js 里的真实文件范围做白名单：越界直接返回 1x1 透明像素，
+  // 不发无效请求、控制台也不再出现成片 404；范围内缺图仍由 errorTileUrl 兜底。
+  const EMPTY_TILE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
   let LocalTileLayerClass = null;
   function getLocalTileLayerClass() {
     if (!LocalTileLayerClass) {
       LocalTileLayerClass = L.TileLayer.extend({
         getTileUrl(coords) {
           const p = coords.z + TILE_ZOOM_OFFSET;
+          const cov = window.TILE_COVERAGE && window.TILE_COVERAGE[this.options._code];
+          const r = cov && cov[p];
+          if (r && (coords.x < r[0] || coords.x > r[1] || coords.y < r[2] || coords.y > r[3])) return EMPTY_TILE;
           return 'tiles/' + this.options._code + '/' + p + '/' + coords.x + '_' + coords.y + '.' + this.options._ext;
         }
       });
@@ -706,8 +713,8 @@
       bounds: tileLayerBounds(preset),
       noWrap: true,
       keepBuffer: 2,
-      // 瓦片集边缘存在缺图（如 twt672/10/6_-1.png），缺图位置用 1x1 透明像素兜底，
-      // 避免控制台里出现成片的 404，也不影响地图其余渲染
+      // 白名单内的缺图（如内陆湖泊空洞）用 1x1 透明像素兜底，
+      // 保证地图其余部分照常渲染、控制台不出现成片 404
       errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'
     }).addTo(leafletMap);
     window._tileLayer = tileLayer;
