@@ -1,0 +1,294 @@
+/* ============================================================
+   原神基调视觉升级层（ui-polish.css）
+   —— 在 optimize.css 之后引入，最小侵入式覆盖。
+
+   核心思路：
+   1. 调色：金色从「暗土黄」提亮为「清透鎏金」，背景从「暖棕黑」
+      转向原神标志性的「星空蓝黑」，让金色与元素色更跳、更通透。
+   2. 字体：标题强化衬线（思源宋体 / 宋体）质感，正文优化字重字距，
+      整体更接近原神 UI 的典雅气质。
+   3. 细节：卡片边框、圆角、阴影、导航质感、滚动条等统一打磨。
+
+   全部通过重定义 :root 变量 + 关键组件覆写实现，可整体回滚。
+   © 米哈游版权所有 · 仅供个人学习
+   ============================================================ */
+
+/* ==================== 1. 全局配色变量覆写 ==================== */
+:root {
+  /* —— 底色：原神星海蓝黑（冷调，摆脱纯暖棕）—— */
+  --surface: #0A0E16;              /* 最底层：深邃蓝黑 */
+  --surface-raised: #151B29;       /* 卡片主面：冷灰蓝（略提亮） */
+  --surface-elevated: #1D2536;     /* 抬升面：更亮的蓝灰 */
+  --surface-muted: #111726;
+
+  --bg: #151B29;
+  --bg-elevated: #1A2232;
+
+  /* —— 文本：冷调层次（提亮保证可读性）—— */
+  --text-primary: #F5F1EA;         /* 主文字：暖白，保留纸质感 */
+  --text-secondary: #D2CFC6;
+  --text-tertiary: #9A9CA3;
+  --text-quaternary: #6A6E7A;
+
+  /* —— 边框：暗金 → 淡金灰（略增强区分度）—— */
+  --border: #313A4E;
+  --border-gold: #7A6734;
+
+  /* —— 金色系：暗土黄 → 清透鎏金 —— */
+  --gold: #E3BE6B;                 /* 主金：鎏金 */
+  --gold-light: #F0D48C;           /* 亮金 */
+  --gold-dark: #8C7434;            /* 暗金 */
+  --gold-shine: #F7E6B0;           /* 高光金 */
+  --gold-gradient: linear-gradient(135deg, #F7E6B0 0%, #E3BE6B 40%, #C39A3E 70%, #8C7434 100%);
+  --gold-shimmer: linear-gradient(90deg, transparent 0%, rgba(247,230,176,0.35) 50%, transparent 100%);
+
+  /* —— 元素/地区色微调，更贴近原神官方饱和度 —— */
+  --liyue-red: #B23A3A;
+  --mondstadt-blue: #4E7CB0;
+  --inazuma-purple: #7A4DB8;
+  --sumeru-green: #4C8A58;
+  --fontaine-cyan: #4AA8B0;
+  --natlan-orange: #C87A2E;
+
+  /* —— 阴影：金色辉光更柔和清透 —— */
+  --shadow-gold: 0 4px 22px rgba(227,190,107,0.32);
+  --shadow-glow: 0 0 28px rgba(227,190,107,0.18);
+
+  /* —— 背景纹理：冷调星海 —— */
+  --bg-texture:
+    radial-gradient(ellipse at 20% 10%, #1A2233 0%, #0A0E16 45%, #060910 100%);
+  --card-texture:
+    linear-gradient(135deg, rgba(227,190,107,0.05) 0%, transparent 50%, rgba(227,190,107,0.035) 100%);
+
+  /* —— 圆角：更接近原神面板的柔和感 —— */
+  --radius: 10px;
+  --radius-lg: 14px;
+}
+
+/* ==================== 2. 基础底色与氛围 ==================== */
+body {
+  background: var(--bg-texture);
+  letter-spacing: 0.3px;
+}
+
+/* 原神星空：冷色柔光晕，替代暖棕 */
+body::after {
+  background-image:
+    radial-gradient(ellipse at 30% 18%, rgba(78,124,176,0.08) 0%, transparent 52%),
+    radial-gradient(ellipse at 72% 78%, rgba(122,77,184,0.06) 0%, transparent 52%),
+    radial-gradient(ellipse at 50% 50%, rgba(227,190,107,0.035) 0%, transparent 62%);
+}
+
+/* ==================== 3. 字体系统强化 ==================== */
+body {
+  font-family: "Noto Sans SC", "PingFang SC", "Source Han Sans SC",
+               "Microsoft YaHei", sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 标题统一衬线质感：原神 UI 标题的典雅气质 */
+h1, h2, h3, h4, h5,
+.page-hero h1,
+header h1,
+.hero-text h1 {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+  font-weight: 700;
+}
+
+/* 卡片标题保持金线 + 菱形，衬线更显典雅 */
+.card h3 {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* 数字/KPI 保持等宽 + 无衬线，保证可读性 */
+.kpi-value, .stat-box .num, .rank-val, .char-stat .v,
+.bar-val, .insight-value, .heat-cell, .music-data .big {
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== 4. 导航栏质感 ==================== */
+.navbar {
+  background: linear-gradient(180deg, rgba(10,14,22,0.98) 0%, rgba(10,14,22,0.94) 100%);
+  border-bottom: 1px solid rgba(227,190,107,0.35);
+  box-shadow:
+    0 6px 32px rgba(0,0,0,0.6),
+    inset 0 -1px 0 rgba(227,190,107,0.35),
+    inset 0 1px 0 rgba(255,255,255,0.03);
+}
+.navbar.scrolled {
+  background: linear-gradient(180deg, rgba(10,14,22,0.995) 0%, rgba(10,14,22,0.98) 100%);
+}
+.navbar::before {
+  background: linear-gradient(90deg, transparent, var(--gold-light), var(--gold), var(--gold-light), transparent);
+  box-shadow: 0 0 12px rgba(227,190,107,0.55);
+}
+.nav-logo {
+  color: var(--gold-shine);
+  letter-spacing: 3px;
+  text-shadow: 0 0 14px rgba(227,190,107,0.4);
+}
+.nav-tab:hover {
+  color: var(--gold-shine);
+  background: rgba(227,190,107,0.12);
+  text-shadow: 0 0 10px rgba(227,190,107,0.35);
+}
+.nav-tab.active {
+  background: linear-gradient(180deg, rgba(227,190,107,0.22) 0%, rgba(227,190,107,0.1) 100%);
+  color: var(--gold-shine);
+  text-shadow: 0 0 14px rgba(227,190,107,0.55);
+}
+.nav-tab.active::after {
+  background: var(--gold-gradient);
+  box-shadow: 0 0 10px rgba(227,190,107,0.6);
+}
+
+/* ==================== 5. 卡片质感打磨 ==================== */
+.card {
+  border: 1px solid rgba(227,190,107,0.32);
+  background-image: var(--card-texture), var(--paper-texture);
+  box-shadow:
+    0 6px 24px rgba(0,0,0,0.5),
+    inset 0 1px 0 rgba(227,190,107,0.12),
+    inset 0 0 40px rgba(227,190,107,0.03);
+}
+.card:hover {
+  border-color: rgba(227,190,107,0.6);
+  box-shadow:
+    0 12px 40px rgba(0,0,0,0.55),
+    inset 0 1px 0 rgba(227,190,107,0.2),
+    0 0 38px rgba(227,190,107,0.2);
+}
+.card::before { background: var(--gold-gradient); opacity: 0.75; }
+.card h3 { color: var(--gold-light); border-bottom: 1px solid rgba(227,190,107,0.18); }
+.card h3::before {
+  background: var(--gold-gradient);
+  box-shadow: 0 0 9px rgba(227,190,107,0.5);
+}
+
+/* 角色卡片 */
+.char-card {
+  border: 1px solid rgba(227,190,107,0.3);
+}
+.char-card:hover {
+  box-shadow:
+    0 14px 44px rgba(0,0,0,0.6),
+    0 0 40px rgba(227,190,107,0.22),
+    0 0 70px rgba(227,190,107,0.1);
+  border-color: var(--gold);
+}
+
+/* 统计框 / KPI */
+.stat-box, .kpi-card, .char-stat {
+  border: 1px solid rgba(227,190,107,0.3);
+}
+.stat-box .num, .kpi-value {
+  color: var(--gold-shine);
+  text-shadow: 0 0 16px rgba(227,190,107,0.45), 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* ==================== 6. 筛选 chip ==================== */
+.chip {
+  border: 1px solid rgba(227,190,107,0.35);
+  background: rgba(227,190,107,0.05);
+}
+.chip:hover {
+  border-color: var(--gold);
+  color: var(--gold-shine);
+  background: rgba(227,190,107,0.14);
+}
+.chip.active {
+  background: var(--gold-gradient);
+  color: #0A0E16;
+  box-shadow: 0 0 22px rgba(227,190,107,0.45), 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* ==================== 7. 排行榜前三名徽章 ==================== */
+.rank-num.top { background: var(--gold-gradient); color: #14100A; }
+.rank-num.top1 { background: linear-gradient(135deg, #FFD970 0%, #F0B440 100%); box-shadow: 0 0 16px rgba(255,215,112,0.5); }
+.rank-num.top2 { background: linear-gradient(135deg, #D8DCE4 0%, #AEB6C2 100%); }
+.rank-num.top3 { background: linear-gradient(135deg, #E0A86A 0%, #C9854A 100%); }
+
+/* ==================== 8. 柱状图 / 进度条 ==================== */
+.bar-fill {
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+  box-shadow: 0 0 12px rgba(227,190,107,0.45);
+}
+
+/* ==================== 9. 滚动条 ==================== */
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb {
+  background: #4A3F28;
+  border: 2px solid var(--surface);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--gold-dark); }
+
+/* ==================== 10. 选中文本 ==================== */
+::selection { background: rgba(227,190,107,0.32); color: #FFF; }
+
+/* ==================== 11. 页面加载 spinner ==================== */
+.page-loader { background: var(--surface); }
+.page-loader-spinner {
+  border-color: rgba(227,190,107,0.2);
+  border-top-color: var(--gold);
+}
+.page-loader-spinner::after {
+  background: var(--gold);
+  box-shadow: 0 0 22px var(--gold), 0 0 44px rgba(227,190,107,0.5);
+}
+
+/* ==================== 12. 回到顶部按钮 ==================== */
+.scroll-top {
+  border-color: rgba(227,190,107,0.45);
+  color: var(--gold-light);
+}
+.scroll-top:hover {
+  background: var(--gold);
+  color: var(--surface);
+  box-shadow: var(--shadow-gold);
+}
+
+/* ==================== 13. 数据来源卡 ==================== */
+.data-source-card {
+  background: linear-gradient(135deg, rgba(227,190,107,0.09), rgba(227,190,107,0.03));
+  border: 1px solid rgba(227,190,107,0.3);
+}
+
+/* ==================== 14. 表格表头 ==================== */
+th { background: var(--surface-elevated); color: var(--gold-light); }
+tr:hover td { background: rgba(227,190,107,0.07); }
+
+/* ==================== 15. 分页器 ==================== */
+.pagination-btn {
+  border: 1px solid rgba(227,190,107,0.4);
+  background: linear-gradient(180deg, rgba(26,33,48,0.9), rgba(16,21,32,0.95));
+  color: var(--gold-light);
+}
+.pagination-btn:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--gold-shine);
+  box-shadow: 0 0 14px rgba(227,190,107,0.35);
+}
+
+/* ==================== 16. 链接 ==================== */
+a { color: var(--gold-light); }
+a:hover { color: var(--gold-shine); }
+
+/* ==================== 17. 时间轴节点 ==================== */
+.tl-node {
+  border-color: var(--gold);
+  background: var(--surface);
+}
+.tl-card {
+  background: var(--surface-raised);
+  border: 1px solid rgba(227,190,107,0.25);
+}
+
+/* ==================== 18. 无障碍焦点 ==================== */
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+  outline-color: var(--gold-light);
+}
