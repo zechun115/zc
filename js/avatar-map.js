@@ -109,7 +109,8 @@ var SPLASH_MAP = {
  */
 function getLocalSplashUrl(charName) {
   var id = SPLASH_MAP[charName];
-  return id ? SPLASH_BASE + id + '.png' : '';
+  // 立绘已转 WebP（体积约为 PNG 的 20%）；PNG 原件保留作 <img onerror> 回退
+  return id ? SPLASH_BASE + id + '.webp' : '';
 }
 
 /**

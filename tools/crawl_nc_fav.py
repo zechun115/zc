@@ -24,7 +24,9 @@ HEARTBEAT = r'tools\_fav_heartbeat.json'
 # -------------------- CDP 封装 --------------------
 class CDP:
     def __init__(self):
-        targets = json.load(urllib.request.urlopen(CDP_HOST + '/json'))
+        # 绕过系统代理直连本机 CDP（系统代理会把 localhost 请求劫持成 502）
+        _op = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        targets = json.load(_op.open(CDP_HOST + '/json'))
         pages = [t for t in targets if t.get('type') == 'page' and 'pub/app.html' in t['url']]
         if not pages:
             raise RuntimeError('找不到 app.html 页面 target, 请确认客户端以调试端口启动')

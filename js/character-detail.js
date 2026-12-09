@@ -167,9 +167,14 @@ function renderCharacterDetail(char) {
   const heroImgSrc = splashUrl || avatarUrl;
   // 有立绘大图时使用竖版展示样式，否则用圆形头像样式
   const hasSplash = !!splashUrl;
+  // WebP 立绘加载失败时回退到 PNG 原件，两者都失败再显示首字母兜底
+  const splashPngFallback = hasSplash ? (heroImgSrc || '').replace(/\.webp$/, '.png') : '';
+  const splashFallbackOnError = hasSplash
+    ? `if(this.dataset.fb!=='1'&&'${splashPngFallback}'){this.dataset.fb='1';this.src='${splashPngFallback}';}else{this.style.display='none';var n=this.nextElementSibling;if(n){n.style.display='flex';}}`
+    : `this.style.display='none';var n=this.nextElementSibling;if(n){n.style.display='flex';}`;
   const visualHtml = `
     <div class="char-art-wrap ${hasSplash ? 'char-art-wrap-splash' : ''}" style="border-color:${color}44;background:${bgGradient};">
-      ${heroImgSrc ? `<img src="${heroImgSrc}" class="${hasSplash ? 'char-splash-img' : 'char-avatar-large-img'}" alt="${char.name}立绘" style="border-color:${color}66;" onerror="this.style.display='none';var n=this.nextElementSibling;if(n){n.style.display='flex';}" />` : ''}
+      ${heroImgSrc ? `<img src="${heroImgSrc}" class="${hasSplash ? 'char-splash-img' : 'char-avatar-large-img'}" alt="${char.name}立绘" decoding="async" style="border-color:${color}66;" onerror="${splashFallbackOnError}" />` : ''}
       <div class="char-avatar-large" style="color:${color};background:${bgGradient};border-color:${color}66;${heroImgSrc ? 'display:none;' : ''}">
         <span class="char-avatar-text">${char.name[0]}</span>
         <div class="char-avatar-glow" style="box-shadow:0 0 40px ${color}33;"></div>

@@ -105,7 +105,7 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
   <!-- 版本时间轴·实测指标 -->
   <div class="card">
     <h3>版本音乐时间轴 · 实测指标 <span class="method-tag">分位比较</span></h3>
-    <p class="subtitle">沿版本顺序排列各版本代表剧情曲的<strong>当前评论快照</strong>与 B站相关视频播放；分位标签表示该曲在全部有效剧情曲样本中的位置。数值为单次采集，缺失值显示“—”，不使用模拟舆论或估算指数。</p>
+    <p class="subtitle">沿版本顺序排列各版本代表剧情曲的<strong>当前评论快照</strong>与 B站相关视频播放；分位标签表示该曲在全部有效剧情曲样本中的位置。数值为单次采集，缺失值显示“—”，不使用模拟舆论或估算指数。剧情曲中相当一部分是<strong>地区/剧情 BGM 标签</strong>（如“层岩巨渊”“森林书”），B站并无以该名称单发的音乐视频，此类一律留空，不借用攻略、任务或合集视频的播放量。</p>
     <div class="version-timeline" id="versionTimeline"></div>
   </div>
 
@@ -149,7 +149,7 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
     <div class="ds-grid">
       <div class="ds-item">
         <span class="ds-label">剧情音乐数据</span>
-        <span class="ds-value">网易云评论 · B站视频播放（实测）</span>
+        <span class="ds-value">网易云评论 · B站视频播放（逐条标题校验 + 音乐内容裁定）</span>
       </div>
       <div class="ds-item">
         <span class="ds-label">版本热点事件</span>
@@ -170,7 +170,7 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
 
 </div>
 
-<script src="js/data.js?v=20261108g"></script>
+<script src="js/data.js?v=20261116"></script>
 <script src="js/avatar-map.js?v=20261108g"></script>
 <script src="js/nav.js?v=20261108g"></script>
 <script src="js/story.js?v=20261108g"></script>

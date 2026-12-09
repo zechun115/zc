@@ -139,7 +139,7 @@ function renderStats() {
     `${totalTracks - favVals.length} 首未能核实到同曲的红心数诚实留空。`]);
   concl.push(['样本覆盖与口径',
     `${total} 张专辑（${albumsWithData} 张有实测曲目）共收录 ${fmtNum(totalTracks)} 首，其中 ${realTracks} 首（<em>${coverage}%</em>）具备至少一项实测指标。` +
-    `评论来自网易云逐首接口、播放来自 B站「原神+曲名」最相关视频，两者口径不同、不可相加；同一支 PV 可能命中多首曲目，播放量反映的是"相关视频热度"。`]);
+    `评论来自网易云逐首接口、播放来自 B站标题含曲名的音乐视频或官方同名 PV（逐条裁定），两者口径不同、不可相加；同一支 PV 可能命中多首曲目（如伴奏版），播放量反映的是"相关视频热度"。`]);
 
   document.getElementById('albumAnalysis').innerHTML = concl.map(([t, b], i) => `
     <li class="an-concl-item">
@@ -287,7 +287,7 @@ function renderAlbumGrid() {
         <div class="album-mini-title" title="${a.name}">${a.name}</div>
         <div class="album-mini-meta">
           <span>${a.releaseDate}</span>
-          <span style="color:${color};">${region?.name || '—'}</span>
+          ${region ? `<span style="color:${color};" title="${region.name}">${region.name}</span>` : ''}
           <span>${a.trackCount} 曲</span>
           ${a.type === 'character' ? '<span style="color:var(--gold);">角色主题 OST</span>' : ''}
         </div>
@@ -343,7 +343,8 @@ function openDrawer(idx) {
     else { dc.style.display = 'none'; dc.removeAttribute('src'); }
   }
   document.getElementById('drawerSub').innerHTML =
-    `${a.releaseDate} · v${a.version} · ${a.trackCount} 曲 · <span style="color:${color};">${region?.name || '—'}</span> · ${a.desc || ''}`;
+    `${a.releaseDate} · v${a.version} · ${a.trackCount} 曲` +
+    `${region ? ` · <span style="color:${color};">${region.name}</span>` : ''} · ${a.desc || ''}`;
 
   const rows = a.tracks.map(t => {
     const r = TRACK_REAL && t.ncmId ? TRACK_REAL[t.ncmId] : null;
@@ -366,7 +367,7 @@ function openDrawer(idx) {
       <span class="dr-name" title="${r.t.name}">${r.t.name}</span>
       <span class="dr-fav" title="${r.fav !== null ? '网易云红心/收藏数（客户端 UI 显示值）' : '该曲目未核实到红心数，诚实留空'}">${r.fav !== null ? r.fav : '—'}</span>
       <span class="dr-cmt" title="${r.cmt !== null ? '网易云评论总数（2026-11-04 实测）' : '该曲目暂无评论实测'}">${r.cmt !== null ? fmtNum(r.cmt) : '—'}</span>
-      <span class="dr-play" title="${r.play !== null ? 'B站「原神+曲名」最相关视频播放量' : '该曲目暂无B站相关视频播放实测'}">${r.play !== null ? fmtCN(r.play) : '—'}</span>
+      <span class="dr-play" title="${r.play !== null ? 'B站标题含曲名的音乐视频或官方同名 PV 播放量（逐条裁定）' : '该曲目暂无 B站音乐视频实测（不估算）'}">${r.play !== null ? fmtCN(r.play) : '—'}</span>
       <div class="dr-bar"><div class="dr-fill" style="width:${r.heat}%;background:${color};"></div></div>
       <span class="dr-heat" style="color:${color};">${r.heat ? r.heat.toFixed(0) : '—'}</span>
       <div class="dr-links">

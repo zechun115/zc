@@ -7,6 +7,7 @@ desktop.ini
 *.log
 *.tmp
 *.bak
+*.bak-*
 
 # Python
 __pycache__/
@@ -18,3 +19,15 @@ __pycache__/
 
 # 网易云登录态凭证（本地专用，绝不上传）
 tools/nc_cookie.json
+
+# 采集过程产物：备份、心跳、临时校验日志（保留正式数据 JSON/JSONL 与脚本）
+tools/_backup/
+tools/_*_heartbeat.json
+tools/_render_*.html
+tools/_probe.*
+tools/_fav_targets_*.json
+tools/_new_cmt.json
+tools/_albums_tracks_new.json
+tools/_biliplay_retry_log.json
+tools/_biliplay_extra_log.json
+tools/_biliplay_verify_log.json

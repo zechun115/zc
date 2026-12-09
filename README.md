@@ -1,8 +1,47 @@
 # 原神音乐热度跨平台数据分析与可视化
 
-> 信息可视化课程期末项目 · 2026
-> 数据版本：原神 7.1「往冥府的安魂歌」 · 数据快照：2026 年 10 月
-> 样本规模：122 位可玩角色 / 43 张官方专辑 / 9 大地区 / 约 1,700 首带网易云 ID 的曲目逐首核对
+> 一个**纯静态、零依赖图表库**的信息可视化项目：整合 B 站官方角色视频与网易云音乐数据，
+> 用可核实、可复现、**零虚构**的口径，回答"跨平台热度能不能比、能比到什么程度"。
+
+[![Live Demo](https://img.shields.io/badge/🔗_在线演示-GitHub_Pages-2ea44f?style=for-the-badge)](https://zechun115.github.io/zc/)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)](#)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)](#)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](#)
+[![Leaflet](https://img.shields.io/badge/Leaflet-199900?logo=leaflet&logoColor=white)](#)
+[![No Framework](https://img.shields.io/badge/零框架-原生ES6+-blueviolet)](#)
+[![Hand-written SVG](https://img.shields.io/badge/图表-手写SVG%2FCanvas-orange)](#)
+
+> **信息可视化课程期末项目 · 2026**
+> 数据版本：原神 7.1「往冥府的安魂歌」 · 数据快照：2026 年 10–11 月
+> 样本规模：**122** 位可玩角色 / **43** 张官方专辑 / **9** 大地区 / **1,909** 首带网易云 ID 的曲目逐首核对
+
+---
+
+## ⚡ 30 秒速览（TL;DR）
+
+| 维度 | 说明 |
+|------|------|
+| **做了什么** | 7 个页面的跨平台音乐数据可视化站点：交互地图、角色分析、专辑曲目、地区探索、剧情场景、数据洞察 |
+| **技术栈** | 纯静态 HTML5 / CSS3 / 原生 ES6+，**无框架、无图表库**，所有图表手写 SVG / Canvas，地图用 Leaflet + 本地瓦片 |
+| **数据规模** | 1,909 首曲目 × 3 项实测指标（网易云评论 / 红心、B 站播放）逐首核对，**缺失一律留空、绝不估算** |
+| **工程亮点** | 统计口径全站统一（中位数 / IQR / 百分位 / Pearson r / Tukey 异常值）；CDP 自动化采集可复现；缓存版本治理；图片 `onerror` 兜底 |
+| **可视化亮点** | 中位数四象限散点、箱线图、雷达图、版本时间轴、三级下钻（总览→分组→个体） |
+
+---
+
+## 🖼️ 页面一览
+
+<div align="center">
+
+| 地图中枢 | 数据洞察 |
+|:---:|:---:|
+| ![地图中枢](docs/screenshots/index.webp) | ![数据洞察](docs/screenshots/insight.webp) |
+| **角色音乐** | **音乐专辑** |
+| ![角色音乐](docs/screenshots/character.webp) | ![音乐专辑](docs/screenshots/album.webp) |
+
+</div>
+
+> 截图随代码更新同步刷新；在线体验请点击顶部 **🔗 在线演示**。
 
 ---
 
