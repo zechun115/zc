@@ -25,10 +25,10 @@
   --bg-elevated: #1A2232;
 
   /* —— 文本：冷调层次（提亮保证可读性）—— */
-  --text-primary: #F5F1EA;         /* 主文字：暖白，保留纸质感 */
-  --text-secondary: #D5D2C9;
-  --text-tertiary: #A5A8B0;
-  --text-quaternary: #868B98;      /* 最次级注释也保证可读 */
+  --text-primary: #FAF7F1;         /* 主文字：暖白，保留纸质感 */
+  --text-secondary: #E0DED6;
+  --text-tertiary: #C2C5CE;
+  --text-quaternary: #A2A6B1;      /* 最次级注释也保证可读 */
 
   /* —— 边框：暗金 → 淡金灰（略增强区分度）—— */
   --border: #313A4E;
@@ -467,21 +467,32 @@ th, td {
   color: var(--gold-light);
 }
 
-/* —— 图表内暗色刻度/说明文字提亮（不误伤金色/白色标题文字）—— */
-.card svg text[fill="var(--text-tertiary)"],
-.card svg text[fill="var(--text-quaternary)"],
-.scatter-svg text[fill="var(--text-tertiary)"] {
-  fill: #A8ABB3;
+/* —— 图表内暗色刻度/说明文字提亮（全局 SVG，不误伤金色/白色标题文字）—— */
+/* 关键：JS 里 fill="var(--text-tertiary)" 在 SVG attribute 中不解析 CSS 变量，
+   实际渲染为默认黑色，必须用属性选择器匹配字面值并赋具体亮色。 */
+svg text[fill="var(--text-tertiary)"],
+svg text[fill="var(--text-quaternary)"],
+#corrSvg text[fill="var(--text-tertiary)"],
+#corrSvg text[fill="var(--text-quaternary)"],
+.correlation-chart text[fill="var(--text-tertiary)"] {
+  fill: #C6C9D1 !important;
 }
-.card svg text.scatter-label {
-  fill: var(--text-primary);
+svg text[fill="var(--text-secondary)"] {
+  fill: #D8DADF !important;
 }
 
-/* —— 图表内硬编码的极小刻度文字（9-10px）抬到 11px 并提亮 —— */
-.card svg text[font-size="9"],
-.card svg text[font-size="10"] {
-  font-size: 11px;
-  fill: #A8ABB3;
+/* —— 图表内硬编码的极小刻度文字（9-11px）抬到 12-13px 并提亮 —— */
+svg text[font-size="9"],
+svg text[font-size="10"],
+svg text[font-size="11"] {
+  font-size: 12.5px;
+}
+/* 轴刻度/说明类文字提亮（含 font-size 9/10/11 的暗色刻度） */
+svg text[font-size="9"][fill="var(--text-tertiary)"],
+svg text[font-size="10"][fill="var(--text-tertiary)"],
+svg text[font-size="11"][fill="var(--text-tertiary)"],
+svg text[font-size="10"][fill="var(--text-quaternary)"] {
+  fill: #C6C9D1 !important;
 }
 
 /* —— 地图页脚 / 版权小字 —— */
@@ -491,8 +502,11 @@ th, td {
 
 /* —— 页面底部版权行（inline 灰字兜底提亮）—— */
 .ds-note[style*="text-quaternary"],
-.data-source-card .ds-note {
-  color: #A8ABB3 !important;
+.data-source-card .ds-note,
+.ds-note[style*="text-tertiary"] {
+  color: #C6C9D1 !important;
+  font-size: 14px !important;
+  line-height: 1.9;
 }
 
 /* —— 筛选标签区：加大行间距与标签间距 —— */
@@ -630,9 +644,9 @@ th, td {
    全局字号整体上调一档，字重加粗，更醒目、更易读。
    ============================================================ */
 
-/* —— 全局正文：15px→16px，字重 400→500 —— */
+/* —— 全局正文：16px→17px，字重 500 —— */
 body {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 500;
   letter-spacing: 0.3px;
 }
@@ -645,20 +659,20 @@ p, .subtitle, .ds-note, .cc-body,
 
 /* —— 加粗后行距同步加大，避免密集沉重 —— */
 p, .cc-body, .char-info .char-desc, .insight-finding p, .featured-content {
-  line-height: 1.9;
+  line-height: 1.95;
 }
 
 /* —— 标题层级整体加大加粗 —— */
 .card h3 {
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 700;
 }
 .card h4 {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
 }
 .card .subtitle {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
 }
 
@@ -667,26 +681,26 @@ p, .cc-body, .char-info .char-desc, .insight-finding p, .featured-content {
   font-weight: 800;
 }
 .page-hero p {
-  font-size: 15.5px;
+  font-size: 16.5px;
   font-weight: 500;
 }
 
 /* —— 核心结论正文加大 —— */
 .char-concl-item .cc-body,
 .an-concl-item .cc-body {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
 }
 
 /* —— 角色详情正文加大 —— */
 .char-info .char-desc {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 500;
 }
 
 /* —— 数据来源说明加大 —— */
 .data-source-card {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
 }
 
@@ -701,37 +715,155 @@ p, .cc-body, .char-info .char-desc, .insight-finding p, .featured-content {
 .rank-meta, .char-meta, .profile-key,
 .data-source-card .ds-note, .data-source-card .ds-label,
 .legend, .legend-item, .radar-hint, .radar-legend-item {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* —— 筛选 chip 文字加大 —— */
 .chip {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
 }
 
 /* —— 排行榜条目文字加大 —— */
 .rank-name {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
 }
 .rank-meta {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* —— 导航标签加大 —— */
 .nav-tab {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 500;
 }
 
 /* —— 表格单元格文字加大 —— */
 th, td {
-  font-size: 14px;
+  font-size: 15px;
 }
 
 /* —— 移动端：正文保持可读，不因加大而拥挤 —— */
 @media (max-width: 768px) {
-  body { font-size: 15px; }
-  .card h3 { font-size: 18px; }
+  body { font-size: 16px; }
+  .card h3 { font-size: 19px; }
+}
+
+/* ============================================================
+   22. 彻底消除阅读障碍：小字兜底放大 + 对比度强化
+   覆盖 album/insight/map-page 等专属 CSS 中遗留的 10-13px 小字，
+   深色底上的任何说明文字都不低于 14px，且亮度足够。
+   ============================================================ */
+
+/* —— 专辑页：曲目/榜单/热力小字兜底放大 —— */
+.album-detail .track-num, .album-detail .track-len,
+.mini-heat-val, .album-heat-label, .album-tag,
+.album-rank-num, .album-meta, .album-tip,
+.album-badge, .album-pill {
+  font-size: 14px !important;
+}
+.track-num, .track-len, .mini-heat-val {
+  font-size: 14px !important;
+}
+
+/* —— 洞察页：方法论/图例/坐标说明小字兜底放大 —— */
+.method-tag, .method-note, .method-desc,
+.insight-note, .insight-caption, .axis-label,
+.scatter-note, .heat-note, .legend,
+.legend-item, .radar-hint, .radar-legend-item {
+  font-size: 14px !important;
+}
+
+/* —— 地图页：弹窗/图例/控件小字兜底放大 —— */
+.char-popup .popup-meta, .char-popup .popup-stat .l,
+.map-legend, .map-control, .map-tip, .map-note {
+  font-size: 14px !important;
+}
+
+/* —— 通用：深色底所有 12px 以下的辅助文字统一抬到 14px（只抬不压）—— */
+.ds-note, .ds-label, .tl-source, .tl-source-note,
+.rank-meta, .char-meta, .profile-key, .profile-val,
+.kpi-label, .stat-box .label, .insight-label,
+.tl-kw, .tl-voice, .quad-hints .d,
+.data-source-card .ds-note, .data-source-card .ds-label {
+  font-size: max(14px, 1em);
+  line-height: 1.9;
+}
+
+/* —— 次级说明文字对比度再强化：偏暗的灰字整体提亮 —— */
+.ds-note, .tl-source, .tl-source-note, .quad-hints .d,
+.rank-meta, .char-meta, .profile-key, .kpi-label,
+.stat-box .label, .insight-label, .legend, .legend-item,
+.radar-hint, .radar-legend-item, .album-tip, .album-meta {
+  color: #C6C9D1;
+}
+
+/* —— 全局次级文本变量再提亮一档，保证任何灰字都清晰 —— */
+:root {
+  --text-tertiary: #C2C5CE;
+  --text-quaternary: #A2A6B1;
+}
+
+/* —— 长段说明段落行距再放宽，彻底消除密集感 —— */
+.cc-body, .char-info .char-desc, .data-source-card,
+.insight-finding p, .featured-content, .ds-note {
+  line-height: 2;
+}
+
+/* —— 终极兜底：任何 inline 小字号（10-12px）强制抬到 14px 并提亮 —— */
+/* 覆盖 HTML 里 style="font-size:11px" 之类的内联样式 */
+[style*="font-size:10px"],
+[style*="font-size:11px"],
+[style*="font-size:12px"] {
+  font-size: 14px !important;
+}
+
+/* —— 任何 inline 暗色文字（text-quaternary/tertiary）强制提亮 —— */
+[style*="text-quaternary"],
+[style*="text-tertiary"] {
+  color: #C6C9D1 !important;
+}
+
+/* —— inline 小字号 code 标签内的代码也放大 —— */
+code[style*="font-size"] {
+  font-size: 13px !important;
+}
+
+/* —— 精准覆盖所有 CSS 文件里遗留的 10-11px 辅助小字类 —— */
+/* hero 右上角素材来源角标（原 10px）*/
+.page-hero-source {
+  font-size: 13px !important;
+  color: #C6C9D1 !important;
+}
+/* 专辑页：统计标签/迷你热力/元信息/空状态 */
+.album-stat .stat-label,
+.album-mini-meta,
+.mini-heat,
+.mini-heat-val,
+.mini-empty,
+.album-tip {
+  font-size: 13.5px !important;
+  color: #C6C9D1 !important;
+}
+/* 数据来源卡 label（原 11px，大写英文）*/
+.data-source-card .ds-label,
+.ds-label {
+  font-size: 13.5px !important;
+  color: #C6C9D1 !important;
+}
+/* 洞察页方法论 tag 与说明（原 10-11px）*/
+.method-tag,
+.method-note,
+.method-desc {
+  font-size: 13.5px !important;
+}
+.method-tag::before {
+  font-size: 13px !important;
+}
+/* 地图弹窗/图例小字 */
+.char-popup .popup-stat .l,
+.map-popup .popup-stat .l {
+  font-size: 13.5px !important;
+  color: #C6C9D1 !important;
 }
