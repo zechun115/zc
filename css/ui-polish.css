@@ -26,9 +26,9 @@
 
   /* —— 文本：冷调层次（提亮保证可读性）—— */
   --text-primary: #F5F1EA;         /* 主文字：暖白，保留纸质感 */
-  --text-secondary: #D2CFC6;
-  --text-tertiary: #9A9CA3;
-  --text-quaternary: #6A6E7A;
+  --text-secondary: #D5D2C9;
+  --text-tertiary: #A5A8B0;
+  --text-quaternary: #868B98;      /* 最次级注释也保证可读 */
 
   /* —— 边框：暗金 → 淡金灰（略增强区分度）—— */
   --border: #313A4E;
@@ -291,4 +291,235 @@ a:hover { color: var(--gold-shine); }
 /* ==================== 18. 无障碍焦点 ==================== */
 a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
   outline-color: var(--gold-light);
+}
+
+/* ============================================================
+   19. 可读性优化（字体间距 / 卡片间隔 / 尺寸层级）
+   让全站文字更易读、信息密度更舒适。
+   ============================================================ */
+
+/* —— 全局行高与字距：正文更透气 —— */
+body {
+  line-height: 1.75;
+  letter-spacing: 0.3px;
+  font-size: 15px;
+}
+
+/* —— 段落统一行距，长文本更易扫读 —— */
+p, .subtitle, .ds-note, .cc-body {
+  line-height: 1.85;
+}
+
+/* —— 标题与正文的间距加大，层级更清晰 —— */
+.card h3 {
+  font-size: 18px;
+  letter-spacing: 1px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+.card .subtitle {
+  font-size: 13px;
+  margin-top: 12px;
+  margin-bottom: 16px;
+}
+.card h4 {
+  font-size: 16px;
+  letter-spacing: 0.6px;
+  margin-bottom: 12px;
+}
+
+/* —— 卡片间距与内边距：留白更足 —— */
+.card {
+  padding: 24px 26px;
+  margin-bottom: 20px;
+}
+.data-card {
+  padding: 22px 24px;
+}
+.stat-box {
+  padding: 24px 20px;
+}
+
+/* —— 数据卡片网格间距加大 —— */
+.stats-grid {
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.data-grid {
+  gap: 18px;
+}
+
+/* —— 双栏/三栏布局间距 —— */
+.two-col, .three-col {
+  gap: 18px;
+}
+
+/* —— 核心结论条目：加大内边距与行距 —— */
+.char-concl-item,
+.an-concl-item {
+  padding: 16px 18px;
+  gap: 14px;
+}
+.char-concl-item .cc-body,
+.an-concl-item .cc-body {
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* —— 排行榜条目：间距更舒适 —— */
+.rank-item {
+  padding: 16px 18px;
+  gap: 16px;
+}
+.rank-item:hover {
+  padding-left: 22px;
+}
+
+/* —— 角色详情正文 —— */
+.char-info .char-desc {
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* —— 数据来源说明：字号与行距 —— */
+.data-source-card {
+  font-size: 13px;
+  line-height: 1.9;
+  padding: 20px 24px;
+}
+
+/* —— 洞察发现段落 —— */
+.insight-finding p,
+.featured-content {
+  line-height: 1.9;
+}
+
+/* —— 表格：单元格间距更透气 —— */
+th, td {
+  padding: 13px 16px;
+  line-height: 1.6;
+}
+
+/* —— 小字注释：保证可读性，避免过暗 —— */
+.ds-note, .tl-source, .tl-source-note,
+.rank-meta, .char-meta, .kpi-label, .stat-box .label {
+  color: var(--text-tertiary);
+}
+
+/* —— 次级注释/脚注进一步提亮，长段注释不再吃力 —— */
+.ds-note, .tl-source-note, .quad-hints .d {
+  color: #A8ABB3;
+}
+.card .subtitle {
+  color: #A8ABB3;
+}
+
+/* —— 最次级说明文字（结论底部注释、数据说明等）整体提亮 —— */
+.an-concl-item .cc-body,
+.char-concl-item .cc-body,
+.data-source-card .ds-note,
+.tl-source,
+.tl-source-note,
+.char-meta,
+.rank-meta {
+  color: var(--text-secondary);
+}
+.an-concl-item .cc-body em,
+.char-concl-item .cc-body em {
+  color: var(--text-primary);
+}
+
+/* —— 最小字号保护：深色底上的注释文字统一提到 12px+，避免过小难读 —— */
+.ds-note,
+.tl-source,
+.tl-source-note,
+.quad-hints .d,
+.rank-meta,
+.char-meta,
+.profile-key,
+.data-source-card .ds-note,
+.data-source-card .ds-label {
+  font-size: 12.5px;
+  line-height: 1.8;
+}
+/* 来源/脚注文字（原 10-11px 的极小字）提到 12px 并提亮 */
+.tl-source,
+.tl-source-note {
+  font-size: 12px;
+  color: #A8ABB3;
+}
+
+/* —— 图例与雷达提示：提亮并加大字号 —— */
+.legend,
+.legend-item {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.radar-hint {
+  color: #A8ABB3;
+  font-size: 12px;
+}
+.radar-legend-item {
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+.radar-legend-item.current {
+  color: var(--gold-light);
+}
+
+/* —— 图表内暗色刻度/说明文字提亮（不误伤金色/白色标题文字）—— */
+.card svg text[fill="var(--text-tertiary)"],
+.card svg text[fill="var(--text-quaternary)"],
+.scatter-svg text[fill="var(--text-tertiary)"] {
+  fill: #A8ABB3;
+}
+.card svg text.scatter-label {
+  fill: var(--text-primary);
+}
+
+/* —— 图表内硬编码的极小刻度文字（9-10px）抬到 11px 并提亮 —— */
+.card svg text[font-size="9"],
+.card svg text[font-size="10"] {
+  font-size: 11px;
+  fill: #A8ABB3;
+}
+
+/* —— 地图页脚 / 版权小字 —— */
+.map-footer {
+  color: var(--text-tertiary);
+}
+
+/* —— 页面底部版权行（inline 灰字兜底提亮）—— */
+.ds-note[style*="text-quaternary"],
+.data-source-card .ds-note {
+  color: #A8ABB3 !important;
+}
+
+/* —— 筛选标签区：加大行间距与标签间距 —— */
+.filters {
+  gap: 12px 14px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+.chip {
+  padding: 8px 22px;
+}
+
+/* —— 页面顶部 hero 副标题行距 —— */
+.page-hero p {
+  line-height: 1.8;
+  font-size: 14.5px;
+}
+
+/* —— 卡片标题下方的金线分隔更柔和 —— */
+.card h3 {
+  border-bottom-color: rgba(227,190,107,0.16);
+}
+
+/* —— 移动端卡片间距与内边距微调 —— */
+@media (max-width: 768px) {
+  .card {
+    padding: 20px 18px;
+    margin-bottom: 16px;
+  }
 }
