@@ -86,6 +86,139 @@ const VERSION_EVENTS = {
   "7.1": { event: "往冥府的安魂歌 · 逐月节", desc: "剧情曲《往冥府的安魂歌》《琴弦呀琴弦》《愿逐月华照君明》；对应 EP《愿逐月华照君明》（3 首）", region: "snezhnaya" }
 };
 
+// ==================== 剧情音乐·人文注脚 ====================
+// 每首剧情曲的剧情背景与情感意境，均基于官方公开剧情设定 / 官方宣传口径整理，
+// 属「背景解读」而非本页统计结论；与上方数据指标（评论/播放）完全分离，不参与任何计算。
+// 来源：原神官方剧情、版本前瞻、米哈游/官方百科与官方专访公开表述。
+const STORY_LORE = {
+  "神女劈观": {
+    role: "云堇 · 申鹤 · 璃月戏曲",
+    theme: "京歌（戏腔）",
+    story: "璃月戏曲名家云堇据坊间传说谱写的「璃月戏」，在 2.4 海灯节庆功宴上唱响。戏文讲述神怪仙女为护村民挺身斩妖的传奇，而随着旅行者揭开申鹤被献祭的悲苦身世，云堇在戏文后补写了亲眼见证的申鹤故事，让这出戏从传说归于真实。",
+    feeling: "一曲唱尽「巾帼英姿，再添新话，重入万家灯火」。传统戏曲与现代游戏叙事的结合，让海内外玩家重新认识了中国京剧的唱腔之美。"
+  },
+  "轻涟": {
+    role: "芙宁娜 · 枫丹 · 欧庇克莱歌剧院",
+    theme: "法语音乐剧（香颂）",
+    story: "芙宁娜在歌剧院出演《水的女儿》时演唱的法语歌曲，由法国歌手希西莉亚·卡拉演唱。她背负拯救枫丹的重任，却数百年不能向任何人倾诉，在孤独中煎熬。「唱的是《水的女儿》，唱的也是芙宁娜自己。」",
+    feeling: "「啊，若化水复回归途，令故土朝暮如初。」一首谢幕曲，见证她卸下「水神」之姿、从神走向人的身份转变，温柔而克制。"
+  },
+  "岩壑之崩": {
+    role: "岩王帝君 · 璃月 · 请仙典仪",
+    theme: "史诗叙事配乐",
+    story: "对应岩王帝君摩拉克斯卸下神位、以「终结一切契约的契约」放手让璃月走向人治的重要节点。神明以凡人之躯隐入尘世，见证人类凭自己的力量守护家国。",
+    feeling: "厚重而庄穆的曲调，托起一座商港千年「契约」的落幕与新生——神不再庇护，人却自此自立。"
+  },
+  "哀息之茧": {
+    role: "稻妻 · 雷之神明",
+    theme: "和风哀婉配乐",
+    story: "稻妻「永恒」国度下个体命运的缩影，对应雷之神明闭锁心扉、锁国拒外的沉重时代背景。",
+    feeling: "如茧中微光，压抑里透着一丝对「永恒」之执念的叹息，冷寂而绵长。"
+  },
+  "大梦的曲调": {
+    role: "兰那罗 · 须弥 · 森林书",
+    theme: "梦幻民族风",
+    story: "须弥世界任务「森林书」的核心曲调，弹奏它可出入梦境、在现实与梦中的桓那兰那之间切换，是理解须弥生态与兰那罗世界的钥匙。",
+    feeling: "「森林会记住一切。」童话般的旋律承载着关于记忆、守护与遗忘的温柔寓言。"
+  },
+  "咏歌与凯旋": {
+    role: "枫丹 · 预言落幕",
+    theme: "管弦叙事曲",
+    story: "对应枫丹预言落幕后的篇章收束，是枫丹在洪水与审判之后归于平静的纪念。",
+    feeling: "从暗流涌动到云开月明，咏叹中有释然，也有对逝去者的告慰。"
+  },
+  "天穹的牧歌": {
+    role: "蒙德 · 龙脊雪山",
+    theme: "空灵牧歌",
+    story: "对应 1.2 龙脊雪山开放，蒙德自由之风的延展，苍茫雪原与天穹相接的开阔意象。",
+    feeling: "高远而纯净，像雪山之上盘旋的鹰，唱给无边天空与自由的一曲牧歌。"
+  },
+  "炽烈的还魂诗": {
+    role: "玛薇卡 · 纳塔 · 还魂诗",
+    theme: "英雄史诗 · 民族合唱",
+    story: "纳塔主线终章「炽烈的还魂诗」，火神玛薇卡以凡人之躯登临神位、将生命融入圣火，带领各部落抵御深渊。还魂诗是纳塔人纪念英雄、告慰英魂的赞歌。",
+    feeling: "「我们继承了记忆与传说，这些都是纳塔的火，纳塔的血液。」燃烧般炽热，为每一个英雄而歌。"
+  },
+  "空月之歌": {
+    role: "挪德卡莱 · 月神信仰",
+    theme: "北欧神秘叙事",
+    story: "「空月之歌」大版本主题曲，舞台设在信奉月神、多方势力并行的挪德卡莱，围绕「月」的秘密与「归途」展开。",
+    feeling: "冷冽月色下暗夜森林般的悠远，藏着关于故乡与归途的深情凝望。"
+  },
+  "月之终曲": {
+    role: "挪德卡莱 · 月之章",
+    theme: "空灵终章",
+    story: "挪德卡莱「月」之篇章的收束之曲，回应贯穿版本的核心意象——月亮与真实。",
+    feeling: "如长夜将尽时的一缕月光，温柔地为一段故事画上句点。"
+  },
+  "北风凯歌": {
+    role: "蒙德 · 法尔伽远征",
+    theme: "雄浑战歌",
+    story: "对应蒙德北风骑士团团长法尔伽远征归来，蒙德战士北上风雪之地的豪迈篇章。",
+    feeling: "北风呼啸般的壮阔，唱的是战士的热血与归途的坚定。"
+  },
+  "捕风的归客": {
+    role: "蒙德 · 风与归途",
+    theme: "轻快民谣",
+    story: "「空月之歌·变奏」版本曲目，呼应蒙德自由之风的主题——风是游子归家的信使。",
+    feeling: "轻快中带着乡愁，像风一样自由，也像风一样终将归来。"
+  },
+  "千灵节序曲": {
+    role: "枫丹 · 千灵节",
+    theme: "节日庆典序曲",
+    story: "对应枫丹「千灵节」相关版本节点，节庆氛围浓厚的开幕之曲。",
+    feeling: "明快而华美，如节日灯火次第点亮，拉开一场欢宴的序幕。"
+  },
+  "望月": {
+    role: "挪德卡莱 · 月神",
+    theme: "空灵抒情",
+    story: "与挪德卡莱月神信仰相呼应的抒情曲目，寄寓着对明月与归途的遥望。",
+    feeling: "举头望月，静谧中有跨越时空的思念。"
+  },
+  "霜月降临": {
+    role: "挪德卡莱 · 霜月之子",
+    theme: "冷冽神秘",
+    story: "对应霜月之子与月神信仰相关的版本节点，霜与月的意象交织。",
+    feeling: "清冷肃穆，如霜雪覆林，透着一丝古老信仰的神秘。"
+  },
+  "无神怜爱的雪国": {
+    role: "至冬 · 冰之女皇",
+    theme: "史诗序曲",
+    story: "至冬大版本「无神怜爱的雪国」主题曲，提瓦特七国终章的开篇——「这是神明再也无意怜爱的国度，因一切视线都将被转向高天之上。」",
+    feeling: "凛冽而恢弘，为反抗天理、挣脱束缚的至冬写下一曲自由前奏。"
+  },
+  "银昼寒光": {
+    role: "至冬 · 极寒之地",
+    theme: "冷冽音画",
+    story: "至冬冰雪世界的声音写生，极寒之地中白昼的冷光与孤寂。",
+    feeling: "银白而寂静，寒意中自有庄严。"
+  },
+  "黑雪鹄的夜梦": {
+    role: "至冬 · 雪夜",
+    theme: "幽深梦幻",
+    story: "至冬夜色中黑雪鹄的意象，梦境与现实交织的幽深之曲。",
+    feeling: "如坠入一场雪夜的梦，幽暗里藏着未竟的心事。"
+  },
+  "往冥府的安魂歌": {
+    role: "至冬 · 安魂 · 逐月节",
+    theme: "安魂曲",
+    story: "对应至冬「往冥府的安魂歌 · 逐月节」节点，为逝者安魂、为生者祈福的挽歌。",
+    feeling: "庄重而慈悲，愿逝者安息，愿生者释怀。"
+  },
+  "琴弦呀琴弦": {
+    role: "至冬 · 逐月节",
+    theme: "抒情小品",
+    story: "逐月节相关的抒情曲目，以琴弦为意象诉说情思。",
+    feeling: "细腻而动人，像月光拨动心弦。"
+  },
+  "愿逐月华照君明": {
+    role: "璃月 · 逐月节",
+    theme: "东方咏月",
+    story: "对应璃月「愿逐月华照君明」EP，以「逐月」为题，寄寓对明月与故人的美好祝愿。",
+    feeling: "「愿逐月华照君明」——古典东方咏月之美，温柔而隽永。"
+  }
+};
+
 // ==================== 版本时间轴数据（真实指标驱动） ====================
 // 各版本上线时间与主题事件（官方公开版本节点），用于时间轴排序与事件标注
 // 曲目、网易云评论、B站播放等指标全部在渲染时从 ST（真实采集数据）中读取，不预设任何模拟值
@@ -104,6 +237,7 @@ const VERSION_DATES = {
   renderStoryBars();
   renderVersionRegionMatrix();
   renderStoryVsChar();
+  renderStoryLore();
   renderStoryTable();
 })();
 
@@ -386,6 +520,7 @@ function renderVersionHotspots() {
   el.innerHTML = sortedVersions.map(v => {
     const t = versionTop[v];
     const evt = VERSION_EVENTS[v] || { event: '版本更新', desc: '' };
+    const lore = STORY_LORE[t.name] || null;
     const heatRatio = medHeat ? (t.neteaseCmt / medHeat).toFixed(1) : '—';
     const pct = (typeof statPercentileRank === 'function') ? statPercentileRank(allHeats, t.neteaseCmt) : null;
     const isHot = pct !== null && pct >= 90;
@@ -408,6 +543,12 @@ function renderVersionHotspots() {
       </div>
       <div style="font-size:13px;color:var(--text-primary);margin-bottom:6px;font-weight:500;"><img src="assets/img/deco/UI_ItemIcon_201.png" style="width:13px;height:13px;vertical-align:-2px;margin-right:3px;"/> ${evt.event}</div>
       <div style="font-size:12px;color:var(--text-secondary);line-height:1.6;">${evt.desc} <span style="color:var(--text-quaternary);">（背景说明，非本页统计结论）</span></div>
+      ${lore ? `
+      <div style="margin-top:10px;padding:10px 14px;border-radius:8px;background:rgba(227,190,107,0.045);border:1px solid rgba(227,190,107,0.12);">
+        <div style="font-size:12px;color:var(--gold-light);font-weight:600;margin-bottom:4px;">✦ 剧情注脚 · ${lore.role} · ${lore.theme}</div>
+        <div style="font-size:13px;color:var(--text-primary);line-height:1.8;">${lore.story}</div>
+        <div style="font-size:13px;color:#C9BFB0;line-height:1.8;margin-top:6px;font-style:italic;">${lore.feeling}</div>
+      </div>` : ''}
       <div style="display:flex;gap:12px;margin-top:10px;padding-top:8px;border-top:1px dashed rgba(201,162,39,0.15);font-size:11px;color:var(--text-tertiary);flex-wrap:wrap;">
         <span><img src="${regionElementUrl(t.region)}" style="width:11px;height:11px;vertical-align:-1px;margin-right:3px;"/> ${rName(t.region)}</span>
         <span style="background:rgba(254,44,85,0.06);padding:2px 6px;border-radius:4px;font-weight:600;color:#FE2C55;">
@@ -421,7 +562,7 @@ function renderVersionHotspots() {
         ${t.fav ? `<span style="background:rgba(226,85,110,0.06);padding:2px 6px;border-radius:4px;font-weight:600;color:#E2556E;" title="网易云红心数（客户端 UI 显示值，2026-11-07 实测）">红心 ${t.fav}</span>` : ''}
       </div>
     </div>`;
-  }).join('') + `<div class="ds-note">读法：每个版本仅在该版本“评论数有效”的剧情曲中选取评论最高者；分位基于 ${allHeats.length} 首有效样本。单次快照不能比较版本上线后的长期表现。</div>`;
+  }).join('') + `<div class="ds-note">读法：每个版本仅在该版本“评论数有效”的剧情曲中选取评论最高者；分位基于 ${allHeats.length} 首有效样本。单次快照不能比较版本上线后的长期表现。“剧情注脚”为官方剧情背景解读，与统计数据相互独立。</div>`;
 }
 
 // ====== 版本 × 地区 评论快照矩阵 ======
@@ -494,7 +635,9 @@ function renderStoryBars() {
     return;
   }
   const maxF = Math.max(...rows.map(t => t.neteaseCmt), 1);
-  el.innerHTML = rows.map(t => `
+  el.innerHTML = rows.map(t => {
+    const lore = STORY_LORE[t.name] || null;
+    return `
     <div class="bar-row">
       <div class="bar-label">${t.name}</div>
       <div class="bar-track">
@@ -508,7 +651,9 @@ function renderStoryBars() {
       <span>B站播放 ${storyIsNumber(t.biliPlay) ? fmt(t.biliPlay) : '缺失'}</span>
       ${t.fav ? `<span style="color:#E2556E;">红心 ${t.fav}</span>` : ''}
     </div>
-  `).join('') + `<div class="ds-note" style="margin-top:10px;">评论有效 n=${rows.length}；真实 0 值 ${rows.filter(t => t.neteaseCmt === 0).length} 首。B站播放缺失显示“缺失”，不按 0 参与展示。</div>`;
+    ${lore ? `<div style="margin:-2px 0 12px 112px;font-size:12px;color:#C9BFB0;line-height:1.7;"><span style="color:var(--gold-light);">✦</span> ${lore.feeling}</div>` : ''}
+  `;
+  }).join('') + `<div class="ds-note" style="margin-top:10px;">评论有效 n=${rows.length}；真实 0 值 ${rows.filter(t => t.neteaseCmt === 0).length} 首。B站播放缺失显示“缺失”，不按 0 参与展示。</div>`;
 }
 
 function renderStoryVsChar() {
@@ -546,6 +691,36 @@ function renderStoryVsChar() {
       </div>
     </div>
   `).join('') + `<div class="ds-note" style="margin-top:10px;">比较单位均为“单条内容的中位数播放量”，不是地区总量。两侧样本来自不同视频集合（人工选择的剧情曲 vs 官方角色视频），样本规模与选择机制不同，只能描述当前两组内容的差异，不能据此判断剧情音乐与角色内容谁传播更强。</div>`;
+}
+
+// ====== 剧情音乐·人文注脚（背景解读，独立于统计数据） ======
+function renderStoryLore() {
+  const el = document.getElementById('storyLore');
+  if (!el) return;
+  // 按版本顺序展示，每个版本对应其剧情曲；同版本多曲并列。
+  const versionOrder = Object.keys(VERSION_EVENTS).sort((a, b) => parseFloat(a) - parseFloat(b));
+  const loreByName = ST.filter(t => STORY_LORE[t.name]).map(t => ({ ...t, lore: STORY_LORE[t.name] }));
+  // 按曲目所在版本排序，同版本内保持原清单顺序
+  const sorted = [...loreByName].sort((a, b) => parseFloat(a.version) - parseFloat(b.version));
+  if (!sorted.length) {
+    el.innerHTML = '<div class="ds-note">暂无人文注脚数据。</div>';
+    return;
+  }
+  el.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;">` +
+    sorted.map(t => {
+      const color = rColor(t.region);
+      return `<div style="border:1px solid rgba(227,190,107,0.14);border-radius:10px;padding:16px 17px;background:linear-gradient(160deg,rgba(255,255,255,0.025),rgba(255,255,255,0.008));border-top:3px solid ${color};">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+          <strong style="font-size:15px;color:var(--text-primary);">${t.name}</strong>
+          <span style="font-size:11px;background:${color}22;color:${color};padding:1px 8px;border-radius:8px;font-weight:600;">${rName(t.region)}</span>
+          <span style="font-size:11px;color:var(--text-quaternary);">v${t.version}</span>
+        </div>
+        <div style="font-size:11.5px;color:var(--gold-light);font-weight:600;margin-bottom:7px;">${t.lore.theme} · ${t.lore.role}</div>
+        <div style="font-size:13px;color:var(--text-primary);line-height:1.8;">${t.lore.story}</div>
+        <div style="font-size:12.5px;color:#C9BFB0;line-height:1.75;margin-top:8px;font-style:italic;">「${t.lore.feeling}」</div>
+      </div>`;
+    }).join('') + `</div>` +
+    `<div class="ds-note" style="margin-top:12px;">以上人文注脚依据原神官方剧情、版本前瞻与官方百科/专访的公开表述整理，仅作背景解读，与上方评论/播放等统计指标相互独立，不参与任何计算或排名。</div>`;
 }
 
 function renderStoryTable() {
@@ -656,6 +831,12 @@ function renderVersionTimeline() {
         </div>
 
         <div class="tl-summary" style="font-size:13px;color:var(--text-secondary);line-height:1.6;margin-top:10px;">${evt.desc || ''}</div>
+
+        ${(STORY_LORE[t.name] ? `
+        <div class="tl-lore" style="margin-top:10px;padding:9px 12px;border-radius:8px;background:rgba(227,190,107,0.04);border:1px solid rgba(227,190,107,0.10);">
+          <div style="font-size:11px;color:var(--gold-light);font-weight:600;margin-bottom:3px;">✦ ${STORY_LORE[t.name].theme} · ${STORY_LORE[t.name].role}</div>
+          <div style="font-size:12.5px;color:var(--text-primary);line-height:1.75;">${STORY_LORE[t.name].story}</div>
+        </div>` : '')}
 
         <div class="tl-metrics">
           <div class="tl-metric">
