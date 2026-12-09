@@ -523,3 +523,104 @@ th, td {
     margin-bottom: 16px;
   }
 }
+
+/* ============================================================
+   20. 防重叠与溢出防护
+   确保任何文字不重叠、不遮挡、不被裁切，字号舒适可读。
+   ============================================================ */
+
+/* —— 排行榜：长标题（英文曲名）截断，不挤压右侧数值 —— */
+.rank-item {
+  align-items: center;
+  min-width: 0;
+}
+.rank-info {
+  min-width: 0;
+  overflow: hidden;
+  flex: 1 1 auto;
+}
+.rank-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.rank-meta {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  max-width: 100%;
+}
+.rank-val {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* —— 榜单内 inline 小字数据标签（红心/评/播）提升字号与间距 —— */
+.rank-info div[style*="font-size:10px"] {
+  font-size: 12px !important;
+  gap: 8px !important;
+  margin-top: 4px;
+}
+
+/* —— 通用：任何 flex 子项允许收缩，避免撑破父容器 —— */
+.rank-info > *,
+.char-info > *,
+.kpi-content > *,
+.music-info > * {
+  min-width: 0;
+}
+
+/* —— 卡片内容防底部贴边：给最后元素留呼吸空间 —— */
+.card > :last-child {
+  margin-bottom: 0;
+}
+.card {
+  overflow: visible;
+}
+.card h3, .card h4 {
+  overflow-wrap: break-word;
+}
+
+/* —— 图表容器：给气泡/标签留边距，避免贴边裁切 —— */
+.scatter-wrap {
+  padding: 10px 8px 6px 8px;
+}
+
+/* —— 图表 SVG 文字：允许换行、防止重叠的关键兜底 —— */
+.card svg text {
+  text-rendering: optimizeLegibility;
+}
+
+/* —— 全局最小字号兜底：深色底正文不低于 12px（排除图标/装饰）—— */
+.ds-note, .ds-label, .ds-value,
+.tl-source, .tl-source-note, .tl-kw, .tl-voice,
+.rank-meta, .char-meta, .char-card-tag,
+.profile-key, .profile-val,
+.legend, .legend-item, .radar-hint, .radar-legend-item,
+.method-tag, .section-header,
+.kpi-label, .stat-box .label, .insight-label {
+  font-size: max(12px, 1em);
+}
+
+/* —— 长词/长链接强制换行，杜绝横向溢出 —— */
+.card, .data-source-card, .rank-name, .rank-meta, .cc-body,
+.char-info .char-desc, .tl-summary, .tl-event, .featured-content {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* —— 表格：长单元格内容换行而非溢出 —— */
+th, td {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* —— 卡片内标题行：避免与装饰菱形/金线重叠 —— */
+.card h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
