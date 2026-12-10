@@ -2008,6 +2008,9 @@
   }
   .map-region-banner {
     max-width: 46%;
+    /* 窄屏下「更换地区」行占满顶部（right:12px），居中徽标会压在它下面；
+       徽标改到第二行，纵向错开，避免叠印。 */
+    top: 62px;
   }
   .mrb-name {
     font-size: 14px;

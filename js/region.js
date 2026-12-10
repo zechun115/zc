@@ -206,16 +206,13 @@ function renderRegion() {
     rankEl.innerHTML = uniqueSorted.slice(0, 15).map((t, i) => {
       const isAlbum = t._source !== 'basic';
       const score = t.heatScore || 0;
-      const platformIcons = isAlbum ? `
-        <div style="display:flex;gap:3px;margin-top:3px;justify-content:flex-end;">
-          ${t.neteaseUrl ? `<a href="${t.neteaseUrl}" target="_blank" rel="noopener" style="color:#FE2C55;font-size:10px;text-decoration:none;"><img src="assets/img/items/UI_ItemIcon_112001.png" style="width:10px;height:10px;vertical-align:-2px;" onerror="this.style.display='none'"/></a>` : ''}
-          ${t.bilibiliUrl ? `<a href="${t.bilibiliUrl}" target="_blank" rel="noopener" style="color:#FB7299;font-size:10px;text-decoration:none;"><img src="assets/img/deco/UI_NameCardIcon_0.png" style="width:10px;height:10px;vertical-align:-2px;" onerror="this.style.display='none'"/></a>` : ''}
-        </div>` : '';
+      // 指标文本本身即平台入口：原先指标行与下方各挂一组同样的 10px 平台图标，
+      // 同一条目重复渲染两次且图标在深色底上几乎不可见，这里合并为「可点击的指标文本」。
       const metrics = isAlbum ? `
         <div class="rank-metrics" style="font-size:11px;color:var(--text-tertiary);display:flex;gap:8px;flex-wrap:nowrap;justify-content:flex-end;white-space:nowrap;">
           ${t.neteaseFav ? `<span style="color:#E2556E;" title="网易云红心/收藏数（客户端 UI 显示值）">红心${t.neteaseFav}</span>` : ''}
-          ${t.neteaseCmt !== null && t.neteaseCmt !== undefined ? `<span style="color:#FE2C55;" title="网易云评论数（真实）"><img src="assets/img/items/UI_ItemIcon_112001.png" style="width:10px;height:10px;vertical-align:-2px;" onerror="this.style.display='none'"/>评${fmtCmt(t.neteaseCmt)}</span>` : ''}
-          ${t.biliPlay !== null && t.biliPlay !== undefined ? `<span style="color:#FB7299;" title="B站相关视频播放量（真实）"><img src="assets/img/deco/UI_NameCardIcon_0.png" style="width:10px;height:10px;vertical-align:-2px;" onerror="this.style.display='none'"/>播${fmtPlay(t.biliPlay)}</span>` : ''}
+          ${t.neteaseCmt !== null && t.neteaseCmt !== undefined ? `<${t.neteaseUrl ? `a href="${t.neteaseUrl}" target="_blank" rel="noopener"` : 'span'} style="color:#FE2C55;text-decoration:none;" title="网易云评论数（真实）"><img src="assets/img/items/UI_ItemIcon_112001.png" alt="" style="width:10px;height:10px;vertical-align:-2px;" onerror="this.style.display='none'"/>评${fmtCmt(t.neteaseCmt)}</${t.neteaseUrl ? 'a' : 'span'}>` : ''}
+          ${t.biliPlay !== null && t.biliPlay !== undefined ? `<${t.bilibiliUrl ? `a href="${t.bilibiliUrl}" target="_blank" rel="noopener"` : 'span'} style="color:#FB7299;text-decoration:none;" title="B站相关视频播放量（真实）"><img src="assets/img/deco/UI_NameCardIcon_0.png" alt="" style="width:10px;height:10px;vertical-align:-2px;" onerror="this.style.display='none'"/>播${fmtPlay(t.biliPlay)}</${t.bilibiliUrl ? 'a' : 'span'}>` : ''}
         </div>` : '<div class="rank-metrics" style="font-size:11px;color:var(--text-quaternary);white-space:nowrap;">暂无真实平台数据</div>';
       return `
         <li class="rank-item">
@@ -227,7 +224,6 @@ function renderRegion() {
             </div>
             <div class="rank-side">
               ${metrics}
-              ${platformIcons}
             </div>
           </div>
           <div class="rank-val">

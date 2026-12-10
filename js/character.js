@@ -757,21 +757,9 @@ function renderScatter() {
   avgLabelY.setAttribute('fill', 'var(--gold)'); avgLabelY.setAttribute('font-weight', '600');
   avgLabelY.textContent = '红心中位数'; svg.appendChild(avgLabelY);
 
-  // 象限标签
-  const quadLabels = [
-    { x: avgPx - 8, y: M.t + 14, text: '红心突出', anchor: 'end', color: 'rgba(74,217,217,0.4)' },
-    { x: avgPx + 8, y: M.t + 14, text: '双高', anchor: 'start', color: 'rgba(201,162,39,0.5)' },
-    { x: avgPx - 8, y: H - M.b - 8, text: '双低', anchor: 'end', color: 'rgba(148,163,184,0.35)' },
-    { x: avgPx + 8, y: H - M.b - 8, text: '播放突出', anchor: 'start', color: 'rgba(217,74,74,0.35)' }
-  ];
-  quadLabels.forEach(ql => {
-    const t = document.createElementNS(NS, 'text');
-    t.setAttribute('x', ql.x); t.setAttribute('y', ql.y);
-    t.setAttribute('text-anchor', ql.anchor); t.setAttribute('font-size', '10');
-    t.setAttribute('fill', ql.color); t.setAttribute('font-weight', '700');
-    t.setAttribute('letter-spacing', '1px');
-    t.textContent = ql.text; svg.appendChild(t);
-  });
+  // 象限名称不再画在图内：播放中位数只有最大值的约 7%，纵向分割线紧贴左轴，
+  // 「红心突出 / 双高」两个标签必然与中位数标签、y 轴「100万」刻度叠印。
+  // 图下方已有「左上 / 右上 / 左下 / 右下」四张说明卡，图内标签属重复信息。
 
   const tip = document.getElementById('scatterTip');
 
@@ -823,20 +811,8 @@ function renderScatter() {
   // 统计信息
   const fiveStar = data.filter(c => c.rarity === 5).length;
   const fourStar = data.filter(c => c.rarity === 4).length;
-  const statsEl = document.createElementNS(NS, 'g');
-  statsEl.setAttribute('transform', `translate(${W - M.r - 130}, ${M.t + 14})`);
-  const statsBg = document.createElementNS(NS, 'rect');
-  statsBg.setAttribute('x', '-6'); statsBg.setAttribute('y', '-12');
-  statsBg.setAttribute('width', '136'); statsBg.setAttribute('height', '22');
-  statsBg.setAttribute('rx', '4'); statsBg.setAttribute('fill', 'rgba(15,13,10,0.6)');
-  statsBg.setAttribute('stroke', 'var(--border-gold)'); statsBg.setAttribute('stroke-width', '0.5');
-  statsEl.appendChild(statsBg);
-  const statsText = document.createElementNS(NS, 'text');
-  statsText.setAttribute('x', '0'); statsText.setAttribute('y', '3');
-  statsText.setAttribute('font-size', '10'); statsText.setAttribute('fill', 'var(--text-tertiary)');
-  statsText.textContent = `共${data.length}人 · ★5:${fiveStar} · ★4:${fourStar}`;
-  statsEl.appendChild(statsText);
-  svg.appendChild(statsEl);
+  // 样本量原本画成图内右上角的小胶囊，会压住最右侧数据标签（如「钟离」）且文字溢出底框；
+  // 改为放进图例行，作为一条独立的样本说明。
 
   sortedData.forEach((c, idx) => {
     const pos = positions[idx];
@@ -1125,6 +1101,8 @@ function renderScatter() {
           <div style="width:20px;height:2px;background:var(--gold);border-top:2px dashed var(--gold);opacity:0.6;"></div>
           <span style="font-size:12px;color:var(--text-secondary);">中位数线</span>
         </div>
+        <div style="width:1px;height:20px;background:var(--border);margin:0 4px;"></div>
+        <span style="font-size:12px;color:var(--text-tertiary);font-variant-numeric:tabular-nums;">样本 n=${data.length} · ★5 ${fiveStar} 人 · ★4 ${fourStar} 人</span>
       </div>`;
   }
 

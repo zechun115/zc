@@ -832,3 +832,13 @@ img {
   border-radius: 4px;
 }
 .heatmap-scroll::-webkit-scrollbar-track { background: transparent; }
+
+/* ==================== 窄屏：卡片标题避开右上角「导出数据」按钮 ==================== */
+/* 标题是块级元素，长标题会伸到绝对定位的导出按钮下方被遮住；
+   只在含导出按钮的卡片上留出右侧空位，不影响其他卡片排版。 */
+@media (max-width: 640px) {
+  .card:has(> .export-btn) > h3,
+  .card:has(> .export-btn) > .card-title {
+    padding-right: 96px;
+  }
+}

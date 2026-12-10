@@ -140,6 +140,9 @@ body::after {
 a { color: var(--gold-light); text-decoration: none; transition: color 0.2s; }
 a:hover { color: var(--gold); }
 img { max-width: 100%; display: block; }
+/* 全局 img 设为 block 后，跟在文字前的行内小图标（统一带 vertical-align 微调）
+   会独占一行、把后文挤到下一行；这里恢复行内流，只影响这类行内徽标。 */
+img[style*="vertical-align"] { display: inline-block; }
 
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: var(--surface); }

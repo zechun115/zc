@@ -886,3 +886,23 @@ code[style*="font-size"] {
   font-size: 13.5px !important;
   color: #C6C9D1 !important;
 }
+
+/* —— 窄屏排行榜：曲名列与指标列改上下两行 ——
+   .rank-side 里的「红心/评/播」是不换行的整体，宽度固定约 200px；
+   窄屏下它与曲名列争宽，曲名列会被压到 0 宽、曲名逐字竖排。
+   这里让两列换行，曲名先占满一行，指标移到下一行左对齐。 */
+@media (max-width: 560px) {
+  .rank-info:has(> .rank-side) { flex-wrap: wrap; }
+  .rank-text { flex: 1 1 100%; }
+  .rank-side {
+    flex: 1 1 100%;
+    align-items: flex-start;
+    margin-top: 3px;
+  }
+  .rank-side > div {
+    justify-content: flex-start !important;
+    white-space: normal !important;
+    flex-wrap: wrap !important;
+    row-gap: 2px !important;
+  }
+}
