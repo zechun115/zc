@@ -207,24 +207,28 @@ function renderRegion() {
       const isAlbum = t._source !== 'basic';
       const score = t.heatScore || 0;
       const platformIcons = isAlbum ? `
-        <div style="display:flex;gap:3px;margin-top:3px;">
+        <div style="display:flex;gap:3px;margin-top:3px;justify-content:flex-end;">
           ${t.neteaseUrl ? `<a href="${t.neteaseUrl}" target="_blank" rel="noopener" style="color:#FE2C55;font-size:10px;text-decoration:none;"><img src="assets/img/items/UI_ItemIcon_112001.png" style="width:10px;height:10px;vertical-align:-2px;" onerror="this.style.display='none'"/></a>` : ''}
           ${t.bilibiliUrl ? `<a href="${t.bilibiliUrl}" target="_blank" rel="noopener" style="color:#FB7299;font-size:10px;text-decoration:none;"><img src="assets/img/deco/UI_NameCardIcon_0.png" style="width:10px;height:10px;vertical-align:-2px;" onerror="this.style.display='none'"/></a>` : ''}
         </div>` : '';
       const metrics = isAlbum ? `
-        <div style="font-size:10px;color:var(--text-tertiary);display:flex;gap:6px;flex-wrap:wrap;">
+        <div class="rank-metrics" style="font-size:11px;color:var(--text-tertiary);display:flex;gap:8px;flex-wrap:nowrap;justify-content:flex-end;white-space:nowrap;">
           ${t.neteaseFav ? `<span style="color:#E2556E;" title="网易云红心/收藏数（客户端 UI 显示值）">红心${t.neteaseFav}</span>` : ''}
           ${t.neteaseCmt !== null && t.neteaseCmt !== undefined ? `<span style="color:#FE2C55;" title="网易云评论数（真实）"><img src="assets/img/items/UI_ItemIcon_112001.png" style="width:10px;height:10px;vertical-align:-2px;" onerror="this.style.display='none'"/>评${fmtCmt(t.neteaseCmt)}</span>` : ''}
           ${t.biliPlay !== null && t.biliPlay !== undefined ? `<span style="color:#FB7299;" title="B站相关视频播放量（真实）"><img src="assets/img/deco/UI_NameCardIcon_0.png" style="width:10px;height:10px;vertical-align:-2px;" onerror="this.style.display='none'"/>播${fmtPlay(t.biliPlay)}</span>` : ''}
-        </div>` : '<div style="font-size:10px;color:var(--text-quaternary);">暂无真实平台数据</div>';
+        </div>` : '<div class="rank-metrics" style="font-size:11px;color:var(--text-quaternary);white-space:nowrap;">暂无真实平台数据</div>';
       return `
         <li class="rank-item">
           <div class="rank-num ${i < 3 ? 'top' : ''}">${i + 1}</div>
           <div class="rank-info">
-            <div class="rank-name">${t.trackName || t.name}</div>
-            <div class="rank-meta">v${t.version || t.albumVersion || '-'} · ${isAlbum ? (t.albumName || '官方专辑') : '地区OST'}</div>
-            ${metrics}
-            ${platformIcons}
+            <div class="rank-text">
+              <div class="rank-name">${t.trackName || t.name}</div>
+              <div class="rank-meta">v${t.version || t.albumVersion || '-'} · ${isAlbum ? (t.albumName || '官方专辑') : '地区OST'}</div>
+            </div>
+            <div class="rank-side">
+              ${metrics}
+              ${platformIcons}
+            </div>
           </div>
           <div class="rank-val">
             ${score > 0 ? `<img src="assets/img/deco/UI_ItemIcon_105.png" style="width:10px;height:10px;vertical-align:-1px;" onerror="this.style.display='none'"/>${score}` : '—'}

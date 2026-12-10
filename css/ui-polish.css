@@ -571,6 +571,25 @@ svg text[font-size="10"][fill="var(--text-quaternary)"] {
   white-space: nowrap;
 }
 
+/* —— 地区排行榜：曲名/版本上下两行 + 指标独立右列 ——
+   原来 4 个块（曲名、版本·专辑、红心/评/播、平台图标）挤在 .rank-info 的单行 flex 里，
+   专辑名一长就把「评/播」挤到第二行，指标在不同行之间上下漂移、看起来像错行。
+   改为「文字列（两行）+ 指标列（右对齐、不换行）」后每行结构一致。 */
+.rank-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.rank-text .rank-name { line-height: 1.35; }
+.rank-text .rank-meta { margin-top: 2px; }
+.rank-side {
+  flex: 0 0 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.rank-side > div { max-width: 100%; }
+
 /* —— 榜单内 inline 小字数据标签（红心/评/播）提升字号与间距 —— */
 .rank-info div[style*="font-size:10px"] {
   font-size: 12px !important;

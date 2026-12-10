@@ -52,7 +52,10 @@
 /* ---------- 排行榜行 ---------- */
 .rank-row {
   display: grid;
-  grid-template-columns: 38px 1fr 150px 160px 74px 170px;
+  /* 曲名列给 1fr（实际长曲名约 300px 就够），把余量让给专辑名列：
+     实测专辑名最宽需 193px，原 150px 会从英文词中间截断（如 "The Stella…"）。
+     专辑列用 minmax 下限 150px，窄屏时先缩它，不挤压曲名。 */
+  grid-template-columns: 38px minmax(0, 1fr) minmax(150px, 215px) 130px 74px 165px;
   gap: 10px; align-items: center;
   padding: 9px 10px; border-bottom: 1px dashed var(--border);
   font-size: 12px; transition: background .12s;
@@ -100,7 +103,10 @@
 /* ---------- 专辑 mini 卡 ---------- */
 .album-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  /* 每卡正文可用宽度 = 卡宽 − 封面 120 − 间距/padding 20。
+     原来 310px 下限 → 1440 下 4 列、正文仅 ~176px，曲名只剩 6-7 个字可读；
+     提高到 360px 下限 → 1440 下 3 列、正文 ~288px，曲名可读到 10-13 字。 */
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
   gap: 14px;
 }
 .album-mini {

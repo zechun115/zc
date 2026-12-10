@@ -753,6 +753,16 @@ function renderBox() {
   title.textContent = '5星 vs 4星角色官方视频播放量分布对比';
   svg.appendChild(title);
 
+  // 中位数说明：原来直接把「5星中位:420」写在虚线顶端，正好压在最高的两根柱子上，
+  // 文字与柱体重叠。改为图内一句话说明，虚线本身保留颜色区分，不遮挡任何柱体。
+  const medNote = document.createElementNS(NS, 'text');
+  medNote.setAttribute('x', W / 2); medNote.setAttribute('y', M.t - 4);
+  medNote.setAttribute('text-anchor', 'middle');
+  medNote.setAttribute('font-size', '9.5');
+  medNote.setAttribute('fill', 'var(--text-tertiary)');
+  medNote.textContent = `虚线＝组内中位数（5星 ${Math.round(s5.med)} 万 · 4星 ${Math.round(s4.med)} 万，按播放量线性映射）；上下两半共用同一人数刻度`;
+  svg.appendChild(medNote);
+
   // 网格线与X轴标签
   for (let i = 0; i <= 4; i++) {
     const v = minV + (i / 4) * (maxV - minV);
@@ -771,6 +781,38 @@ function renderBox() {
     lab.textContent = Math.round(v);
     svg.appendChild(lab);
   }
+
+  // 左侧 Y 轴：镜像直方图两侧共用同一人数刻度，原图完全缺少人数刻度，
+  // 只能靠柱高猜数量；这里补齐轴线、0/中值/峰值刻度与轴标题（左留白 70px 原本空闲）。
+  const yAxisX = M.l - 8;
+  const yLine = document.createElementNS(NS, 'line');
+  yLine.setAttribute('x1', yAxisX); yLine.setAttribute('y1', M.t + 6);
+  yLine.setAttribute('x2', yAxisX); yLine.setAttribute('y2', H - M.b - 4);
+  yLine.setAttribute('stroke', 'var(--border)'); yLine.setAttribute('stroke-width', '1');
+  yLine.setAttribute('stroke-opacity', '0.6');
+  svg.appendChild(yLine);
+
+  const halfMax = Math.round(maxCount / 2);
+  const ticks = (halfMax > 0 && halfMax < maxCount)
+    ? [{ v: maxCount, y: M.t + 10 }, { v: halfMax, y: M.t + halfH - (halfH - 10) / 2 }, { v: 0, y: M.t + halfH },
+       { v: halfMax, y: M.t + halfH + 2 + (halfH - 10) / 2 }, { v: maxCount, y: M.t + halfH + 2 + (halfH - 10) }]
+    : [{ v: maxCount, y: M.t + 10 }, { v: 0, y: M.t + halfH }, { v: maxCount, y: M.t + halfH + 2 + (halfH - 10) }];
+  ticks.forEach(tk => {
+    const tick = document.createElementNS(NS, 'text');
+    tick.setAttribute('x', yAxisX - 6); tick.setAttribute('y', tk.y + 3);
+    tick.setAttribute('text-anchor', 'end');
+    tick.setAttribute('font-size', '9'); tick.setAttribute('fill', 'var(--text-tertiary)');
+    tick.textContent = String(tk.v);
+    svg.appendChild(tick);
+  });
+
+  const yTitle = document.createElementNS(NS, 'text');
+  yTitle.setAttribute('x', 14); yTitle.setAttribute('y', M.t + halfH);
+  yTitle.setAttribute('text-anchor', 'middle');
+  yTitle.setAttribute('font-size', '9.5'); yTitle.setAttribute('fill', 'var(--text-tertiary)');
+  yTitle.setAttribute('transform', `rotate(-90, 14, ${M.t + halfH})`);
+  yTitle.textContent = '角色数（人）';
+  svg.appendChild(yTitle);
 
   // 中心分隔线
   const centerLine = document.createElementNS(NS, 'line');
@@ -842,8 +884,8 @@ function renderBox() {
   baseLine.setAttribute('stroke-opacity', '0.45');
   svg.appendChild(baseLine);
 
-  // 均值/中位数标记线
-  function drawStatLine(value, color, label, yOffset) {
+  // 均值/中位数标记线（说明文字已统一放到图顶一行，避免压住柱体）
+  function drawStatLine(value, color) {
     const x = M.l + ((value - minV) / (maxV - minV)) * w;
     const line = document.createElementNS(NS, 'line');
     line.setAttribute('x1', x); line.setAttribute('y1', M.t + 5);
@@ -851,20 +893,10 @@ function renderBox() {
     line.setAttribute('stroke', color); line.setAttribute('stroke-width', '1.5');
     line.setAttribute('stroke-dasharray', '5,3'); line.setAttribute('opacity', '0.8');
     svg.appendChild(line);
-
-    const lab = document.createElementNS(NS, 'text');
-    lab.setAttribute('x', x + 5); lab.setAttribute('y', yOffset);
-    lab.setAttribute('font-size', '9'); lab.setAttribute('font-weight', '600');
-    lab.setAttribute('fill', color);
-    lab.setAttribute('paint-order', 'stroke');
-    lab.setAttribute('stroke', 'var(--surface-elevated)');
-    lab.setAttribute('stroke-width', '3');
-    lab.textContent = `${label}:${Math.round(value)}`;
-    svg.appendChild(lab);
   }
 
-  drawStatLine(s5.med, '#F59E0B', '5星中位', M.t + 14);
-  drawStatLine(s4.med, '#6366F1', '4星中位', H - M.b - 8);
+  drawStatLine(s5.med, '#F59E0B');
+  drawStatLine(s4.med, '#6366F1');
 
   // 图例
   const legend = document.createElementNS(NS, 'g');
