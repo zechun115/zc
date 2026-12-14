@@ -352,133 +352,104 @@ const ELEMENT_COLORS = {
  *   全部指标在渲染时由 getRealByName() 从 TRACK_REAL 读取实测值
  *   （网易云单曲评论数、B站「原神+曲名」相关视频播放量）；
  *   查不到实测值的曲目不计入任何统计与排名。
- *   数据对应官方发行 OST：
- *     「风与牧歌之城」、「皎月云间之梦」、「珍珠之歌」、
- *     「智妙明论之林」、「白露澈明之泉」、「炽烈的还魂诗」、「空月之歌」
+ *   2026-12-14 校正：删除无法在官方发行中核实的曲名（地点名 / 专辑名 / 自拟标题），
+ *   只保留官方专辑曲目，曲名一律用官方原名，版本取该曲所属专辑版本。
  * ════════════════════════════════════════════════════════════════ */
-// 剧情音乐
+// 剧情音乐（2026-12-14 校正：仅保留可在官方专辑中逐条核实的曲目，曲名用官方原名）
 const STORY_TRACKS = [
-  { name: "神女劈观",       region: "liyue",   version: "2.4" },
-  { name: "轻涟",           region: "fontaine", version: "4.2" },
-  { name: "岩壑之崩",       region: "liyue",   version: "1.5" },
-  { name: "哀息之茧",       region: "inazuma",  version: "2.5" },
-  { name: "大梦的曲调",     region: "sumeru",   version: "3.0" },
-  { name: "咏歌与凯旋",     region: "fontaine", version: "4.3" },
-  { name: "天穹的牧歌",     region: "mondstadt",version: "1.2" },
-  { name: "炽烈的还魂诗",   region: "natlan",   version: "5.0" },
-  { name: "空月之歌",       region: "nodkrai",  version: "6.0" },
-  { name: "月之终曲",       region: "nodkrai",  version: "6.4" },
-  { name: "北风凯歌",       region: "mondstadt",version: "6.4" },
-  { name: "捕风的归客",     region: "mondstadt",version: "6.4" },
-  { name: "千灵节序曲",     region: "fontaine", version: "6.7" },
-  { name: "望月",           region: "nodkrai",  version: "6.7" },
-  { name: "霜月降临",       region: "nodkrai",  version: "6.7" },
-  { name: "无神怜爱的雪国", region: "snezhnaya", version: "7.0" },
-  { name: "银昼寒光",       region: "snezhnaya", version: "7.0" },
-  { name: "黑雪鹄的夜梦",   region: "snezhnaya", version: "7.0" },
-  { name: "往冥府的安魂歌", region: "snezhnaya", version: "7.1" },
-  { name: "琴弦呀琴弦",     region: "snezhnaya", version: "7.1" },
-  { name: "愿逐月华照君明", region: "liyue",     version: "7.1" }
+  { name: "神女劈观·唤情", region: "liyue", version: "2.4" },
+  { name: "轻涟", region: "fontaine", version: "4.2" },
+  { name: "岩壑之崩", region: "liyue", version: "1.6" },
+  { name: "哀息之茧", region: "inazuma", version: "2.4" },
+  { name: "和合大梦的曲调", region: "sumeru", version: "3.0" },
+  { name: "咏歌与凯旋", region: "fontaine", version: "4.0" },
+  { name: "炽烈的还魂诗·众灵颂", region: "natlan", version: "5.0" },
+  { name: "捕风的归客", region: "mondstadt", version: "3.0" },
+  { name: "无神怜爱的雪国", region: "snezhnaya", version: "3.0" },
+  { name: "往冥府的安魂歌", region: "snezhnaya", version: "3.0" },
+  { name: "银昼寒光", region: "snezhnaya", version: "7.0" },
+  { name: "黑雪鹄的夜梦", region: "snezhnaya", version: "7.0" },
+  { name: "琴弦呀，琴弦", region: "snezhnaya", version: "7.0" }
 ];
 
 // 地区音乐（含版本信息）
 /* ════════════════════════════════════════════════════════════════
- * REGION_TRACKS 地区音乐清单
- *   本表只登记曲名 / 版本，不含任何指标字段。
- *   指标一律来自 ALBUMS + TRACK_REAL 的实测值（getTracksByRegion），
- *   匹配不到专辑实测数据的曲目在页面上显示「暂无真实平台数据」。
+ * REGION_TRACKS 地区音乐清单（2026-12-14 校正）
+ *   本表只登记曲名 / 版本，不含任何指标字段，全部为官方专辑曲目（曲名取中文原名）。
+ *   选取规则：该地区官方专辑曲目中，按网易云评论数取前 6（other 取前 5），已与剧情曲去重。
+ *   指标一律来自 ALBUMS + TRACK_REAL 的实测值（getTracksByRegion）。
  * ════════════════════════════════════════════════════════════════ */
 const REGION_TRACKS = {
   mondstadt: [
-    { name: "蒙德",       version: "1.0" },
-    { name: "晨曦酒庄",   version: "1.0" },
-    { name: "风起的思念", version: "1.2" },
-    { name: "蒲公英的约定", version: "1.0" },
-    { name: "龙脊雪山",   version: "1.2" },
-    { name: "风与牧歌之城", version: "1.0" },
-    { name: "北风凯歌",   version: "6.4" },
-    { name: "捕风的归客", version: "6.4" },
-    { name: "天穹的牧歌", version: "1.2" }
+    { name: "原神", version: "1.0" },
+    { name: "皎洁的笑颜", version: "1.2" },
+    { name: "冰封交响曲", version: "1.0" },
+    { name: "终天的闭幕曲", version: "1.0" },
+    { name: "雪掩的往事", version: "1.2" },
+    { name: "梦之咏叹", version: "1.0" }
   ],
   liyue: [
-    { name: "璃月",       version: "1.1" },
-    { name: "杯中明月",   version: "1.1" },
-    { name: "听书人",     version: "1.5" },
-    { name: "神女劈观",   version: "2.4" },
-    { name: "岩壑之崩",   version: "1.5" },
-    { name: "天权为尊",   version: "1.1" },
-    { name: "层岩巨渊",   version: "2.6" },
-    { name: "海灯节",     version: "1.3" },
-    { name: "愿逐月华照君明", version: "7.1" }
+    { name: "璃月", version: "1.1" },
+    { name: "疾如猛火", version: "1.1" },
+    { name: "华灯星聚", version: "2.4" },
+    { name: "鲜衣游侠", version: "1.1" },
+    { name: "杯中明月", version: "1.1" },
+    { name: "希望的明日", version: "1.1" }
   ],
   inazuma: [
-    { name: "稻妻",       version: "2.0" },
-    { name: "寂远无妄之国", version: "2.0" },
-    { name: "哀息之茧",   version: "2.5" },
-    { name: "浮世之华",   version: "2.1" },
-    { name: "雷电将军",   version: "2.1" },
-    { name: "神里流",     version: "2.0" }
+    { name: "斩雾破竹", version: "2.0" },
+    { name: "稻妻", version: "2.0" },
+    { name: "寒光裂涛", version: "2.4" },
+    { name: "雷霆的威光", version: "2.4" },
+    { name: "华散之缘", version: "2.0" },
+    { name: "悠远的关怀", version: "2.0" }
   ],
   sumeru: [
-    { name: "须弥",       version: "3.0" },
-    { name: "大梦的曲调", version: "3.0" },
-    { name: "森林书",     version: "3.0" },
-    { name: "沙海遗曲",   version: "3.1" },
-    { name: "智慧之树",   version: "3.2" },
-    { name: "须弥城",     version: "3.0" }
+    { name: "几初的智愿", version: "3.0" },
+    { name: "喧繁之港", version: "3.0" },
+    { name: "三千娑世御咏歌", version: "3.4" },
+    { name: "须弥", version: "3.0" },
+    { name: "洄映的漩流", version: "3.0" },
+    { name: "花与树的女儿们", version: "3.4" }
   ],
   fontaine: [
-    { name: "枫丹",       version: "4.0" },
-    { name: "轻涟",       version: "4.2" },
-    { name: "咏歌与凯旋", version: "4.3" },
-    { name: "水下华尔兹", version: "4.0" },
-    { name: "审判庭",     version: "4.1" },
-    { name: "梅洛彼得堡", version: "4.1" },
-    { name: "千灵节序曲", version: "6.7" }
+    { name: "枫丹", version: "4.0" },
+    { name: "时暮的思眷", version: "4.0" },
+    { name: "轻雨何故落", version: "4.0" },
+    { name: "花与剑的轮舞", version: "4.0" },
+    { name: "水仙十字安眠曲", version: "4.3" },
+    { name: "流光过隙", version: "4.0" }
   ],
   natlan: [
-    { name: "纳塔",       version: "5.0" },
-    { name: "炽烈的还魂诗", version: "5.0" },
-    { name: "部族之歌",   version: "5.0" },
-    { name: "火山律动",   version: "5.0" }
+    { name: "纳塔", version: "5.0" },
+    { name: "苍原的颂灵歌", version: "5.0" },
+    { name: "灼火之心", version: "5.3" },
+    { name: "夜诞的花冠", version: "5.3" },
+    { name: "为一切战争的终结", version: "5.3" },
+    { name: "小小的新朋友", version: "5.0" }
   ],
   nodkrai: [
-    { name: "挪德卡莱",   version: "6.0" },
-    { name: "空月之歌",   version: "6.0" },
-    { name: "霜月之子",   version: "6.0" },
-    { name: "执灯人之誓", version: "6.0" },
-    { name: "皮拉米达城", version: "6.0" },
-    { name: "月之终曲",   version: "6.4" },
-    { name: "虚海望",     version: "6.4" },
-    { name: "魔女的花园", version: "6.4" },
-    { name: "望月",       version: "6.7" },
-    { name: "霜月降临",   version: "6.7" },
-    { name: "杜南纳深坑", version: "6.7" },
-    { name: "千灵节回响", version: "6.7" }
+    { name: "挪德卡莱", version: "6.0" },
+    { name: "新月的摇篮曲（其一）：伴月同眠", version: "6.0" },
+    { name: "七见断灭智论抄", version: "6.5" },
+    { name: "白鸽之诗", version: "6.5" },
+    { name: "晚祷的铃歌", version: "6.0" },
+    { name: "柔月下的暗鸦", version: "6.5" }
   ],
   snezhnaya: [
-    { name: "至冬",       version: "1.0" },
-    { name: "冰之女皇",   version: "1.0" },
-    { name: "愚人众",     version: "1.1" },
-    { name: "至冬城",     version: "1.0" },
-    { name: "北国银行",   version: "1.1" },
-    { name: "壁炉之家",   version: "5.1" },
-    { name: "古兽冰原",   version: "7.0" },
-    { name: "白桦雪葬地", version: "7.0" },
-    { name: "永凝冻土",   version: "7.0" },
-    { name: "焰羽谷",     version: "7.0" },
-    { name: "霜殛寒峰",   version: "7.0" },
-    { name: "夜隐晓至",   version: "7.0" },
-    { name: "零露漙然",   version: "7.0" },
-    { name: "往冥府的安魂歌", version: "7.1" },
-    { name: "琴弦呀琴弦", version: "7.1" }
+    { name: "我曾经爱过你", version: "7.0" },
+    { name: "至冬", version: "7.0" },
+    { name: "织于雾中的吟咏", version: "7.0" },
+    { name: "奥黛塔，快陪我去堆个雪人吧", version: "7.0" },
+    { name: "雪色的再会", version: "7.0" },
+    { name: "疾行锐进", version: "7.0" }
   ],
   other: [
-    { name: "旅行者",     version: "1.0" },
-    { name: "深渊",       version: "1.0" },
-    { name: "异界来客",   version: "2.1" },
-    { name: "流浪的回响", version: "3.3" },
-    { name: "虚渊暗星",   version: "5.7" }
+    { name: "风息的离别诗", version: "6.8" },
+    { name: "寂夜月如锋", version: "6.8" },
+    { name: "望月者的心愿", version: "6.8" },
+    { name: "须臾的舒闲", version: "6.8" },
+    { name: "十界一念无二论", version: "6.8" }
   ]
 };
 
@@ -4301,7 +4272,7 @@ const ALBUMS = [
     ]
   },
   // ===== 流星的轨迹（version）=====
-  { id:"307419059", name:"原神-流星的轨迹 Footprints of the Traveler", type:"version", region:null, trackCount:50, releaseDate:"2022-09-19", version:"3.0",
+  { id:"307419059", name:"原神-流星的轨迹 Footprints of the Traveler", type:"version", region:null, trackCount:53, releaseDate:"2022-09-19", version:"3.0",
     neteaseUrl:"https://music.163.com/#/album?id=152022462",
     neteaseAlbumId:"152022462",
     desc:"《原神》版本PV主题OST《流星的轨迹 Footprints of the Traveler》正式上线，专辑收录自原神1.1版本起由HOYO-MiX音乐团队为《原神》版本PV创作的原声音乐。 本张专辑将持续更新，逐一收录后续版本PV音乐",
@@ -4456,6 +4427,15 @@ const ALBUMS = [
       {name:"映夏！归乡？千灵节！Sunny Summer Fontinalia", realData:true, source:"netease_api", 
         neteaseUrl:"https://music.163.com/#/song?id=3397873401", ncmId:"3397873401", 
         bilibiliUrl:"https://search.bilibili.com/all?keyword=映夏！归乡？千灵节！Sunny Summ 原神&order=click"},
+      {name:"无神怜爱的雪国 Everwinter Without Mercy", realData:true, source:"netease_api", 
+        neteaseUrl:"https://music.163.com/#/song?id=3417762515", ncmId:"3417762515", 
+        bilibiliUrl:"https://search.bilibili.com/all?keyword=无神怜爱的雪国 原神&order=click"},
+      {name:"往冥府的安魂歌 A Rekviem for the Underworld", realData:true, source:"netease_api", 
+        neteaseUrl:"https://music.163.com/#/song?id=3438690348", ncmId:"3438690348", 
+        bilibiliUrl:"https://search.bilibili.com/all?keyword=往冥府的安魂歌 原神&order=click"},
+      {name:"坏灭肇始之时 Hour of Ruin", realData:true, source:"netease_api", 
+        neteaseUrl:"https://music.163.com/#/song?id=3455084118", ncmId:"3455084118", 
+        bilibiliUrl:"https://search.bilibili.com/all?keyword=坏灭肇始之时 原神&order=click"},
     ]
   },
   // ===== 珍珠之歌2（version）=====
@@ -6280,7 +6260,7 @@ const ALBUMS = [
  *   官方没有发行的曲名，ncmId / neteaseCmt 一律置 null，不再拿同名二创的数字顶替；
  *   同日对缺失的 B站播放量逐首补采，仍按标题+音乐内容双条件裁定。
  */
-const TRACK_EXTRA = {"天穹的牧歌":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"大梦的曲调":{"ncmId":"1992344596","neteaseCmt":2101,"biliPlay":72932},"月之终曲":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"千灵节序曲":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"北风凯歌":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"神女劈观":{"ncmId":"1910911958","neteaseCmt":43285,"biliPlay":38159080},"空月之歌":{"ncmId":null,"neteaseCmt":null,"biliPlay":10858455},"望月":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"霜月降临":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"无神怜爱的雪国":{"ncmId":"3417762515","neteaseCmt":120,"biliPlay":2462997},"银昼寒光":{"ncmId":"3437730045","neteaseCmt":136,"biliPlay":529},"黑雪鹄的夜梦":{"ncmId":"3437729506","neteaseCmt":131,"biliPlay":1097},"蒙德":{"ncmId":"1455707352","neteaseCmt":2578,"biliPlay":146317},"往冥府的安魂歌":{"ncmId":"3438690348","neteaseCmt":43,"biliPlay":3726332},"风起的思念":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"蒲公英的约定":{"ncmId":null,"neteaseCmt":null,"biliPlay":212451},"琴弦呀琴弦":{"ncmId":null,"neteaseCmt":null,"biliPlay":591696},"龙脊雪山":{"ncmId":null,"neteaseCmt":null,"biliPlay":4205335},"听书人":{"ncmId":null,"neteaseCmt":null,"biliPlay":59143348},"寂远无妄之国":{"ncmId":null,"neteaseCmt":null,"biliPlay":529},"风与牧歌之城":{"ncmId":null,"neteaseCmt":null,"biliPlay":792},"海灯节":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"层岩巨渊":{"ncmId":null,"neteaseCmt":null,"biliPlay":343168},"浮世之华":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"森林书":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"沙海遗曲":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"智慧之树":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"神里流":{"ncmId":null,"neteaseCmt":null,"biliPlay":92},"雷电将军":{"ncmId":null,"neteaseCmt":null,"biliPlay":27551100},"水下华尔兹":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"部族之歌":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"审判庭":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"须弥城":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"梅洛彼得堡":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"执灯人之誓":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"皮拉米达城":{"ncmId":null,"neteaseCmt":null,"biliPlay":349340},"霜月之子":{"ncmId":null,"neteaseCmt":null,"biliPlay":5594},"虚海望":{"ncmId":null,"neteaseCmt":null,"biliPlay":66030},"杜南纳深坑":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"千灵节回响":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"魔女的花园":{"ncmId":null,"neteaseCmt":null,"biliPlay":63085},"冰之女皇":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"至冬":{"ncmId":"3437729502","neteaseCmt":757,"biliPlay":2463006},"愚人众":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"北国银行":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"古兽冰原":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"至冬城":{"ncmId":null,"neteaseCmt":null,"biliPlay":2847},"壁炉之家":{"ncmId":null,"neteaseCmt":null,"biliPlay":1291},"焰羽谷":{"ncmId":null,"neteaseCmt":null,"biliPlay":325138},"霜殛寒峰":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"夜隐晓至":{"ncmId":"3437729503","neteaseCmt":46,"biliPlay":442},"永凝冻土":{"ncmId":null,"neteaseCmt":null,"biliPlay":2108},"零露漙然":{"ncmId":"3437729504","neteaseCmt":90,"biliPlay":2649},"流浪的回响":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"异界来客":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"旅行者":{"ncmId":null,"neteaseCmt":null,"biliPlay":188},"虚渊暗星":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"深渊":{"ncmId":null,"neteaseCmt":null,"biliPlay":null}};
+const TRACK_EXTRA = {};
 
 
 
@@ -6298,9 +6278,9 @@ const TRACK_EXTRA = {"天穹的牧歌":{"ncmId":null,"neteaseCmt":null,"biliPlay
 
 
 
-/* ======== 真实平台数据（网易云评论数 2026-11-04 复采；红心数 2026-11-07 首采 + 2026-11-11 客户端 UI 全量复采；B站相关视频播放量 2026-11-11 全量严格复核） ========
- * neteaseCmt → 网易云单曲评论总数（真实接口，精确值，1712/1712）
- * neteaseFav → 网易云单曲红心/收藏数（客户端迷你播放条 UI 显示值原文；<1000 精确，999+/1w+/10w+/100w+ 为客户端粗粒度标签，未做估算；1712/1712）
+/* ======== 真实平台数据（网易云评论数 2026-11-04 复采；红心数 2026-11-07 首采 + 2026-11-11 客户端 UI 全量复采 + 2026-12-14 补采 49 首；B站相关视频播放量 2026-11-11 全量严格复核） ========
+ * neteaseCmt → 网易云单曲评论总数（真实接口，精确值，1909/1909）
+ * neteaseFav → 网易云单曲红心/收藏数（客户端迷你播放条 UI 显示值原文；<1000 精确，999+/1w+/10w+/100w+ 为客户端粗粒度标签，未做估算；1908/1909，仅《奥黛塔，快陪我去堆个雪人吧》客户端搜索无建议词未采到，保持 null）
  * biliPlay   → B站搜索中「标题确实包含该曲名（中文全名或英文全名）」的最相关视频播放量（真实接口数值）
  *   2026-11-11 对全量逐首复核：首轮仅取搜索前 5 条最大播放数、未校验标题，会把攻略/全收集等无关视频计入，已全部重采并更正。
  *   每条采信记录（bvid / 视频标题 / 播放量 / 关键词）见 tools/_biliplay_verify_log.json 与 tools/_biliplay_retry_log.json，可逐条打开 B站核实。
@@ -15332,37 +15312,37 @@ const TRACK_REAL = {
   "3437729483": {
     "neteaseCmt": 83,
     "biliPlay": 3341,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437729484": {
     "neteaseCmt": 526,
     "biliPlay": 2303,
-    "neteaseFav": null
+    "neteaseFav": "1w+"
   },
   "3437729485": {
     "neteaseCmt": 28,
     "biliPlay": 901,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437729486": {
     "neteaseCmt": 37,
     "biliPlay": 959,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437729487": {
     "neteaseCmt": 43,
     "biliPlay": 1125,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437729488": {
     "neteaseCmt": 33,
     "biliPlay": 1080,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437729489": {
     "neteaseCmt": 12,
     "biliPlay": 692,
-    "neteaseFav": null
+    "neteaseFav": "718"
   },
   "3437729490": {
     "neteaseCmt": 20,
@@ -15372,7 +15352,7 @@ const TRACK_REAL = {
   "3437729491": {
     "neteaseCmt": 53,
     "biliPlay": 960,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437729492": {
     "neteaseCmt": 65,
@@ -15387,7 +15367,7 @@ const TRACK_REAL = {
   "3437729494": {
     "neteaseCmt": 136,
     "biliPlay": 188,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437729495": {
     "neteaseCmt": 71,
@@ -15402,12 +15382,12 @@ const TRACK_REAL = {
   "3437729497": {
     "neteaseCmt": 44,
     "biliPlay": 433,
-    "neteaseFav": null
+    "neteaseFav": "944"
   },
   "3437729498": {
     "neteaseCmt": 48,
     "biliPlay": 407,
-    "neteaseFav": null
+    "neteaseFav": "871"
   },
   "3437729499": {
     "neteaseCmt": 25,
@@ -15422,7 +15402,7 @@ const TRACK_REAL = {
   "3437729501": {
     "neteaseCmt": 41,
     "biliPlay": 782,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437729502": {
     "neteaseCmt": 816,
@@ -15482,7 +15462,7 @@ const TRACK_REAL = {
   "3437729513": {
     "neteaseCmt": 855,
     "biliPlay": 275624,
-    "neteaseFav": null
+    "neteaseFav": "1w+"
   },
   "3437729514": {
     "neteaseCmt": 28,
@@ -15492,7 +15472,7 @@ const TRACK_REAL = {
   "3437729515": {
     "neteaseCmt": 48,
     "biliPlay": 1251,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437729516": {
     "neteaseCmt": 91,
@@ -15507,7 +15487,7 @@ const TRACK_REAL = {
   "3437729518": {
     "neteaseCmt": 69,
     "biliPlay": 1737,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437729519": {
     "neteaseCmt": 51,
@@ -15522,7 +15502,7 @@ const TRACK_REAL = {
   "3437729521": {
     "neteaseCmt": 21,
     "biliPlay": 654,
-    "neteaseFav": null
+    "neteaseFav": "978"
   },
   "3437729522": {
     "neteaseCmt": 212,
@@ -15537,7 +15517,7 @@ const TRACK_REAL = {
   "3437729524": {
     "neteaseCmt": 34,
     "biliPlay": 746,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437729525": {
     "neteaseCmt": 14,
@@ -15547,22 +15527,22 @@ const TRACK_REAL = {
   "3437729526": {
     "neteaseCmt": 28,
     "biliPlay": 489,
-    "neteaseFav": null
+    "neteaseFav": "698"
   },
   "3437729527": {
     "neteaseCmt": 105,
     "biliPlay": 1213,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437729528": {
     "neteaseCmt": 61,
     "biliPlay": 632,
-    "neteaseFav": null
+    "neteaseFav": "866"
   },
   "3437729529": {
     "neteaseCmt": 95,
     "biliPlay": 789,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437729530": {
     "neteaseCmt": 177,
@@ -15572,12 +15552,12 @@ const TRACK_REAL = {
   "3437729531": {
     "neteaseCmt": 129,
     "biliPlay": 5060,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437730032": {
     "neteaseCmt": 645,
     "biliPlay": 2896,
-    "neteaseFav": null
+    "neteaseFav": "1w+"
   },
   "3437730033": {
     "neteaseCmt": 35,
@@ -15592,27 +15572,27 @@ const TRACK_REAL = {
   "3437730035": {
     "neteaseCmt": 21,
     "biliPlay": 818,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437730036": {
     "neteaseCmt": 56,
     "biliPlay": 1189,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437730037": {
     "neteaseCmt": 99,
     "biliPlay": 2276,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437730038": {
     "neteaseCmt": 24,
     "biliPlay": 1185,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437730039": {
     "neteaseCmt": 32,
     "biliPlay": 1036,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437730040": {
     "neteaseCmt": 98,
@@ -15622,7 +15602,7 @@ const TRACK_REAL = {
   "3437730041": {
     "neteaseCmt": 32,
     "biliPlay": 635,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437730042": {
     "neteaseCmt": 202,
@@ -15637,7 +15617,7 @@ const TRACK_REAL = {
   "3437730044": {
     "neteaseCmt": 198,
     "biliPlay": 4937,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437730045": {
     "neteaseCmt": 152,
@@ -15702,12 +15682,12 @@ const TRACK_REAL = {
   "3437730057": {
     "neteaseCmt": 44,
     "biliPlay": 1505,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437730058": {
     "neteaseCmt": 78,
     "biliPlay": 1439,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437730059": {
     "neteaseCmt": 97,
@@ -15722,12 +15702,12 @@ const TRACK_REAL = {
   "3437730061": {
     "neteaseCmt": 45,
     "biliPlay": 78846,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437730062": {
     "neteaseCmt": 30,
     "biliPlay": 725,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437730063": {
     "neteaseCmt": 54,
@@ -15737,7 +15717,7 @@ const TRACK_REAL = {
   "3437730064": {
     "neteaseCmt": 30,
     "biliPlay": 736,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437730065": {
     "neteaseCmt": 29,
@@ -15747,7 +15727,7 @@ const TRACK_REAL = {
   "3437730066": {
     "neteaseCmt": 88,
     "biliPlay": 8524,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437730067": {
     "neteaseCmt": 107,
@@ -15757,22 +15737,22 @@ const TRACK_REAL = {
   "3437730068": {
     "neteaseCmt": 43,
     "biliPlay": 633,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437730069": {
     "neteaseCmt": 363,
     "biliPlay": 2079,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437730070": {
     "neteaseCmt": 24,
     "biliPlay": 526,
-    "neteaseFav": null
+    "neteaseFav": "738"
   },
   "3437730071": {
     "neteaseCmt": 39,
     "biliPlay": 595,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437730072": {
     "neteaseCmt": 88,
@@ -15782,12 +15762,12 @@ const TRACK_REAL = {
   "3437730073": {
     "neteaseCmt": 427,
     "biliPlay": 133462,
-    "neteaseFav": null
+    "neteaseFav": "1w+"
   },
   "3437730074": {
     "neteaseCmt": 142,
     "biliPlay": 1293,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437730695": {
     "neteaseCmt": 32,
@@ -15797,12 +15777,12 @@ const TRACK_REAL = {
   "3437730696": {
     "neteaseCmt": 47,
     "biliPlay": 776,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437730697": {
     "neteaseCmt": 74,
     "biliPlay": 1427,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437730698": {
     "neteaseCmt": 192,
@@ -15817,7 +15797,7 @@ const TRACK_REAL = {
   "3437733164": {
     "neteaseCmt": 43,
     "biliPlay": 2487,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437733165": {
     "neteaseCmt": 260,
@@ -15832,7 +15812,7 @@ const TRACK_REAL = {
   "3437733167": {
     "neteaseCmt": 37,
     "biliPlay": 1736,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3437733168": {
     "neteaseCmt": 84,
@@ -15842,17 +15822,32 @@ const TRACK_REAL = {
   "3453918279": {
     "neteaseCmt": 703,
     "biliPlay": 1229,
-    "neteaseFav": null
+    "neteaseFav": "1w+"
   },
   "3453918280": {
     "neteaseCmt": 63,
     "biliPlay": 786,
-    "neteaseFav": null
+    "neteaseFav": "999+"
   },
   "3453918921": {
     "neteaseCmt": 40,
     "biliPlay": 1229,
-    "neteaseFav": null
+    "neteaseFav": "999+"
+  },
+  "3417762515": {
+    "neteaseCmt": 130,
+    "biliPlay": 2462997,
+    "neteaseFav": "999+"
+  },
+  "3438690348": {
+    "neteaseCmt": 43,
+    "biliPlay": 3726332,
+    "neteaseFav": "999+"
+  },
+  "3455084118": {
+    "neteaseCmt": 110,
+    "biliPlay": 1995,
+    "neteaseFav": "999+"
   }
 };
 

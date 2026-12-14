@@ -120,7 +120,7 @@ function renderRegionKpis() {
   const tp = rows.reduce((s, r) => s + r.tp, 0);
   const cards = [
     { icon: 'assets/img/icons/秘境.png', v: rows.length, l: '覆盖地区数', tip: '有至少一项实测指标的地区数（含“其他”）' },
-    { icon: 'assets/img/items/UI_ItemIcon_210.png', v: n, l: '曲目样本 n', tip: '至少有一项评论或播放实测的精选曲目数' },
+    { icon: 'assets/img/items/UI_ItemIcon_210.png', v: n, l: '曲目样本 n', tip: '至少有一项评论或播放实测的曲目数' },
     { icon: 'assets/img/items/UI_ItemIcon_112001.png', v: fmtCmt(tc), l: '评论总量', tip: `仅累计评论有效的 ${nc} 首（缺失不按 0）` },
     { icon: 'assets/img/deco/UI_NameCardIcon_0.png', v: fmtPlay(tp), l: '播放总量', tip: `仅累计播放有效的 ${np} 首（缺失不按 0）` },
     { icon: 'assets/img/deco/UI_ItemIcon_201.png', v: nf, l: '红心实测 n', tip: '有客户端 UI 红心标签的曲目数（粗粒度）' },
@@ -299,9 +299,9 @@ function renderRegion() {
       const items = [];
       const push = (title, body) => items.push(`<li class="an-concl-item"><span class="cc-idx">${items.length + 1}</span><span class="cc-body"><span class="cc-title">${title}</span>${body}</span></li>`);
 
-      push('样本是人工精选的地区曲目，不是全量专辑',
+      push('样本是该地区官方专辑中的全部曲目，不是人工挑选',
         `共覆盖 <em>${rows.length}</em> 个地区、<em>${totals.n}</em> 首至少有一项指标的曲目（评论有效 n=${totals.nc}，播放有效 n=${totals.np}，两项同时有效 n=${totals.nb}）。` +
-        `排名与结论只代表当前精选样本，样本构成变化会直接改变名次，不能当成地区全部官方音乐的体检结果。`);
+        `排名与结论只代表当前样本（官方专辑曲目按中文曲名去重），专辑增减或去重口径变化会改变名次，不等同于地区全部音乐作品的体检结果。`);
 
       if (totals.nf) {
         push('红心为客户端 UI 粗粒度标签，只能分层不能精算',

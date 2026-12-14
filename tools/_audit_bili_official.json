@@ -1,0 +1,719 @@
+[
+ {
+  "name": "神女劈观",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": "<HTTPError 412: 'Precondition Failed'>"
+ },
+ {
+  "name": "大梦的曲调",
+  "verdict": "music",
+  "official": [],
+  "music": [
+   {
+    "bvid": "BV1Md4y1G72w",
+    "title": "【有手就行】须弥 - 桓那兰那BGM（大梦的曲调）单音版（附谱）",
+    "author": "指尖灬旋律丿",
+    "play": 717141,
+    "pubdate": 1661876049
+   },
+   {
+    "bvid": "BV1qg411276K",
+    "title": "大梦的曲调（桓那兰那BGM）原神演奏（附谱）",
+    "author": "是星璃啦",
+    "play": 73215,
+    "pubdate": 1663910892
+   },
+   {
+    "bvid": "BV1uxhd6QE6b",
+    "title": "【原神演奏】超简单！单音耳扒《大梦的曲调》沃雅妮莎版",
+    "author": "龙零洛Nolio",
+    "play": 1586,
+    "pubdate": 1790439577
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "天穹的牧歌",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": null
+ },
+ {
+  "name": "空月之歌",
+  "verdict": "official",
+  "official": [
+   {
+    "bvid": "BV1v1gGzqEVP",
+    "title": "《原神》空月之歌PV——「月夜的叙事诗」",
+    "author": "原神",
+    "play": 10916352,
+    "pubdate": 1753156800
+   }
+  ],
+  "music": [
+   {
+    "bvid": "BV18skFBsEeM",
+    "title": "新主线响起挪德卡莱主题曲的那一刻，空月之歌正式封神！",
+    "author": "尘世梦云",
+    "play": 2686610,
+    "pubdate": 1768481853
+   },
+   {
+    "bvid": "BV13J2sBzE5b",
+    "title": "【原神/4K大电影】空月之歌主线剧情电影版（完结）",
+    "author": "兰洱多LARUTO",
+    "play": 42111,
+    "pubdate": 1765000860
+   },
+   {
+    "bvid": "BV1AUNH6mECF",
+    "title": "一个视频看完空月之歌全部过场动画【4K沉浸式观影】（2025.9.10～2026.7.1）",
+    "author": "星忆月眠",
+    "play": 22242,
+    "pubdate": 1783695961
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "月之终曲",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": null
+ },
+ {
+  "name": "北风凯歌",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": null
+ },
+ {
+  "name": "千灵节序曲",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": null
+ },
+ {
+  "name": "望月",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": "<HTTPError 412: 'Precondition Failed'>"
+ },
+ {
+  "name": "霜月降临",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": null
+ },
+ {
+  "name": "无神怜爱的雪国",
+  "verdict": "official",
+  "official": [
+   {
+    "bvid": "BV1EpGA6uEDX",
+    "title": "《原神》7.0版本PV：「无神怜爱的雪国」",
+    "author": "原神",
+    "play": 4351949,
+    "pubdate": 1785503400
+   }
+  ],
+  "music": [
+   {
+    "bvid": "BV1XDCCzuEkN",
+    "title": "【超越PV】无神怜爱的雪国",
+    "author": "最终十六炼",
+    "play": 674,
+    "pubdate": 1797220800
+   },
+   {
+    "bvid": "BV1YMG36SEJ9",
+    "title": "《原神》7.0版本PV：「无神怜爱的雪国」（无水印）",
+    "author": "米家戏社",
+    "play": 305,
+    "pubdate": 1785571908
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "往冥府的安魂歌",
+  "verdict": "official",
+  "official": [
+   {
+    "bvid": "BV1yuY96rEL7",
+    "title": "《原神》7.1版本PV：「往冥府的安魂歌」",
+    "author": "原神",
+    "play": 3758610,
+    "pubdate": 1789218900
+   }
+  ],
+  "music": [
+   {
+    "bvid": "BV1SZYR6oEm8",
+    "title": "豪庭【𝐇𝐢-𝐑𝐞𝐬】《原神》7.1版本PV音乐「往冥府的安魂歌」",
+    "author": "氧化膜yhm",
+    "play": 4857,
+    "pubdate": 1789221259
+   },
+   {
+    "bvid": "BV1AEen6nESR",
+    "title": "【4K】原神 - 7.1 往冥府的安魂歌丨动态壁纸推荐",
+    "author": "小睿壁纸",
+    "play": 360,
+    "pubdate": 1789473600
+   },
+   {
+    "bvid": "BV1QFYZ6PE9j",
+    "title": "【4K / DLSS 5】《原神7.1 OST》「往冥府的安魂歌」Ver.7.1 主题曲「BGM」原声带 | Hi-Res 无损音质",
+    "author": "HQM-Hugo魁Music",
+    "play": 2903,
+    "pubdate": 1789234635
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "琴弦呀琴弦",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": "<HTTPError 412: 'Precondition Failed'>"
+ },
+ {
+  "name": "愿逐月华照君明",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": "<HTTPError 412: 'Precondition Failed'>"
+ },
+ {
+  "name": "蒙德",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": "<HTTPError 412: 'Precondition Failed'>"
+ },
+ {
+  "name": "风起的思念",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": null
+ },
+ {
+  "name": "蒲公英的约定",
+  "verdict": "music",
+  "official": [],
+  "music": [
+   {
+    "bvid": "BV1aWftB2EX6",
+    "title": "音色完美适配！！《蒲公英的约定》原神新乐器谐律键琴演奏（附谱）",
+    "author": "指尖灬旋律丿",
+    "play": 212451,
+    "pubdate": 1772027419
+   },
+   {
+    "bvid": "BV19q4y1x7ar",
+    "title": "《蒲公英的约定》一起长大的约定，那样清晰（原神演奏）附谱",
+    "author": "指尖灬旋律丿",
+    "play": 359755,
+    "pubdate": 1645710016
+   },
+   {
+    "bvid": "BV1RX4y1s7MW",
+    "title": "《蒲公英的约定》原琴演奏-超简谱  一学就会！（附谱）",
+    "author": "贪婪你的存在",
+    "play": 33802,
+    "pubdate": 1691823669
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "龙脊雪山",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": "<HTTPError 412: 'Precondition Failed'>"
+ },
+ {
+  "name": "风与牧歌之城",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": "<HTTPError 412: 'Precondition Failed'>"
+ },
+ {
+  "name": "听书人",
+  "verdict": "music",
+  "official": [],
+  "music": [
+   {
+    "bvid": "BV1T54y1Y77A",
+    "title": "【二胡与中国鼓】天动万象！原神「钟离：听书人」角色PV曲《尘世闲游》",
+    "author": "柠露Lemon",
+    "play": 1195979,
+    "pubdate": 1613294405
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "层岩巨渊",
+  "verdict": "music",
+  "official": [],
+  "music": [
+   {
+    "bvid": "BV1TF41137q3",
+    "title": "【钢琴】「深埋地心的瑰秘」——《原神》层岩巨渊bgm",
+    "author": "CC_音乐",
+    "play": 19272,
+    "pubdate": 1649070000
+   },
+   {
+    "bvid": "BV1Uu411i76u",
+    "title": "【原神·摄影】4K镜头下的“层岩巨渊”！地表地底全场景展示！岩王帝君曾经战斗过的地方！埋藏在地底深处的秘密！充满了未知以及探索的期待！",
+    "author": "海鲜GG",
+    "play": 14098,
+    "pubdate": 1648731553
+   },
+   {
+    "bvid": "BV1Qu411v7N9",
+    "title": "【高质量】原神层岩巨渊战斗音乐bgm（6首合集）更新至新秘境-游戏内烧录",
+    "author": "feng_zhouk",
+    "play": 446052,
+    "pubdate": 1648681287
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "海灯节",
+  "verdict": "music",
+  "official": [],
+  "music": [
+   {
+    "bvid": "BV1zbcJeUEUW",
+    "title": "《华灯星聚》海灯节快乐！2.4版本海灯节过场动画曲（原神演奏）附谱",
+    "author": "指尖灬旋律丿",
+    "play": 27906,
+    "pubdate": 1736502164
+   },
+   {
+    "bvid": "BV1bT4y1k7nj",
+    "title": "【4K增强/60帧/纯享】海灯节「岁华流彩」过场动画-荧妹版",
+    "author": "暮风次元",
+    "play": 306235,
+    "pubdate": 1643599872
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "寂远无妄之国",
+  "verdict": "music",
+  "official": [],
+  "music": [
+   {
+    "bvid": "BV1rF411H7ke",
+    "title": "【游戏原声】【原神：寂远无妄之国】【OST】Genshin Impact: Realm of Tranquil Eternity",
+    "author": "遗失的音轨",
+    "play": 431,
+    "pubdate": 1643680862
+   },
+   {
+    "bvid": "BV1YpM9z1Ekz",
+    "title": "寂远无妄之国OST开箱+赠品",
+    "author": "jixli",
+    "play": 259,
+    "pubdate": 1752328845
+   },
+   {
+    "bvid": "BV11hZtYBEwk",
+    "title": "《原神》「寂远无妄之国」稻妻篇OST周边礼盒实物展示",
+    "author": "派蒙的工作笔记",
+    "play": 94011,
+    "pubdate": 1743566400
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "浮世之华",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": null
+ },
+ {
+  "name": "雷电将军",
+  "verdict": "official",
+  "official": [
+   {
+    "bvid": "BV1kb4y1m7e7",
+    "title": "《原神》角色演示-「雷电将军：净土裁断」",
+    "author": "原神",
+    "play": 27605957,
+    "pubdate": 1630382417
+   }
+  ],
+  "music": [
+   {
+    "bvid": "BV1144y187EQ",
+    "title": "《将军》原神雷电将军经典主题曲",
+    "author": "老子150",
+    "play": 2320680,
+    "pubdate": 1630729202
+   },
+   {
+    "bvid": "BV1gN411C7Rk",
+    "title": "【原神｜雷电将军BGM】百万级录音棚听—雷电将军周本BOSS 全阶段BGM【Hi-Res】",
+    "author": "JLRS-jayfm",
+    "play": 1446428,
+    "pubdate": 1685707200
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "神里流",
+  "verdict": "music",
+  "official": [],
+  "music": [
+   {
+    "bvid": "BV1DS4y1Y7D7",
+    "title": "【原神/4K】“稻妻神里流太刀术皆传—神里绫华，参上！“𝐵𝑒𝒶𝓊𝓉𝒾𝒻𝓊𝓁",
+    "author": "这朵花还开吗",
+    "play": 36378,
+    "pubdate": 1650377387
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "森林书",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": "<HTTPError 412: 'Precondition Failed'>"
+ },
+ {
+  "name": "沙海遗曲",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": null
+ },
+ {
+  "name": "智慧之树",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": null
+ },
+ {
+  "name": "须弥城",
+  "verdict": "music",
+  "official": [],
+  "music": [
+   {
+    "bvid": "BV1ke4y1o7U3",
+    "title": "须弥美工如何？4K分辨率1.5倍渲染的须弥城跑图展示",
+    "author": "时柯君",
+    "play": 1544,
+    "pubdate": 1661328427
+   },
+   {
+    "bvid": "BV18A41117JR",
+    "title": "【原神】 4090+13700K 4K极限画质 须弥城大巴扎实录",
+    "author": "无限2403",
+    "play": 746,
+    "pubdate": 1677265142
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "水下华尔兹",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": null
+ },
+ {
+  "name": "审判庭",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": null
+ },
+ {
+  "name": "梅洛彼得堡",
+  "verdict": "music",
+  "official": [],
+  "music": [
+   {
+    "bvid": "BV1Yu4y167Ec",
+    "title": "《原神》4.1版本 梅洛彼得堡BGM——三周年快乐！【Hi-Res百万级录音棚试听】",
+    "author": "JLRS-jayfm",
+    "play": 138336,
+    "pubdate": 1695822539
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "部族之歌",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": null
+ },
+ {
+  "name": "火山律动",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": null
+ },
+ {
+  "name": "霜月之子",
+  "verdict": "music",
+  "official": [],
+  "music": [
+   {
+    "bvid": "BV1rLHkzZE7X",
+    "title": "【原神】挪德卡莱★霜月之子BGM★1Hour纯享版",
+    "author": "七色弦_hana",
+    "play": 5655,
+    "pubdate": 1757664627
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "执灯人之誓",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": "<HTTPError 412: 'Precondition Failed'>"
+ },
+ {
+  "name": "皮拉米达城",
+  "verdict": "music",
+  "official": [],
+  "music": [
+   {
+    "bvid": "BV1ZbffBCEyN",
+    "title": "【原神音乐】「皮拉米达城」BGM白天+夜晚 月之四新地图航拍4K || Hi-Res无损音质",
+    "author": "領銜主演丶月",
+    "play": 11981,
+    "pubdate": 1770215376
+   },
+   {
+    "bvid": "BV1pmckz5EHB",
+    "title": "《原神》皮拉米达城 夜晚BGM「柔月下的暗鸦」百万级录音棚试听",
+    "author": "JLRS-jayfm",
+    "play": 375995,
+    "pubdate": 1773396000
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "虚海望",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": null
+ },
+ {
+  "name": "魔女的花园",
+  "verdict": "music",
+  "official": [],
+  "music": [
+   {
+    "bvid": "BV1zCGL6GEuR",
+    "title": "【原神音乐】尼可·莱恩「魔女的花园」BGM——挪德卡莱6.3月之四版本OST",
+    "author": "Sh_y3",
+    "play": 327,
+    "pubdate": 1779596040
+   },
+   {
+    "bvid": "BV12TrpB3EKx",
+    "title": "《原神 6.3 OST》魔女的花园 BGM | 尼可·莱恩主题曲",
+    "author": "Neuro音乐",
+    "play": 63089,
+    "pubdate": 1768390535
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "杜南纳深坑",
+  "verdict": "music",
+  "official": [],
+  "music": [
+   {
+    "bvid": "BV1TWT56zEE7",
+    "title": "原神「月之八」版本 音乐OST（杜南纳深坑、霜月）",
+    "author": "原神空荧酒馆",
+    "play": 16601,
+    "pubdate": 1782710148
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "千灵节回响",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": null
+ },
+ {
+  "name": "冰之女皇",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": "<HTTPError 412: 'Precondition Failed'>"
+ },
+ {
+  "name": "愚人众",
+  "verdict": "music",
+  "official": [],
+  "music": [
+   {
+    "bvid": "BV1Wa411Q7oL",
+    "title": "原神新PV愚人众执行官全员登场！",
+    "author": "吾名Atomic",
+    "play": 115902,
+    "pubdate": 1657591915
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "至冬城",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": null
+ },
+ {
+  "name": "北国银行",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": "<HTTPError 412: 'Precondition Failed'>"
+ },
+ {
+  "name": "壁炉之家",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": "<HTTPError 412: 'Precondition Failed'>"
+ },
+ {
+  "name": "古兽冰原",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": "<HTTPError 412: 'Precondition Failed'>"
+ },
+ {
+  "name": "白桦雪葬地",
+  "verdict": "music",
+  "official": [],
+  "music": [
+   {
+    "bvid": "BV1im8m66Ehi",
+    "title": "【𝟒𝐊/𝐇𝐢-𝐑𝐞𝐬】桦雪的魂渡 |  白桦雪葬地（白冕宫前）场景音乐《原神》7.0版本OST「无神怜爱的雪国」",
+    "author": "氧化膜yhm",
+    "play": 4016,
+    "pubdate": 1787398633
+   },
+   {
+    "bvid": "BV1nxby6NE9K",
+    "title": "《原神 7.0 OST》「白桦雪葬地」地图探索「BGM」加长版「Hi-Res无损音质」",
+    "author": "HQM-Hugo魁Music",
+    "play": 5034,
+    "pubdate": 1786800928
+   }
+  ],
+  "err": null
+ },
+ {
+  "name": "永凝冻土",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": "<HTTPError 412: 'Precondition Failed'>"
+ },
+ {
+  "name": "焰羽谷",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": "<HTTPError 412: 'Precondition Failed'>"
+ },
+ {
+  "name": "霜殛寒峰",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": null
+ },
+ {
+  "name": "旅行者",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": null
+ },
+ {
+  "name": "深渊",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": null
+ },
+ {
+  "name": "异界来客",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": "<HTTPError 412: 'Precondition Failed'>"
+ },
+ {
+  "name": "流浪的回响",
+  "verdict": "none",
+  "official": [],
+  "music": [],
+  "err": null
+ },
+ {
+  "name": "虚渊暗星",
+  "verdict": "music",
+  "official": [],
+  "music": [
+   {
+    "bvid": "BV1HaTNzHEL7",
+    "title": "虚渊暗星·丝柯克【星海默然，覆灭无声】（中日英韩）4K修复",
+    "author": "氧化膜yhm",
+    "play": 26974,
+    "pubdate": 1749183703
+   }
+  ],
+  "err": null
+ }
+]

@@ -292,7 +292,7 @@ ${ov.type}与角色演示不是同一类内容，量级偏低，仅作补充展�
         ${topTracks.map(t => `
           <div style="display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:2px;">
             <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;color:var(--text-secondary);" title="${t.track}">${t.track}</span>
-            ${t.fav ? `<span style="color:#E2556E;font-weight:600;flex-shrink:0;" title="网易云红心（客户端 UI 显示值，2026-11-07 实测）">${t.fav}</span>` : ''}
+            ${t.fav ? `<span style="color:#E2556E;font-weight:600;flex-shrink:0;" title="网易云红心（客户端 UI 显示值，2026-11 至 12 月实测）">${t.fav}</span>` : ''}
             <span style="color:${color};font-weight:600;flex-shrink:0;" title="对应官方${t.pvType || t.kindCN}${t.pvName ? '「' + t.pvName + '」' : ''}">${t.kindCN}</span>
           </div>
         `).join('')}

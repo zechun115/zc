@@ -163,7 +163,24 @@ JS_HEART = r"""
     const t = spans.length ? spans[spans.length - 1].innerText.trim() : (btn.innerText || '').trim();
     return t.replace(/\s+/g, '');
   }
-  return { heart: btnText('.cmd-icon-like_number'), cmt: btnText('.cmd-icon-comment_number') };
+  function pick(sel) {
+    const e = w.querySelector(sel);
+    return e ? (e.innerText || '').trim().replace(/\s+/g, '') : '';
+  }
+  // 2026-12 客户端改版：数字改为 .redstar-count / .comment-count，图标类名同步变更
+  return {
+    heart: pick('.redstar-count') || btnText('.cmd-icon-like_number') || btnText('.cmd-icon-likenumber_red'),
+    cmt: pick('.comment-count') || btnText('.cmd-icon-comment_number')
+  };
+})()
+"""
+
+JS_GENRE = r"""
+(() => {
+  const w = document.querySelector('.red-star-comment-wrapper');
+  if (!w) return null;
+  const t = (w.innerText || '').replace(/\s+/g, '');
+  return t;
 })()
 """
 

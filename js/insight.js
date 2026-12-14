@@ -162,7 +162,7 @@ function renderExecutiveSummary() {
     const albumTrackTotal = (typeof ALBUMS !== 'undefined' ? ALBUMS : []).reduce((s, a) => s + ((a.tracks || []).length), 0);
     const albumCensusN = census.filter(t => t.album).length;
     const extraCensusN = census.length - albumCensusN;
-    lim.innerHTML = `分析局限：① 播放、收藏、弹幕虽来自同一支视频，但属于不同互动行为，不能换算为同一用户行为；② B站曲目播放量取搜索最相关视频，同专辑曲目可能共用同一支视频；③ 数据为 2026 年 11 月单次快照（网易云红心数为 2026-11-07 客户端 UI 粗粒度标签：999+/1w+/10w+/100w+，&lt;1000 为精确值，统计取下限不估算精确值），无法据此推断长期趋势；④ 曲目样本按中文曲名去重后共 <strong>${census.length}</strong> 首：其中官方专辑收录 ${albumTrackTotal} 首、去重后 ${albumCensusN} 首，另有剧情曲与地区 BGM ${extraCensusN} 首；仅计有真实接口数据的作品，存在收录偏差。`;
+    lim.innerHTML = `分析局限：① 播放、收藏、弹幕虽来自同一支视频，但属于不同互动行为，不能换算为同一用户行为；② B站曲目播放量取搜索最相关视频，同专辑曲目可能共用同一支视频；③ 数据为 2026 年 11—12 月快照（网易云红心数为 2026-11 至 12 月客户端 UI 粗粒度标签：999+/1w+/10w+/100w+，&lt;1000 为精确值，统计取下限不估算精确值），无法据此推断长期趋势；④ 曲目样本按中文曲名去重后共 <strong>${census.length}</strong> 首：其中官方专辑收录 ${albumTrackTotal} 首、去重后 ${albumCensusN} 首${extraCensusN ? '，另有剧情曲与地区代表曲 ' + extraCensusN + ' 首' : '；剧情曲与地区代表曲均取自上述专辑，去重后无额外样本'}；仅计有真实接口数据的作品，存在收录偏差。`;
   }
 }
 
@@ -184,7 +184,7 @@ function renderKPI() {
     { icon: kpiIcon('assets/img/deco/UI_ItemIcon_204.png', ''), label: '角色级有效样本 n', value: validChars.length.toLocaleString(), unit: '人', color: '#4ADE80' },
     // 可核实曲目样本 → 旋曜玉帛（icons/旋曜玉帛.png），紫色
     { icon: kpiIcon('assets/img/icons/旋曜玉帛.png', ''), label: '可核实曲目样本', value: census.length.toLocaleString(), unit: '首', color: '#8B5CF6' },
-    // 红心数实测曲目 → 粉色（客户端 UI 粗粒度标签，2026-11-07 实测）
+    // 红心数实测曲目 → 粉色（客户端 UI 粗粒度标签，2026-11 至 12 月实测）
     { icon: kpiIcon('assets/img/icons/旋曜玉帛.png', ''), label: '红心数实测曲目（网易云）', value: census.filter(t => typeof t.fav === 'string').length.toLocaleString(), unit: '首', color: '#E2556E' },
     // 官方角色视频播放总量 → 名片装饰（deco/UI_NameCardIcon_0.png），金色
     { icon: kpiIcon('assets/img/deco/UI_NameCardIcon_0.png', ''), label: '官方角色视频播放总量', value: fmtCN(totalPv * 10000), unit: '', color: '#F59E0B' },
@@ -368,7 +368,7 @@ function renderKeyFindings() {
           <span style="color:#FB7299;font-weight:600;">${fmt(topTrack.biliPlay)}</span>
           <span style="color:var(--text-tertiary);font-size:10px;">B站播放</span>
         </span>` : ''}
-        ${topTrack.neteaseFav ? `<span style="display:inline-flex;align-items:center;gap:3px;" title="网易云红心数（客户端 UI 显示值，2026-11-07 实测）">
+        ${topTrack.neteaseFav ? `<span style="display:inline-flex;align-items:center;gap:3px;" title="网易云红心数（客户端 UI 显示值，2026-11 至 12 月实测）">
           <span style="color:#E2556E;font-weight:600;">红心${topTrack.neteaseFav}</span>
         </span>` : ''}
       </span>

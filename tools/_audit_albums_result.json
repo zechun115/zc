@@ -1,0 +1,419 @@
+[
+ {
+  "id": "983714228",
+  "name": "原神-朔望凝待之庭 Where Roads Are Pledged to Cross",
+  "n_data": 73,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "592073102",
+  "name": "原神-霄灯映明月 When Lanterns Echo the Moon",
+  "n_data": 9,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "354066776",
+  "name": "原神-闪耀的群星6 The Stellar Moments Vol. 6",
+  "n_data": 30,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "197166599",
+  "name": "原神-幽暮衬映之月 Outside It Is Growing Dark",
+  "n_data": 97,
+  "n_api": 1,
+  "api_name": "Piano Paradise 2",
+  "ok": false,
+  "missing_in_api": [
+   "挪德卡莱 Nod-Krai",
+   "繁沸之港 The Bustling Port Market",
+   "银鸥的回旋 Tourdion of Silver Seagulls",
+   "船歌优稳 Sea Shanties Resounding",
+   "冀求之意 Desire's Intent",
+   "飞觥走斝 Terms of Accord",
+   "海舶归港 Homecoming to Port",
+   "白夜洇润 Unfurling Night"
+  ],
+  "missing_count": 97,
+  "extra_in_api": [
+   "Piano Paradise 2"
+  ]
+ },
+ {
+  "id": "560816046",
+  "name": "原神-回家的路 The Long Way Home",
+  "n_data": 3,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "971968751",
+  "name": "原神-珍珠之歌5 The Shimmering Voyage Vol. 5",
+  "n_data": 59,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "705988663",
+  "name": "原神-尘间星旅 Star Odyssey",
+  "n_data": 2,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "221925384",
+  "name": "原神-竟夜有辉之燎 Radiance Aflame",
+  "n_data": 58,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "482906240",
+  "name": "原神-青灯玉砚 Azure Lantern, Jade Inkstone",
+  "n_data": 5,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "319107311",
+  "name": "原神-闪耀的群星5 The Stellar Moments Vol. 5",
+  "n_data": 32,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "856924556",
+  "name": "原神-灼火之心 Blazing Heart",
+  "n_data": 5,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "748749610",
+  "name": "原神-遥古喁望之阳 Eternal Sun, Eternal Want",
+  "n_data": 53,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "115550836",
+  "name": "原神-炽炎交逐之原 Land of Tleyaoyotl",
+  "n_data": 78,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "654385362",
+  "name": "原神-「经过 Passing memories」四周年主题曲EP专辑",
+  "n_data": 8,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "790732968",
+  "name": "原神-珍珠之歌4 The Shimmering Voyage Vol. 4",
+  "n_data": 67,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "321735682",
+  "name": "原神-「未行之路 The Road Not Taken」游戏原声EP专辑",
+  "n_data": 2,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "468420020",
+  "name": "原神-金律永谐 Cantus Aeternus",
+  "n_data": 39,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "651778992",
+  "name": "原神-「烬火 Emberfire」游戏原声EP专辑",
+  "n_data": 2,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "239180242",
+  "name": "原神-沉玉沐芳 Jadeite Redolence",
+  "n_data": 54,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "370328996",
+  "name": "原神-万流始源之海 Pelagic Primaevality",
+  "n_data": 68,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "513879892",
+  "name": "原神-闪耀的群星4 The Stellar Moments Vol. 4",
+  "n_data": 26,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "587717650",
+  "name": "原神-「轻涟 La vaguelette」游戏原声EP专辑",
+  "n_data": 2,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "191473958",
+  "name": "原神-白露澈明之泉 Fountain of Belleau",
+  "n_data": 96,
+  "n_api": 5,
+  "api_name": "Basic B***h Club",
+  "ok": false,
+  "missing_in_api": [
+   "枫丹 Fontaine",
+   "时暮的思眷 Le Souvenir avec le crepuscule",
+   "众水之诗 Ballad of Many Waters",
+   "百乐谐荣之城 City of Mellifluous Glory",
+   "岁华悠暇 Leisurely Days in Fontaine",
+   "苍水晶的行歌 Poesy of Chrysolite",
+   "月夕花朝 Luminescence of Eventide",
+   "星灯晕染之街 Coruscating Street"
+  ],
+  "missing_count": 96,
+  "extra_in_api": [
+   "Rock Hard",
+   "Basic Bitch Club",
+   "Summer Party",
+   "Garbage",
+   "Screw Your Friend"
+  ]
+ },
+ {
+  "id": "109782606",
+  "name": "原神-珍珠之歌3 The Shimmering Voyage Vol. 3",
+  "n_data": 68,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "380641716",
+  "name": "原神-啁哳流变之砂 The Unfathomable Sand Dunes",
+  "n_data": 108,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "605218218",
+  "name": "原神-闪耀的群星3 The Stellar Moments Vol. 3",
+  "n_data": 26,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "121197726",
+  "name": "原神-智妙明论之林 Forest of Jnana and Vidya",
+  "n_data": 100,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "307419059",
+  "name": "原神-流星的轨迹 Footprints of the Traveler",
+  "n_data": 50,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "767852660",
+  "name": "原神-珍珠之歌2 The Shimmering Voyage Vol. 2",
+  "n_data": 57,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "692784683",
+  "name": "原神-千岩旷望 Millelith's Watch",
+  "n_data": 40,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "417397527",
+  "name": "原神-佚落迁忘之岛 Islands of the Lost and Forgotten",
+  "n_data": 60,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "494159723",
+  "name": "原神-闪耀的群星2 The Stellar Moments Vol. 2",
+  "n_data": 21,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "871563703",
+  "name": "原神-「飞彩镌流年」游戏原声EP专辑",
+  "n_data": 3,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "284903503",
+  "name": "原神-寂远无妄之国 Realm of Tranquil Eternity",
+  "n_data": 62,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "627530243",
+  "name": "原神-珍珠之歌 The Shimmering Voyage",
+  "n_data": 68,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "759741042",
+  "name": "原神-漩涡、落星与冰山  Vortex of Legends",
+  "n_data": 17,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "433903784",
+  "name": "原神-闪耀的群星 The Stellar Moments",
+  "n_data": 17,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "973878102",
+  "name": "原神-皎月云间之梦 Jade Moon Upon a Sea of Clouds",
+  "n_data": 69,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "481572019",
+  "name": "原神-风与牧歌之城 City of Winds and Idylls",
+  "n_data": 63,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "117739064",
+  "name": "原神-风与异乡人 Le Vent et les Enfants des étoiles",
+  "n_data": 15,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "shimmering-voyage-6",
+  "name": "原神-珍珠之歌6 The Shimmering Voyage Vol. 6",
+  "n_data": 92,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 400
+ },
+ {
+  "id": "102291928",
+  "name": "原神-悯宥慈怜之垠 Where Mercy Endures",
+  "n_data": 102,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ },
+ {
+  "id": "105292823",
+  "name": "原神-愿逐月华照君明 A Lyght of the Mone for Thee",
+  "n_data": 3,
+  "n_api": 0,
+  "api_name": null,
+  "ok": false,
+  "code": 404
+ }
+]

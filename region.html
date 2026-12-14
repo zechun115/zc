@@ -100,7 +100,7 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
   <!-- 核心结论：结论先行，置于数据总览之后、排行榜与雷达图之前 -->
   <div class="card" id="regionConclCard">
     <h3>地区音乐核心结论</h3>
-    <p class="subtitle">以下结论全部由当前数据动态计算，覆盖全部地区的精选曲目样本；先读结论，再看下方排行榜、雷达图与数据明细。</p>
+    <p class="subtitle">以下结论全部由当前数据动态计算，覆盖全部地区的官方专辑曲目样本；先读结论，再看下方排行榜、雷达图与数据明细。</p>
     <div class="an-concl-wrap" id="regionConclusions"></div>
     <div class="ds-note" id="regionSummary" style="margin-top:12px;">分析摘要计算中……</div>
   </div>
@@ -110,7 +110,7 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
     <div class="card">
       <h3>地区音乐综合热度排行榜</h3>
       <p class="subtitle" id="regionRankTitle">璃月地区 · v1.1</p>
-      <div class="ds-note" style="margin:-4px 0 10px;">样本为地区精选曲目，不是该地区全部官方专辑曲目；综合热度分仅用于当前样本内排序。</div>
+      <div class="ds-note" style="margin:-4px 0 10px;">样本为该地区官方专辑曲目（按中文曲名去重），不含非官方来源；综合热度分仅用于当前样本内排序。</div>
       <ul class="rank-list" id="regionRank"></ul>
     </div>
     <!-- 雷达图 -->
@@ -136,7 +136,7 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
   <!-- 数据总览 -->
   <div class="card">
     <h3>各地区数据明细</h3>
-    <p class="subtitle">全部地区的精选曲目指标汇总，是上方「地区音乐核心结论」的计算依据。</p>
+    <p class="subtitle">全部地区的官方专辑曲目指标汇总，是上方「地区音乐核心结论」的计算依据。</p>
     <div style="overflow-x:auto;">
       <table>
         <thead><tr><th>地区</th><th>版本</th><th>有效曲目 n</th><th>红心实测</th><th>红心≥1万</th><th>总评论</th><th>总播放</th><th>评论均值（n）</th><th>播放均值（n）</th><th>中位评论</th><th>中位播放</th></tr></thead>
@@ -159,7 +159,7 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
       </div>
       <div class="ds-item">
         <span class="ds-label">采集时间</span>
-        <span class="ds-value">2026年11月（网易云评论 11-04 · 红心 11-07/11-11/11-16 · B站播放 11-11）；2026-12-14 补齐地区曲目缺失项</span>
+        <span class="ds-value">2026年11月（网易云评论 11-04 · 红心 11-07/11-11/11-16 · B站播放 11-11）；2026-12-14 补齐红心 49 首、补入《流星的轨迹》遗漏 3 首、校正剧情/地区曲名</span>
       </div>
     </div>
     <div class="ds-note" style="color:var(--text-quaternary);">© 米哈游版权所有 · 本项目仅供个人学习与非商业用途 · 游戏素材来源：原神官方互动地图 / enka.network</div>

@@ -1,0 +1,465 @@
+[
+ {
+  "name": "神女劈观",
+  "verdict": "exact",
+  "exact": [
+   {
+    "id": 1921472191,
+    "name": "神女劈观",
+    "artists": [
+     "小年糕"
+    ],
+    "album": "神女劈观-原神·云堇角色曲",
+    "official": true
+   }
+  ],
+  "partial": [
+   {
+    "id": 1910911958,
+    "name": "神女劈观·唤情 Devastation and Redemption",
+    "artists": [
+     "HOYO-MiX"
+    ],
+    "album": "「飞彩镌流年」游戏原声EP专辑",
+    "official": true
+   },
+   {
+    "id": 1913212502,
+    "name": "神女劈观·唤情 Devastation and Redemption (无人声纯器乐版)",
+    "artists": [
+     "HOYO-MiX"
+    ],
+    "album": "「飞彩镌流年」游戏原声EP专辑",
+    "official": true
+   }
+  ]
+ },
+ {
+  "name": "大梦的曲调",
+  "verdict": "exact",
+  "exact": [
+   {
+    "id": 1978889679,
+    "name": "大梦的曲调",
+    "artists": [
+     "杨家胜Jesson"
+    ],
+    "album": "Jesson原神改编集 1",
+    "official": true
+   }
+  ],
+  "partial": [
+   {
+    "id": 1992344596,
+    "name": "和合大梦的曲调 Melody of Brave Seeds",
+    "artists": [
+     "HOYO-MiX"
+    ],
+    "album": "原神-智妙明论之林 Forest of Jnana and Vidya",
+    "official": true
+   },
+   {
+    "id": 1994493024,
+    "name": "桓那兰那-大梦的曲调（长笛+竖琴+GarageBand）",
+    "artists": [
+     "翔宇Tristan"
+    ],
+    "album": "Tristan的【原神】OST翻录系列",
+    "official": true
+   },
+   {
+    "id": 1981789246,
+    "name": "桓那兰那-大梦的曲调-里拉琴+竖琴+长笛",
+    "artists": [
+     "翔宇Tristan"
+    ],
+    "album": "Tristan的【原神】OST翻录系列",
+    "official": true
+   },
+   {
+    "id": 1978499105,
+    "name": "原神/钢琴 - 桓那兰那BGM 大梦的曲调",
+    "artists": [
+     "恰空PurrLude"
+    ],
+    "album": "原神OST钢琴改编3",
+    "official": true
+   },
+   {
+    "id": 1979813579,
+    "name": "原神-大梦的曲调【木吉他指弹】",
+    "artists": [
+     "怪盗V"
+    ],
+    "album": "【也许是须弥最美的一曲】原神-大梦的曲调【木吉他指弹】",
+    "official": true
+   }
+  ]
+ },
+ {
+  "name": "天穹的牧歌",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "空月之歌",
+  "verdict": "exact",
+  "exact": [
+   {
+    "id": 2746230682,
+    "name": "空月之歌 Kathisma Chrysopoleos",
+    "artists": [
+     "LainVow"
+    ],
+    "album": "原神·空月之歌(Original Soundtrack)",
+    "official": true
+   }
+  ],
+  "partial": [
+   {
+    "id": 3434426671,
+    "name": "空月之歌（原神周年原创曲）",
+    "artists": [
+     "青尘.弥柯",
+     "Kin梦汐",
+     "顾柠兮",
+     "伊月"
+    ],
+    "album": "空月之歌（原神周年原创曲）",
+    "official": true
+   },
+   {
+    "id": 2746191197,
+    "name": "哥伦比娅 （原神空月之歌OST）（粤语版）",
+    "artists": [
+     "雪霏岚岚"
+    ],
+    "album": "《原神空月之歌》剧情歌「哥伦比娅」粤语翻唱",
+    "official": true
+   }
+  ]
+ },
+ {
+  "name": "月之终曲",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "北风凯歌",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "千灵节序曲",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "望月",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "霜月降临",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "无神怜爱的雪国",
+  "verdict": "exact",
+  "exact": [
+   {
+    "id": 3417762515,
+    "name": "无神怜爱的雪国 Everwinter Without Mercy",
+    "artists": [
+     "HOYO-MiX"
+    ],
+    "album": "原神-流星的轨迹 Footprints of the Traveler",
+    "official": true
+   }
+  ],
+  "partial": []
+ },
+ {
+  "name": "往冥府的安魂歌",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "琴弦呀琴弦",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "愿逐月华照君明",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "蒙德",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "风起的思念",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "蒲公英的约定",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "龙脊雪山",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "风与牧歌之城",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "听书人",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "层岩巨渊",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "海灯节",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "寂远无妄之国",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "浮世之华",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "雷电将军",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "神里流",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "森林书",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "沙海遗曲",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "智慧之树",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "须弥城",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "水下华尔兹",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "审判庭",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "梅洛彼得堡",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "部族之歌",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "火山律动",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "霜月之子",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "执灯人之誓",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "皮拉米达城",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "虚海望",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "魔女的花园",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "杜南纳深坑",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "千灵节回响",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "冰之女皇",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "愚人众",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "至冬城",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "北国银行",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "壁炉之家",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "古兽冰原",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "白桦雪葬地",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "永凝冻土",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "焰羽谷",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "霜殛寒峰",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "旅行者",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "深渊",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "异界来客",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "流浪的回响",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ },
+ {
+  "name": "虚渊暗星",
+  "verdict": "none",
+  "exact": [],
+  "partial": []
+ }
+]
