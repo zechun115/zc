@@ -1,0 +1,276 @@
+/* ============================================================
+   视觉氛围层（visual.css）
+   —— 在 reading.css 之后引入（全站最后加载的样式表），可单独回滚。
+
+   定位：不改动任何已有字号、间距、排版（可读性成果保持不变），
+   只补充「氛围与质感」：
+   1. 顶栏横幅右侧的动态「星辉罗盘」徽记，填补原先的空白区域；
+   2. 顶栏标题改为鎏金渐变字 + 顶部金线流光；
+   3. KPI 卡片按七元素依次着色，并加入错落入场；
+   4. 卡片标题渐隐金线、悬停流光；
+   5. 表格斑马纹、榜单前三名底色；
+   6. 按钮悬停辉光。
+
+   动效均受 prefers-reduced-motion 约束（optimize.css 已全局处理）。
+   © 米哈游版权所有 · 仅供个人学习
+   ============================================================ */
+
+:root {
+  --pyro: #EF7938;
+  --hydro: #4CC2F1;
+  --anemo: #74C2A8;
+  --electro: #B380FF;
+  --dendro: #A6C937;
+  --cryo: #9FD6E3;
+  --geo: #FAB632;
+}
+
+/* ==================== 1. 顶栏横幅：标题与金线 ==================== */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .page-hero h1 {
+    background: linear-gradient(100deg, #F7E6B0 0%, #E3BE6B 40%, #C39A3E 68%, #F0D48C 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.6));
+    animation: heroTitleFlow 10s ease-in-out infinite alternate;
+  }
+}
+@keyframes heroTitleFlow {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+/* 顶部金线：一道流光缓慢扫过 */
+.page-hero::before {
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(227, 190, 107, 0.35) 35%,
+      #F7E6B0 50%,
+      rgba(227, 190, 107, 0.35) 65%,
+      transparent 100%);
+  background-size: 220% 100%;
+  animation: heroLineFlow 8s linear infinite;
+}
+@keyframes heroLineFlow {
+  from { background-position: 220% 0; }
+  to { background-position: -220% 0; }
+}
+
+/* ==================== 2. 星辉罗盘徽记（横幅右侧） ==================== */
+/* 由 visual.js 注入到每个 .page-hero 内，纯装饰，不响应鼠标，不参与布局 */
+.hero-emblem {
+  position: absolute;
+  right: clamp(28px, 7vw, 120px);
+  top: 43%;
+  /* 横幅只有 min-height，百分比高度无法解析，这里使用定值尺寸 */
+  width: clamp(96px, 8.5vw, 116px);
+  height: clamp(96px, 8.5vw, 116px);
+  transform: translateY(-50%);
+  z-index: 1;
+  pointer-events: none;
+}
+/* 外环 + 虚线内环 + 四枚菱形铆钉，整体缓慢旋转 */
+.hero-emblem i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(227, 190, 107, 0.4);
+  box-shadow:
+    0 0 22px rgba(227, 190, 107, 0.14),
+    inset 0 0 26px rgba(227, 190, 107, 0.07);
+  animation: emblemSpin 70s linear infinite;
+}
+.hero-emblem i::before {
+  content: "";
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  border: 1px dashed rgba(227, 190, 107, 0.32);
+}
+.hero-emblem i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    conic-gradient(from -22deg, var(--gold-light) 0 44deg, transparent 44deg 68deg, var(--gold-light) 68deg 112deg, transparent 112deg 136deg, var(--gold-light) 136deg 180deg, transparent 180deg 204deg, var(--gold-light) 204deg 248deg, transparent 248deg 360deg);
+  background-repeat: no-repeat;
+  background-size: 5.5% 5.5%;
+  background-position: 50% 0%, 100% 50%, 50% 100%, 0% 50%;
+  filter: drop-shadow(0 0 4px rgba(240, 212, 140, 0.8));
+}
+/* 中央菱形与星辉 */
+.hero-emblem b {
+  position: absolute;
+  inset: 27%;
+  border: 1.5px solid rgba(227, 190, 107, 0.6);
+  background: linear-gradient(135deg, rgba(247, 230, 176, 0.14), rgba(227, 190, 107, 0.03));
+  transform: rotate(45deg);
+  box-shadow:
+    0 0 18px rgba(227, 190, 107, 0.28),
+    inset 0 0 14px rgba(227, 190, 107, 0.12);
+  animation: emblemBreath 4.5s ease-in-out infinite;
+}
+.hero-emblem b::after {
+  content: "✦";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  font-size: clamp(26px, 2.4vw, 32px);
+  line-height: 1;
+  color: var(--gold-shine);
+  text-shadow:
+    0 0 12px rgba(247, 230, 176, 0.9),
+    0 0 26px rgba(227, 190, 107, 0.6);
+}
+/* 七元素光点：沿外环内侧等距分布 */
+.hero-emblem s {
+  position: absolute;
+  inset: 0;
+  text-decoration: none;
+  opacity: 0.9;
+  background-image:
+    radial-gradient(circle, var(--pyro) 0 38%, transparent 72%),
+    radial-gradient(circle, var(--hydro) 0 38%, transparent 72%),
+    radial-gradient(circle, var(--anemo) 0 38%, transparent 72%),
+    radial-gradient(circle, var(--electro) 0 38%, transparent 72%),
+    radial-gradient(circle, var(--dendro) 0 38%, transparent 72%),
+    radial-gradient(circle, var(--cryo) 0 38%, transparent 72%),
+    radial-gradient(circle, var(--geo) 0 38%, transparent 72%);
+  background-repeat: no-repeat;
+  background-size: 8.5% 8.5%;
+  background-position:
+    50% 5.8%,
+    84.6% 22.4%,
+    93.2% 60.9%,
+    69.2% 89.8%,
+    30.8% 89.8%,
+    6.8% 59.8%,
+    15.4% 22.4%;
+  filter: drop-shadow(0 0 5px rgba(227, 190, 107, 0.35));
+  animation: emblemPulse 4.5s ease-in-out infinite;
+}
+@keyframes emblemSpin { to { transform: rotate(360deg); } }
+@keyframes emblemBreath {
+  0%, 100% { box-shadow: 0 0 14px rgba(227, 190, 107, 0.2), inset 0 0 10px rgba(227, 190, 107, 0.08); }
+  50% { box-shadow: 0 0 26px rgba(227, 190, 107, 0.42), inset 0 0 18px rgba(227, 190, 107, 0.18); }
+}
+@keyframes emblemPulse {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+/* 窄屏：横幅高度有限，徽记隐藏，避免与标题文字相挤 */
+@media (max-width: 1180px) {
+  .hero-emblem { display: none; }
+}
+
+/* ==================== 3. KPI 卡片：七元素配色 + 错落入场 ==================== */
+.kpi-banner .kpi-card:not(.kpi-card-h) { --kpi-accent: var(--gold); }
+.kpi-banner .kpi-card:nth-child(7n+1):not(.kpi-card-h) { --kpi-accent: var(--pyro); }
+.kpi-banner .kpi-card:nth-child(7n+2):not(.kpi-card-h) { --kpi-accent: var(--hydro); }
+.kpi-banner .kpi-card:nth-child(7n+3):not(.kpi-card-h) { --kpi-accent: var(--anemo); }
+.kpi-banner .kpi-card:nth-child(7n+4):not(.kpi-card-h) { --kpi-accent: var(--electro); }
+.kpi-banner .kpi-card:nth-child(7n+5):not(.kpi-card-h) { --kpi-accent: var(--dendro); }
+.kpi-banner .kpi-card:nth-child(7n+6):not(.kpi-card-h) { --kpi-accent: var(--cryo); }
+.kpi-banner .kpi-card:nth-child(7n+7):not(.kpi-card-h) { --kpi-accent: var(--geo); }
+
+.kpi-banner .kpi-card:not(.kpi-card-h)::before {
+  background: linear-gradient(90deg, transparent 0%, var(--kpi-accent) 50%, transparent 100%);
+  box-shadow: 0 0 10px var(--kpi-accent);
+  opacity: 0.95;
+}
+.kpi-banner .kpi-card:not(.kpi-card-h) .kpi-icon {
+  border-color: var(--kpi-accent);
+  background: rgba(227, 190, 107, 0.08);
+}
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .kpi-banner .kpi-card:not(.kpi-card-h) .kpi-icon {
+    border-color: color-mix(in srgb, var(--kpi-accent) 60%, transparent);
+    background: color-mix(in srgb, var(--kpi-accent) 11%, transparent);
+  }
+  .kpi-banner .kpi-card:not(.kpi-card-h) .kpi-icon-img {
+    filter: drop-shadow(0 0 6px color-mix(in srgb, var(--kpi-accent) 70%, transparent));
+  }
+  .kpi-banner .kpi-card:not(.kpi-card-h):hover {
+    box-shadow:
+      0 14px 34px rgba(0, 0, 0, 0.55),
+      0 0 26px color-mix(in srgb, var(--kpi-accent) 30%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    border-color: color-mix(in srgb, var(--kpi-accent) 70%, var(--gold));
+  }
+}
+/* 错落入场：仅影响透明度与位移，结束后不再占用 transform，悬停效果照常生效 */
+@keyframes kpiRise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.kpi-banner .kpi-card {
+  animation: kpiRise 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
+  animation-delay: calc(var(--kpi-i, 0) * 70ms);
+}
+.kpi-banner .kpi-card:nth-child(2) { --kpi-i: 1; }
+.kpi-banner .kpi-card:nth-child(3) { --kpi-i: 2; }
+.kpi-banner .kpi-card:nth-child(4) { --kpi-i: 3; }
+.kpi-banner .kpi-card:nth-child(5) { --kpi-i: 4; }
+.kpi-banner .kpi-card:nth-child(6) { --kpi-i: 5; }
+.kpi-banner .kpi-card:nth-child(7) { --kpi-i: 6; }
+.kpi-banner .kpi-card:nth-child(n+8) { --kpi-i: 6; }
+
+/* ==================== 4. 卡片：标题渐隐金线 + 悬停流光 ==================== */
+.card h3 {
+  border-bottom-color: transparent;
+  background: linear-gradient(90deg,
+      rgba(227, 190, 107, 0.5) 0%,
+      rgba(227, 190, 107, 0.14) 55%,
+      transparent 100%) left bottom / 100% 1px no-repeat;
+}
+.card::before {
+  background-size: 200% 100%;
+}
+.card:hover::before {
+  animation: cardLineFlow 1.8s linear infinite;
+}
+@keyframes cardLineFlow {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+/* ==================== 5. 表格：斑马纹 + 表头渐变 ==================== */
+thead th {
+  background: linear-gradient(180deg, #263046 0%, var(--surface-elevated) 100%);
+}
+tbody tr:nth-child(even) td {
+  background-image: linear-gradient(rgba(227, 190, 107, 0.035), rgba(227, 190, 107, 0.035));
+}
+tbody tr:hover td {
+  background-image: none;
+}
+
+/* ==================== 6. 排行榜：前三名底色层次 ==================== */
+.rank-item:has(.rank-num.top) {
+  background-image: linear-gradient(90deg, rgba(227, 190, 107, 0.085) 0%, rgba(227, 190, 107, 0.025) 60%, transparent 100%);
+  border-color: rgba(227, 190, 107, 0.16);
+}
+
+/* ==================== 7. 按钮：悬停辉光 ==================== */
+.pagination-btn:not(:disabled),
+.back-btn,
+.radar-action-btn,
+.map-detail-btn,
+.search-btn,
+.mini-btn {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+}
+.pagination-btn:hover:not(:disabled),
+.back-btn:hover,
+.radar-action-btn:hover,
+.map-detail-btn:hover,
+.search-btn:hover,
+.mini-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 16px rgba(227, 190, 107, 0.32), 0 6px 16px rgba(0, 0, 0, 0.35);
+}
