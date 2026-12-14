@@ -242,6 +242,7 @@ const VERSION_DATES = {
   renderVersionRegionMatrix();
   renderStoryVsChar();
   renderStoryLore();
+  renderStoryNav();
   renderStoryTable();
 })();
 
@@ -456,12 +457,12 @@ function renderVersionTrend() {
     svg.appendChild(rect);
 
     const val = document.createElementNS(ns, 'text');
-    val.setAttribute('x', x + barW / 2); val.setAttribute('y', Math.max(M.t + 11, y - 6));
+    val.setAttribute('x', x + barW / 2); val.setAttribute('y', Math.max(M.t + 11, y - 11));
     val.setAttribute('text-anchor', 'middle'); val.setAttribute('font-size', '10');
     val.setAttribute('fill', 'var(--text-secondary)'); val.setAttribute('font-weight', '600');
     val.setAttribute('paint-order', 'stroke');
     val.setAttribute('stroke', 'var(--surface-elevated)');
-    val.setAttribute('stroke-width', '3');
+    val.setAttribute('stroke-width', '2.5');
     val.textContent = d.n ? storyFmtK(d.val) : '—';
     svg.appendChild(val);
 
@@ -530,40 +531,39 @@ function renderVersionHotspots() {
     const isHot = pct !== null && pct >= 90;
     const color = rColor(t.region);
 
-    return `<div style="border-left:3px solid ${color};background:var(--surface-elevated);border-radius:8px;padding:16px 18px;margin-bottom:12px;min-width:0;">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px;min-width:0;">
-        <div style="min-width:0;">
-          <span style="display:inline-block;background:${color};color:#fff;font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600;">v${v}</span>
-          <strong style="margin-left:8px;font-size:15px;">${t.name}</strong>
-          ${isHot ? '<span style="margin-left:6px;font-size:11px;color:var(--chart-5);font-weight:600;"><img src="assets/img/deco/UI_ItemIcon_105.png" style="width:11px;height:11px;vertical-align:-1px;"/> 评论前 10%</span>' : ''}
+    // 版本热点卡：左侧「曲目与故事」，右侧「数据面板」，两栏并排，避免整行卡片右半边留白
+    return `<div class="vh-card" style="--vh-color:${color};">
+      <div class="vh-main">
+        <div class="vh-title-row">
+          <span class="vh-ver">v${v}</span>
+          <strong class="vh-name">${t.name}</strong>
+          ${isHot ? '<span class="vh-hot"><img src="assets/img/deco/UI_ItemIcon_105.png" alt="" onerror="this.style.display=\'none\'"/> 评论前 10%</span>' : ''}
         </div>
-        <div style="text-align:right;flex:0 1 auto;min-width:0;max-width:46%;">
-          <div style="font-size:18px;font-weight:700;color:${color};">
-            <img src="assets/img/items/UI_ItemIcon_112001.png" style="width:14px;height:14px;vertical-align:-2px;margin-right:2px;" onerror="this.style.display='none'" title="来源：music.163.com 网易云单曲评论数（真实）"/>
-            ${fmt(t.neteaseCmt)}
-          </div>
-          <div style="font-size:10px;color:var(--text-tertiary);">全样本中位数 ${heatRatio} 倍 · 分位 ${pct === null ? '—' : 'P' + pct.toFixed(0)} · B站 ${storyIsNumber(t.biliPlay) ? fmt(t.biliPlay) : '—'}</div>
+        <div class="vh-event"><img src="assets/img/deco/UI_ItemIcon_201.png" alt="" onerror="this.style.display=\'none\'"/> ${evt.event}</div>
+        <div class="vh-desc">${evt.desc} <span class="vh-note">（背景说明，非本页统计结论）</span></div>
+        ${lore ? `
+        <div class="vh-lore">
+          <div class="vh-lore-head">✦ 剧情注脚 · ${lore.role} · ${lore.theme}</div>
+          <div class="vh-lore-story">${lore.story}</div>
+          <div class="vh-lore-feeling">「${lore.feeling}」</div>
+        </div>` : ''}
+        <div class="vh-tags">
+          <span class="vh-tag"><img src="${regionElementUrl(t.region)}" alt="" onerror="this.style.display=\'none\'"/> ${rName(t.region)}</span>
+          ${t.fav ? `<span class="vh-tag vh-tag-fav" title="网易云红心数（客户端 UI 显示值，2026-11-07 实测）">红心 ${t.fav}</span>` : ''}
         </div>
       </div>
-      <div style="font-size:13px;color:var(--text-primary);margin-bottom:6px;font-weight:500;"><img src="assets/img/deco/UI_ItemIcon_201.png" style="width:13px;height:13px;vertical-align:-2px;margin-right:3px;"/> ${evt.event}</div>
-      <div style="font-size:12px;color:var(--text-secondary);line-height:1.6;">${evt.desc} <span style="color:var(--text-quaternary);">（背景说明，非本页统计结论）</span></div>
-      ${lore ? `
-      <div style="margin-top:10px;padding:10px 14px;border-radius:8px;background:rgba(227,190,107,0.045);border:1px solid rgba(227,190,107,0.12);">
-        <div style="font-size:12px;color:var(--gold-light);font-weight:600;margin-bottom:4px;">✦ 剧情注脚 · ${lore.role} · ${lore.theme}</div>
-        <div style="font-size:13px;color:var(--text-primary);line-height:1.8;">${lore.story}</div>
-        <div style="font-size:13px;color:#C9BFB0;line-height:1.8;margin-top:6px;font-style:italic;">${lore.feeling}</div>
-      </div>` : ''}
-      <div style="display:flex;gap:12px;margin-top:10px;padding-top:8px;border-top:1px dashed rgba(201,162,39,0.15);font-size:11px;color:var(--text-tertiary);flex-wrap:wrap;">
-        <span><img src="${regionElementUrl(t.region)}" style="width:11px;height:11px;vertical-align:-1px;margin-right:3px;"/> ${rName(t.region)}</span>
-        <span style="background:rgba(254,44,85,0.06);padding:2px 6px;border-radius:4px;font-weight:600;color:#FE2C55;">
-          <img src="assets/img/items/UI_ItemIcon_112001.png" style="width:10px;height:10px;vertical-align:-1px;margin-right:2px;" onerror="this.style.display='none'"/>
-          网易云评论 ${fmt(t.neteaseCmt)}
-        </span>
-        <span style="background:rgba(251,114,153,0.06);padding:2px 6px;border-radius:4px;font-weight:600;color:#FB7299;">
-          <img src="assets/img/deco/UI_NameCardIcon_0.png" style="width:10px;height:10px;vertical-align:-1px;margin-right:2px;" onerror="this.style.display='none'"/>
-          B站播放 ${storyIsNumber(t.biliPlay) ? fmt(t.biliPlay) : '缺失'}
-        </span>
-        ${t.fav ? `<span style="background:rgba(226,85,110,0.06);padding:2px 6px;border-radius:4px;font-weight:600;color:#E2556E;" title="网易云红心数（客户端 UI 显示值，2026-11-07 实测）">红心 ${t.fav}</span>` : ''}
+      <div class="vh-panel">
+        <div class="vh-panel-label"><img src="assets/img/items/UI_ItemIcon_112001.png" alt="" onerror="this.style.display=\'none\'" title="来源：music.163.com 网易云单曲评论数（真实）"/>网易云评论</div>
+        <div class="vh-panel-value">${fmt(t.neteaseCmt)}</div>
+        <div class="vh-panel-sub">全样本中位数 ${heatRatio} 倍 · 分位 ${pct === null ? '—' : 'P' + pct.toFixed(0)}</div>
+        <div class="vh-panel-row">
+          <span>B站相关视频播放</span>
+          <b class="vh-bili"><img src="assets/img/deco/UI_NameCardIcon_0.png" alt="" onerror="this.style.display=\'none\'"/>${storyIsNumber(t.biliPlay) ? fmt(t.biliPlay) : '缺失'}</b>
+        </div>
+        <div class="vh-panel-row">
+          <span>网易云评论</span>
+          <b class="vh-nc"><img src="assets/img/items/UI_ItemIcon_112001.png" alt="" onerror="this.style.display=\'none\'"/>${fmt(t.neteaseCmt)}</b>
+        </div>
       </div>
     </div>`;
   }).join('') + `<div class="ds-note">读法：每个版本仅在该版本“评论数有效”的剧情曲中选取评论最高者；分位基于 ${allHeats.length} 首有效样本。单次快照不能比较版本上线后的长期表现。“剧情注脚”为官方剧情背景解读，与统计数据相互独立。</div>`;
@@ -685,12 +685,12 @@ function renderStoryVsChar() {
       <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:6px;"><span>${r.name}</span><span style="color:var(--text-quaternary);">各集合中位数</span></div>
       <div style="display:flex;align-items:center;gap:8px;font-size:11px;margin-bottom:4px;">
         <span style="width:78px;color:var(--chart-1);">剧情曲 n=${r.storyN}</span>
-        <div style="flex:1;height:12px;background:var(--surface);border-radius:4px;overflow:hidden;"><div style="width:${r.storyMedian === null ? 0 : r.storyMedian / vmax * 100}%;height:100%;background:var(--chart-1);"></div></div>
+        <div style="flex:1;height:12px;background:var(--surface);border-radius:4px;overflow:hidden;"><div style="width:${r.storyMedian === null ? 0 : r.storyMedian / vmax * 100}%;height:100%;" class="svc-bar svc-story"></div></div>
         <span style="width:80px;text-align:right;color:var(--text-secondary);">${r.storyMedian === null ? '—' : fmt(Math.round(r.storyMedian))}</span>
       </div>
       <div style="display:flex;align-items:center;gap:8px;font-size:11px;">
         <span style="width:78px;color:var(--chart-3);">角色视频 n=${r.charN}</span>
-        <div style="flex:1;height:12px;background:var(--surface);border-radius:4px;overflow:hidden;"><div style="width:${r.charMedian === null ? 0 : r.charMedian / vmax * 100}%;height:100%;background:var(--chart-3);"></div></div>
+        <div style="flex:1;height:12px;background:var(--surface);border-radius:4px;overflow:hidden;"><div style="width:${r.charMedian === null ? 0 : r.charMedian / vmax * 100}%;height:100;" class="svc-bar svc-char"></div></div>
         <span style="width:80px;text-align:right;color:var(--text-secondary);">${r.charMedian === null ? '—' : fmt(Math.round(r.charMedian))}</span>
       </div>
     </div>
@@ -701,32 +701,138 @@ function renderStoryVsChar() {
 function renderStoryLore() {
   const el = document.getElementById('storyLore');
   if (!el) return;
-  // 按版本顺序展示，每个版本对应其剧情曲；同版本多曲并列。
-  const versionOrder = Object.keys(VERSION_EVENTS).sort((a, b) => parseFloat(a) - parseFloat(b));
-  const loreByName = ST.filter(t => STORY_LORE[t.name]).map(t => ({ ...t, lore: STORY_LORE[t.name] }));
   // 按曲目所在版本排序，同版本内保持原清单顺序
+  const loreByName = ST.filter(t => STORY_LORE[t.name]).map(t => ({ ...t, lore: STORY_LORE[t.name] }));
   const sorted = [...loreByName].sort((a, b) => parseFloat(a.version) - parseFloat(b.version));
   if (!sorted.length) {
     el.innerHTML = '<div class="ds-note">暂无人文注脚数据。</div>';
     return;
   }
-  el.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;">` +
-    sorted.map(t => {
-      const color = rColor(t.region);
-      return `<div style="border:1px solid rgba(227,190,107,0.14);border-radius:10px;padding:16px 17px;background:linear-gradient(160deg,rgba(255,255,255,0.025),rgba(255,255,255,0.008));border-top:3px solid ${color};">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-          <strong style="font-size:15px;color:var(--text-primary);">${t.name}</strong>
-          <span style="font-size:11px;background:${color}22;color:${color};padding:1px 8px;border-radius:8px;font-weight:600;">${rName(t.region)}</span>
-          <span style="font-size:11px;color:var(--text-quaternary);">v${t.version}</span>
+
+  // 「数据与故事的三个坐标」：三项均由当前数据实时计算，引文取自下方人文注脚（背景解读）
+  const cmtValid = ST.filter(t => storyIsNumber(t.neteaseCmt));
+  const playValid = ST.filter(t => storyIsNumber(t.biliPlay));
+  const pickMax = (arr, key) => arr.length ? arr.reduce((a, b) => (b[key] > a[key] ? b : a)) : null;
+  const topCmt = pickMax(cmtValid, 'neteaseCmt');
+  const topPlay = pickMax(playValid, 'biliPlay');
+  const byRegion = {};
+  ST.forEach(t => { byRegion[t.region] = (byRegion[t.region] || 0) + 1; });
+  const maxN = Math.max(0, ...Object.values(byRegion));
+  const topRegions = Object.keys(byRegion).filter(r => byRegion[r] === maxN);
+  const coordCard = (label, value, name, text, color) => `
+    <div class="coord-card" style="--coord-color:${color};">
+      <div class="coord-label">${label}</div>
+      <div class="coord-value">${value}</div>
+      <div class="coord-name">${name}</div>
+      ${text ? `<div class="coord-text">${text}</div>` : ''}
+    </div>`;
+  const coordsHtml = `
+    <div class="coord-head">
+      <div class="coord-title">✦ 数据与故事的三个坐标</div>
+      <div class="coord-sub">先看数字停在哪里，再去读它所在的故事</div>
+    </div>
+    <div class="coord-grid">
+      ${topCmt ? coordCard('网易云评论最多', fmt(topCmt.neteaseCmt),
+        `《${topCmt.name}》 · v${topCmt.version} · ${rName(topCmt.region)}`,
+        `在 ${cmtValid.length} 首评论有效的剧情曲中位列第 1。` + (STORY_LORE[topCmt.name] ? `<span class="coord-quote">「${STORY_LORE[topCmt.name].feeling}」</span>` : ''),
+        rColor(topCmt.region)) : ''}
+      ${topPlay ? coordCard('B站相关视频播放最高', fmt(topPlay.biliPlay),
+        `《${topPlay.name}》 · v${topPlay.version} · ${rName(topPlay.region)}`,
+        `在 ${playValid.length} 首播放有效的剧情曲中位列第 1。` + (STORY_LORE[topPlay.name] ? `<span class="coord-quote">「${STORY_LORE[topPlay.name].feeling}」</span>` : ''),
+        rColor(topPlay.region)) : ''}
+      ${maxN ? coordCard('剧情曲最集中的地区', `${maxN} 首`,
+        topRegions.map(r => rName(r)).join('、'),
+        ST.filter(t => topRegions.includes(t.region)).map(t => `《${t.name}》`).join(' '),
+        rColor(topRegions[0])) : ''}
+    </div>
+    <div class="ds-note coord-note">三项坐标由当前数据实时计算（并列时全部列出）；引文为背景解读，与统计指标相互独立。</div>`;
+
+  // 地区筛选：只影响下方注脚卡片的显示，不改变任何数据
+  const regionIds = REGIONS.map(r => r.id).filter(id => sorted.some(t => t.region === id));
+  const chipsHtml = `<div class="lore-filter" id="loreFilter">
+      <span class="lore-filter-lead">按地区浏览</span>
+      <button type="button" class="chip active" data-lore-region="all">全部 <i>${sorted.length}</i></button>
+      ${regionIds.map(id => `<button type="button" class="chip" data-lore-region="${id}">${rName(id)} <i>${sorted.filter(t => t.region === id).length}</i></button>`).join('')}
+    </div>`;
+
+  const cardsHtml = sorted.map(t => {
+    const color = rColor(t.region);
+    return `<div class="lore-card" style="--lore-color:${color};" data-lore-region="${t.region}">
+        <div class="lore-head">
+          <strong class="lore-name">${t.name}</strong>
+          <span class="lore-region">${rName(t.region)}</span>
+          <span class="lore-ver">v${t.version}</span>
         </div>
-        <div style="font-size:11.5px;color:var(--gold-light);font-weight:600;margin-bottom:7px;">${t.lore.theme} · ${t.lore.role}</div>
-        <div style="font-size:13px;color:var(--text-primary);line-height:1.8;">${t.lore.story}</div>
-        <div style="font-size:12.5px;color:#C9BFB0;line-height:1.75;margin-top:8px;font-style:italic;">「${t.lore.feeling}」</div>
+        <div class="lore-theme">${t.lore.theme} · ${t.lore.role}</div>
+        <div class="lore-story">${t.lore.story}</div>
+        <div class="lore-feeling">「${t.lore.feeling}」</div>
       </div>`;
-    }).join('') + `</div>` +
+  }).join('');
+
+  el.innerHTML = coordsHtml + chipsHtml +
+    `<div class="lore-grid">${cardsHtml}</div>` +
     `<div class="ds-note" style="margin-top:12px;">以上人文注脚依据原神官方剧情、版本前瞻与官方百科/专访的公开表述整理，仅作背景解读，与上方评论/播放等统计指标相互独立，不参与任何计算或排名。</div>`;
+
+  const filter = el.querySelector('#loreFilter');
+  if (filter && !filter.dataset.bound) {
+    filter.dataset.bound = '1';
+    filter.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-lore-region]');
+      if (!btn) return;
+      const rid = btn.dataset.loreRegion;
+      filter.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+      el.querySelectorAll('.lore-card').forEach(c => {
+        c.style.display = (rid === 'all' || c.dataset.loreRegion === rid) ? '' : 'none';
+      });
+    });
+  }
 }
 
+// ====== 本页导览：长页面的分区快捷导航（吸顶），只做页面内跳转 ======
+function renderStoryNav() {
+  const holder = document.getElementById('storyNav');
+  const container = document.querySelector('.container');
+  if (!holder || !container) return;
+  // 第一张卡是「核心结论」，紧随导览之后，不重复列入
+  const cards = [...container.children].filter(c => c.classList.contains('card') && c.querySelector(':scope > h3'));
+  if (cards.length < 2) { holder.style.display = 'none'; return; }
+  const items = cards.slice(1).map((c, i) => {
+    if (!c.id) c.id = 'storySec' + (i + 1);
+    const h = c.querySelector(':scope > h3');
+    const first = h.childNodes[0];
+    const label = (first && first.nodeType === 3 ? first.textContent : h.textContent).replace(/\s+/g, ' ').trim();
+    return { id: c.id, label };
+  });
+  holder.innerHTML = '<span class="sec-nav-lead">本页导览</span>' +
+    items.map(it => `<a class="sec-nav-link" href="#${it.id}">${it.label}</a>`).join('');
+  holder.addEventListener('click', (e) => {
+    const a = e.target.closest('a.sec-nav-link');
+    if (!a) return;
+    const target = document.getElementById(a.getAttribute('href').slice(1));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (history.replaceState) history.replaceState(null, '', '#' + target.id);
+  });
+  // 滚动时高亮当前所在分区
+  const links = [...holder.querySelectorAll('a.sec-nav-link')];
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const line = window.scrollY + 64 + 90;
+    let cur = -1;
+    items.forEach((it, i) => {
+      const t = document.getElementById(it.id);
+      if (t && t.getBoundingClientRect().top + window.scrollY <= line) cur = i;
+    });
+    links.forEach((l, i) => l.classList.toggle('active', i === cur));
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }, { passive: true });
+  window.addEventListener('load', update);
+  update();
+}
 function renderStoryTable() {
   const el = document.getElementById('storyTable');
   if (!el) return;

@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="css/page-hero.css?v=20261108g">
 <link rel="stylesheet" href="css/ui-polish.css?v=20261210p">
 <link rel="stylesheet" href="css/reading.css?v=20261210c">
-<link rel="stylesheet" href="css/visual.css?v=20261214b">
+<link rel="stylesheet" href="css/visual.css?v=20261214c">
 <!-- 页面预加载：优化导航切换体验 -->
 <link rel="prefetch" href="index.html">
 <link rel="prefetch" href="character.html">
@@ -76,7 +76,7 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
       </div>
       <h1>剧情场景音乐</h1>
       <div class="hero-line"></div>
-      <p>剧情原声音乐的单次平台快照 · 按版本聚合的评论中位数与有效样本比较</p>
+      <p>每一支剧情曲，都是一段旅程的注脚 · 这里用单次平台快照记录它们：按版本聚合的评论中位数、有效样本比较，以及数字背后的故事</p>
     </div>
     <div class="page-hero-source">素材来源：原神官方互动地图 / enka.network · 仅作可视化展示</div>
   </section>
@@ -90,6 +90,9 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
     <p class="subtitle">以下结论由当前数据运行时计算并分条给出：分布形态、平台覆盖、样本规模与对照的边界，先说清口径再读图表。</p>
     <div id="storyConclusions" style="margin-top:12px;"></div>
   </div>
+
+  <!-- 本页导览：分区快捷跳转（吸顶），由 story.js 按各卡片标题生成 -->
+  <nav class="section-nav" id="storyNav" aria-label="本页导览"></nav>
 
   <!-- 版本评论快照 -->
   <div class="card">
@@ -186,7 +189,7 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
 <script src="js/data.js?v=20261116"></script>
 <script src="js/avatar-map.js?v=20261108g"></script>
 <script src="js/nav.js?v=20261108g"></script>
-<script src="js/story.js?v=20261210b"></script>
+<script src="js/story.js?v=20261214"></script>
 <script src="js/page-hero.js?v=20261108g"></script>
 <script src="js/visual.js?v=20261214"></script>
 <script src="js/optimize.js?v=20261109b"></script>

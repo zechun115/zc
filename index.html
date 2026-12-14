@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="css/page-hero.css?v=20261108g">
 <link rel="stylesheet" href="css/ui-polish.css?v=20261210p">
 <link rel="stylesheet" href="css/reading.css?v=20261210c">
-<link rel="stylesheet" href="css/visual.css?v=20261214b">
+<link rel="stylesheet" href="css/visual.css?v=20261214c">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <title>原神音乐热度数据可视化 - 地图中枢</title>
 <!-- 页面预加载：优化导航切换体验 -->
@@ -200,6 +200,13 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
       </div>
     </div>
 
+    <!-- 全局数据画像（由当前数据动态计算）：结论先行，置于数据总览之后、排行榜明细之前 -->
+    <div class="card" style="max-width:1400px;margin:20px auto 0;">
+      <h3 style="display:flex;align-items:center;gap:8px;"><img src="assets/img/deco/UI_ItemIcon_105.png" onerror="this.style.display='none'" style="width:18px;height:18px;" alt="">全局数据画像</h3>
+      <p class="subtitle">角色级与曲目级指标分开统计、不同源不可换算；以下结论全部由当前数据动态计算，先读结论再看下方排行榜，详细分析见各分页。</p>
+      <ol class="an-concl-list" id="homeConclusions"></ol>
+    </div>
+
     <div class="data-row" style="max-width:1400px;margin:20px auto 0;">
       <div class="data-card-wide">
         <div class="card-wide-header">
@@ -217,13 +224,6 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
         <div class="rank-list" id="musicRankList"></div>
         <div id="musicRankNote" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:11px;line-height:1.8;color:var(--text-tertiary);"></div>
       </div>
-    </div>
-
-    <!-- 全局数据画像（由当前数据动态计算） -->
-    <div class="card" style="max-width:1400px;margin:20px auto 0;">
-      <h3 style="display:flex;align-items:center;gap:8px;"><img src="assets/img/deco/UI_ItemIcon_105.png" onerror="this.style.display='none'" style="width:18px;height:18px;" alt="">全局数据画像</h3>
-      <p class="subtitle">角色级与曲目级指标分开统计、不同源不可换算；以下结论全部由当前数据动态计算，详细分析见各分页。</p>
-      <ol class="an-concl-list" id="homeConclusions"></ol>
     </div>
 
     <div class="data-source-card" style="margin-top:20px;">

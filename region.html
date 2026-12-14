@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="css/page-hero.css?v=20261108g">
 <link rel="stylesheet" href="css/ui-polish.css?v=20261210p">
 <link rel="stylesheet" href="css/reading.css?v=20261210c">
-<link rel="stylesheet" href="css/visual.css?v=20261214b">
+<link rel="stylesheet" href="css/visual.css?v=20261214c">
 <!-- 页面预加载：优化导航切换体验 -->
 <link rel="prefetch" href="index.html">
 <link rel="prefetch" href="character.html">
@@ -97,6 +97,14 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
   <!-- KPI 统计横幅：全站地区样本规模 -->
   <div class="kpi-banner" id="regionKpis" style="border-top-left-radius:0;border-top-right-radius:0;"></div>
 
+  <!-- 核心结论：结论先行，置于数据总览之后、排行榜与雷达图之前 -->
+  <div class="card" id="regionConclCard">
+    <h3>地区音乐核心结论</h3>
+    <p class="subtitle">以下结论全部由当前数据动态计算，覆盖全部地区的精选曲目样本；先读结论，再看下方排行榜、雷达图与数据明细。</p>
+    <div class="an-concl-wrap" id="regionConclusions"></div>
+    <div class="ds-note" id="regionSummary" style="margin-top:12px;">分析摘要计算中……</div>
+  </div>
+
   <div class="two-col">
     <!-- 排行榜 -->
     <div class="card">
@@ -127,16 +135,14 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
 
   <!-- 数据总览 -->
   <div class="card">
-    <h3>地区音乐数据总览</h3>
+    <h3>各地区数据明细</h3>
+    <p class="subtitle">全部地区的精选曲目指标汇总，是上方「地区音乐核心结论」的计算依据。</p>
     <div style="overflow-x:auto;">
       <table>
         <thead><tr><th>地区</th><th>版本</th><th>有效曲目 n</th><th>红心实测</th><th>红心≥1万</th><th>总评论</th><th>总播放</th><th>评论均值（n）</th><th>播放均值（n）</th><th>中位评论</th><th>中位播放</th></tr></thead>
         <tbody id="regionTable"></tbody>
       </table>
     </div>
-    <div style="font-weight:700;color:var(--gold-light);margin-top:18px;letter-spacing:0.5px;">◆ 分析结论</div>
-    <div class="an-concl-wrap" id="regionConclusions" style="margin-top:14px;"></div>
-    <div class="ds-note" id="regionSummary" style="margin-top:12px;">分析摘要计算中……</div>
   </div>
 
   <!-- 数据来源说明 -->

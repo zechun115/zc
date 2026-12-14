@@ -379,3 +379,314 @@ body::after {
     0 0 0 4px rgba(227, 190, 107, 0.08),
     0 8px 24px rgba(0, 0, 0, 0.5);
 }
+
+/* ==================== 16. 剧情场景页：导览、版本热点卡、故事坐标、人文注脚 ==================== */
+/* —— 本页导览：吸顶的分区快捷导航（由 story.js 按各卡片标题生成） —— */
+.section-nav {
+  position: sticky;
+  top: var(--nav-height);
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(227, 190, 107, 0.32);
+  border-radius: var(--radius-lg);
+  background: rgba(13, 18, 29, 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+  scrollbar-width: thin;
+}
+.sec-nav-lead {
+  flex: 0 0 auto;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--gold-light);
+  padding-right: 12px;
+  margin-right: 2px;
+  border-right: 1px solid rgba(227, 190, 107, 0.28);
+  white-space: nowrap;
+}
+.sec-nav-link {
+  flex: 0 0 auto;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 6px 12px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+.sec-nav-link:hover {
+  color: var(--gold-shine);
+  background: rgba(227, 190, 107, 0.1);
+  border-color: rgba(227, 190, 107, 0.38);
+}
+.sec-nav-link.active {
+  color: #14100A;
+  background: var(--gold-gradient);
+  font-weight: 700;
+  box-shadow: 0 0 14px rgba(227, 190, 107, 0.4);
+}
+/* 点击导览跳转时，为固定导航栏 + 吸顶导览留出空间 */
+.section-nav ~ .card { scroll-margin-top: calc(var(--nav-height) + 68px); }
+
+/* —— 版本热点卡：左侧「曲目与故事」，右侧「数据面板」 —— */
+.vh-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr);
+  gap: 18px;
+  align-items: stretch;
+  min-width: 0;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(227, 190, 107, 0.16);
+  border-left: 3px solid var(--vh-color, var(--gold));
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0.008)), var(--surface-raised);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.vh-card:hover {
+  border-color: rgba(227, 190, 107, 0.42);
+  box-shadow: 0 0 24px rgba(227, 190, 107, 0.1);
+}
+.vh-main { min-width: 0; }
+.vh-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  min-width: 0;
+}
+.vh-ver {
+  display: inline-block;
+  flex: 0 0 auto;
+  background: var(--vh-color, var(--gold));
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 10px;
+}
+.vh-name {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  font-size: 17px;
+  color: var(--text-primary);
+}
+.vh-hot { font-size: 12px; font-weight: 600; color: var(--chart-5); }
+.vh-hot img, .vh-event img, .vh-panel-label img, .vh-panel-row img, .vh-tag img {
+  width: 13px;
+  height: 13px;
+  vertical-align: -2px;
+}
+.vh-event { font-size: 14.5px; font-weight: 500; color: var(--text-primary); margin-bottom: 6px; }
+.vh-desc { font-size: 13.5px; line-height: 1.75; color: var(--text-secondary); }
+.vh-note { color: var(--text-quaternary); }
+.vh-lore {
+  margin-top: 12px;
+  padding: 12px 15px;
+  border-radius: 8px;
+  background: rgba(227, 190, 107, 0.05);
+  border: 1px solid rgba(227, 190, 107, 0.14);
+}
+.vh-lore-head { font-size: 13px; font-weight: 600; color: var(--gold-light); margin-bottom: 5px; }
+.vh-lore-story { font-size: 14px; line-height: 1.85; color: var(--text-primary); }
+.vh-lore-feeling { font-size: 14px; line-height: 1.8; margin-top: 6px; font-style: italic; color: #C9BFB0; }
+.vh-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.vh-tag {
+  font-size: 12.5px;
+  color: var(--text-tertiary);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+.vh-tag-fav { color: #E2556E; border-color: rgba(226, 85, 110, 0.32); }
+.vh-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1px solid rgba(227, 190, 107, 0.2);
+  border-radius: 10px;
+  background: var(--surface-elevated);
+}
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .vh-panel {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--vh-color, var(--gold)) 10%, transparent), transparent 72%), var(--surface-elevated);
+  }
+}
+.vh-panel-label { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--text-tertiary); }
+.vh-panel-value {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 4px 0 2px;
+  color: var(--vh-color, var(--gold));
+  font-variant-numeric: tabular-nums;
+}
+.vh-panel-sub {
+  font-size: 12.5px;
+  color: var(--text-quaternary);
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed rgba(227, 190, 107, 0.22);
+}
+.vh-panel-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  padding: 5px 0;
+}
+.vh-panel-row b { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; white-space: nowrap; }
+.vh-bili { color: #FB7299; }
+.vh-nc { color: #FE2C55; }
+@media (max-width: 860px) {
+  .vh-card { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .vh-panel { order: -1; }
+}
+
+/* —— 数据与故事的三个坐标 —— */
+.coord-title {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--gold-light);
+}
+.coord-sub { font-size: 14px; color: var(--text-tertiary); margin-top: 2px; }
+.coord-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 12px 0;
+}
+.coord-card {
+  min-width: 0;
+  padding: 16px 18px;
+  border: 1px solid rgba(227, 190, 107, 0.18);
+  border-top: 3px solid var(--coord-color, var(--gold));
+  border-radius: 10px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.008));
+}
+.coord-label { font-size: 13px; color: var(--text-tertiary); }
+.coord-value {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin: 4px 0;
+  color: var(--coord-color, var(--gold));
+  font-variant-numeric: tabular-nums;
+}
+.coord-name { font-size: 14.5px; font-weight: 600; color: var(--text-primary); }
+.coord-text { font-size: 13.5px; line-height: 1.75; margin-top: 6px; color: var(--text-secondary); }
+.coord-quote { display: block; margin-top: 4px; font-style: italic; color: #C9BFB0; }
+.coord-note { margin-top: 8px; }
+@media (max-width: 900px) {
+  .coord-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* —— 人文注脚：地区筛选 + 卡片 —— */
+.lore-filter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(227, 190, 107, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.lore-filter-lead { font-size: 13.5px; font-weight: 600; color: var(--gold-light); margin-right: 4px; }
+.lore-filter .chip { font-size: 13px; padding: 5px 12px; }
+.lore-filter .chip i { font-style: normal; opacity: 0.7; margin-left: 3px; }
+.lore-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+.lore-card {
+  position: relative;
+  min-width: 0;
+  padding: 18px 18px 16px;
+  border: 1px solid rgba(227, 190, 107, 0.14);
+  border-left: 3px solid var(--lore-color, var(--gold));
+  border-radius: 10px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.008));
+  overflow: hidden;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.lore-card::after {
+  content: "✦";
+  position: absolute;
+  right: 10px;
+  top: 0;
+  font-size: 46px;
+  line-height: 1;
+  color: var(--lore-color, var(--gold));
+  opacity: 0.09;
+  pointer-events: none;
+}
+.lore-card:hover {
+  border-color: var(--lore-color, var(--gold));
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+}
+.lore-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.lore-name {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  font-size: 16.5px;
+  color: var(--text-primary);
+}
+.lore-region {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lore-color, var(--gold));
+  border: 1px solid var(--lore-color, var(--gold));
+  background: rgba(255, 255, 255, 0.04);
+  padding: 1px 9px;
+  border-radius: 10px;
+}
+.lore-ver { font-size: 12px; color: var(--text-quaternary); }
+.lore-theme { font-size: 13px; font-weight: 600; color: var(--gold-light); margin-bottom: 7px; }
+.lore-story { font-size: 14.5px; line-height: 1.85; color: var(--text-primary); }
+.lore-feeling {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-top: 8px;
+  padding-left: 10px;
+  border-left: 2px solid rgba(227, 190, 107, 0.32);
+  font-style: italic;
+  color: #C9BFB0;
+}
+
+/* —— 剧情曲 vs 角色视频：对照条加渐变 —— */
+.svc-bar { border-radius: 4px; }
+.svc-story { background: var(--chart-1); }
+.svc-char { background: var(--chart-3); }
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  .svc-story {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--chart-1) 50%, transparent), var(--chart-1));
+    box-shadow: 0 0 8px color-mix(in srgb, var(--chart-1) 45%, transparent);
+  }
+  .svc-char {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--chart-3) 50%, transparent), var(--chart-3));
+    box-shadow: 0 0 8px color-mix(in srgb, var(--chart-3) 45%, transparent);
+  }
+}
