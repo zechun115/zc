@@ -412,7 +412,8 @@ function renderVersionTrend() {
   yt.setAttribute('text-anchor', 'middle'); yt.setAttribute('font-size', '12');
   yt.setAttribute('fill', 'var(--text-secondary)'); yt.setAttribute('font-weight', '500');
   yt.setAttribute('transform', `rotate(-90,14,${H / 2})`);
-  yt.textContent = '评论中位数（千条）'; svg.appendChild(yt);
+  // 刻度由 maxHeat（千条）四等分后直接加 'k'，即「43k」= 43,000 条；轴标题若再写「千条」会变成「43k 千条」的双重单位，故标题用「条」。
+  yt.textContent = '评论中位数（条）'; svg.appendChild(yt);
 
   const barW = Math.min(34, w / versionStats.length * 0.55);
 
@@ -558,7 +559,7 @@ function renderVersionHotspots() {
         <div class="vh-panel-sub">全样本中位数 ${heatRatio} 倍 · 分位 ${pct === null ? '—' : 'P' + pct.toFixed(0)}</div>
         <div class="vh-panel-row">
           <span>B站相关视频播放</span>
-          <b class="vh-bili"><img src="assets/img/deco/UI_NameCardIcon_0.png" alt="" onerror="this.style.display=\'none\'"/>${storyIsNumber(t.biliPlay) ? fmt(t.biliPlay) : '缺失'}</b>
+          <b class="vh-bili"${storyIsNumber(t.biliPlay) ? '' : ' title="已逐首核实：B站没有标题含该曲名的音乐视频，缺失不按 0 处理"'}><img src="assets/img/deco/UI_NameCardIcon_0.png" alt="" onerror="this.style.display=\'none\'"/>${storyIsNumber(t.biliPlay) ? fmt(t.biliPlay) : '—'}</b>
         </div>
         <div class="vh-panel-row">
           <span>网易云评论</span>
@@ -652,7 +653,7 @@ function renderStoryBars() {
     <div style="display:flex;gap:12px;margin-left:112px;margin-top:-4px;margin-bottom:6px;font-size:11px;color:var(--text-tertiary);">
       <span>发行版本: v${t.version}</span>
       <span>网易云评论 ${fmt(t.neteaseCmt)}</span>
-      <span>B站播放 ${storyIsNumber(t.biliPlay) ? fmt(t.biliPlay) : '缺失'}</span>
+      <span title="${storyIsNumber(t.biliPlay) ? '' : '已逐首核实：B站没有标题含该曲名的音乐视频'}">B站播放 ${storyIsNumber(t.biliPlay) ? fmt(t.biliPlay) : '—'}</span>
       ${t.fav ? `<span style="color:#E2556E;">红心 ${t.fav}</span>` : ''}
     </div>
     ${lore ? `<div style="margin:-2px 0 12px 112px;font-size:12px;color:#C9BFB0;line-height:1.7;"><span style="color:var(--gold-light);">✦</span> ${lore.feeling}</div>` : ''}
@@ -869,7 +870,7 @@ function renderStoryTable() {
       <td style="font-size:11px;">
         ${t.fav ? `<span style="color:#E2556E;" title="网易云红心/收藏数（客户端 UI 显示值）">红心${t.fav}</span> ` : ''}${storyIsNumber(t.neteaseCmt) ? `<span style="color:#FE2C55;"><img src="assets/img/items/UI_ItemIcon_112001.png" style="width:11px;height:11px;vertical-align:-1px;" onerror="this.style.display='none'"/>评${fmt(t.neteaseCmt)}</span>` : '<span style="color:var(--text-quaternary);">评论缺失</span>'}
       </td>
-      <td>${storyIsNumber(t.biliPlay) ? fmt(t.biliPlay) : '<span style="color:var(--text-quaternary);">缺失</span>'}</td>
+      <td>${storyIsNumber(t.biliPlay) ? fmt(t.biliPlay) : '<span style="color:var(--text-quaternary);" title="已逐首核实：B站没有标题含该曲名的音乐视频">—</span>'}</td>
       ${platformLinks}
     </tr>`;
   }).join('');

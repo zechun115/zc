@@ -157,8 +157,8 @@ const CHARACTERS = [
   { name: "可莉",   region: "mondstadt",  rarity: 5, pv: 2096.4,  fav: 162.5, danmaku: 50.5, element: "火", weapon: "法器", theme: "哒哒哒", desc: "火花骑士，总是带来麻烦和欢笑的小小冒险家。", version: "1.0" },
   { name: "阿贝多",  region: "mondstadt",  rarity: 5, pv: 829.0,  fav: 69.9, danmaku: 29.5, element: "岩", weapon: "单手剑", theme: "冬日叙事曲", desc: "炼金术的天才，骑士团首席炼金研究员。", version: "1.2" },
   { name: "优菈",   region: "mondstadt",  rarity: 5, pv: 671.3,  fav: 72.2, danmaku: 39.7, element: "冰", weapon: "双手剑", theme: "骑士团的饮宴", desc: "旧贵族后裔，蒙德城的复仇之舞者。", version: "1.5" },
-  { name: "迪卢克",  region: "mondstadt",  rarity: 5, pv: null,  fav: null, danmaku: null, element: "火", weapon: "双手剑", theme: "拂晓的曙光", desc: "晨曦酒庄的主人，蒙德城的暗夜英雄。", version: "1.0" },
-  { name: "琴",     region: "mondstadt",  rarity: 5, pv: null,  fav: null, danmaku: null, element: "风", weapon: "单手剑", theme: "蒲公英的守护", desc: "西风骑士团代理团长，守护蒙德的坚强女性。", version: "1.0" },
+  { name: "迪卢克",  region: "mondstadt",  rarity: 5, pv: null,  fav: null, danmaku: null, element: "火", weapon: "双手剑", theme: "拂晓的曙光", desc: "晨曦酒庄的主人，蒙德城的暗夜英雄。", version: "1.0", officialVideo: { type: "拾枝杂谈", title: "《原神》拾枝杂谈-「迪卢克：黎明」", bvid: "BV1RD4y1R7iZ", play: 3419559, favorite: 19328, danmaku: 11512, date: "2020-10-02" } },
+  { name: "琴",     region: "mondstadt",  rarity: 5, pv: null,  fav: null, danmaku: null, element: "风", weapon: "单手剑", theme: "蒲公英的守护", desc: "西风骑士团代理团长，守护蒙德的坚强女性。", version: "1.0", officialVideo: { type: "拾枝杂谈", title: "《原神》拾枝杂谈-「琴：引领之风」", bvid: "BV1cy4y1C7pq", play: 1491071, favorite: 7141, danmaku: 3712, date: "2020-10-03" } },
   { name: "莫娜",   region: "mondstadt",  rarity: 5, pv: 360.8,  fav: 18.8, danmaku: 4.5, element: "水", weapon: "法器", theme: "星天水镜", desc: "神秘的占星术士，用星星的语言解读命运。", version: "1.0" },
   { name: "菲谢尔",  region: "mondstadt",  rarity: 4, pv: 405.7,  fav: 24.6, danmaku: 3.3,  element: "雷", weapon: "弓", theme: "幽夜净土", desc: "自称断罪之皇女，沉迷中二幻想的冒险家。", version: "1.0" },
   { name: "班尼特",  region: "mondstadt",  rarity: 4, pv: null,  fav: null, danmaku: null, element: "火", weapon: "双手剑", theme: "好运剑", desc: "倒霉但善良的冒险家，总能在绝境中创造奇迹。", version: "1.0" },
@@ -6274,8 +6274,13 @@ const ALBUMS = [
  * 无关视频播放量算到曲目头上的原因，例如至冬 / 古兽冰原 / 永凝冻土曾共用 3988 万）。
  * 裁定明细见 tools/_biliplay_extra_log.json（含被剔除记录的原始 bvid 与标题）；
  * 确无音乐视频者 biliPlay = null，前端显示「—」，绝不估算或借用合集总播放。
+ * 2026-12-14 校正：早前部分曲名匹配到的是同名二创或完全无关的歌曲（例：「水下华尔兹」命中的是
+ *   超级马丽的曲子、「深渊」命中的是另一位歌手的同名歌），评论数看着有值其实张冠李戴。
+ *   现改为只采信「官方 OST 专辑内的同名曲目」（以 43 张官方专辑的曲目表为准），
+ *   官方没有发行的曲名，ncmId / neteaseCmt 一律置 null，不再拿同名二创的数字顶替；
+ *   同日对缺失的 B站播放量逐首补采，仍按标题+音乐内容双条件裁定。
  */
-const TRACK_EXTRA = {"天穹的牧歌":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"大梦的曲调":{"ncmId":"1992344596","neteaseCmt":2101,"biliPlay":72932},"月之终曲":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"千灵节序曲":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"北风凯歌":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"神女劈观":{"ncmId":"1910911958","neteaseCmt":43285,"biliPlay":38159080},"空月之歌":{"ncmId":"2746230682","neteaseCmt":15,"biliPlay":10858455},"望月":{"ncmId":"3433823289","neteaseCmt":327,"biliPlay":null},"霜月降临":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"无神怜爱的雪国":{"ncmId":"3417762515","neteaseCmt":120,"biliPlay":2462997},"银昼寒光":{"ncmId":"3437730045","neteaseCmt":136,"biliPlay":529},"黑雪鹄的夜梦":{"ncmId":"3437729506","neteaseCmt":131,"biliPlay":1097},"蒙德":{"ncmId":"1455707352","neteaseCmt":2578,"biliPlay":146317},"往冥府的安魂歌":{"ncmId":"3444451377","neteaseCmt":0,"biliPlay":3726332},"风起的思念":{"ncmId":"2653891766","neteaseCmt":0,"biliPlay":null},"蒲公英的约定":{"ncmId":"3344361861","neteaseCmt":1770,"biliPlay":null},"琴弦呀琴弦":{"ncmId":null,"neteaseCmt":null,"biliPlay":591696},"龙脊雪山":{"ncmId":"1818372738","neteaseCmt":17,"biliPlay":4205335},"听书人":{"ncmId":"1303273599","neteaseCmt":701,"biliPlay":59143348},"寂远无妄之国":{"ncmId":null,"neteaseCmt":null,"biliPlay":529},"风与牧歌之城":{"ncmId":"1819399809","neteaseCmt":21,"biliPlay":792},"海灯节":{"ncmId":"1957032025","neteaseCmt":98,"biliPlay":null},"层岩巨渊":{"ncmId":"2052855122","neteaseCmt":3,"biliPlay":null},"浮世之华":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"森林书":{"ncmId":"1938049048","neteaseCmt":8,"biliPlay":null},"沙海遗曲":{"ncmId":"430053631","neteaseCmt":1187,"biliPlay":null},"智慧之树":{"ncmId":"2648880061","neteaseCmt":0,"biliPlay":null},"神里流":{"ncmId":"1933633396","neteaseCmt":5,"biliPlay":null},"雷电将军":{"ncmId":"1956216602","neteaseCmt":577,"biliPlay":27551100},"水下华尔兹":{"ncmId":"3454872941","neteaseCmt":0,"biliPlay":null},"部族之歌":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"审判庭":{"ncmId":"3342519761","neteaseCmt":1,"biliPlay":null},"须弥城":{"ncmId":"1980084237","neteaseCmt":10,"biliPlay":null},"梅洛彼得堡":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"执灯人之誓":{"ncmId":"1987960884","neteaseCmt":329,"biliPlay":null},"皮拉米达城":{"ncmId":"3326887796","neteaseCmt":20,"biliPlay":349340},"霜月之子":{"ncmId":"2757746894","neteaseCmt":0,"biliPlay":5594},"虚海望":{"ncmId":"3328384593","neteaseCmt":1,"biliPlay":66030},"杜南纳深坑":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"千灵节回响":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"魔女的花园":{"ncmId":"2031349360","neteaseCmt":1,"biliPlay":null},"冰之女皇":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"至冬":{"ncmId":"3437729502","neteaseCmt":757,"biliPlay":2463006},"愚人众":{"ncmId":"2076397093","neteaseCmt":630,"biliPlay":null},"北国银行":{"ncmId":"32217107","neteaseCmt":5948,"biliPlay":null},"古兽冰原":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"至冬城":{"ncmId":"2009173059","neteaseCmt":40,"biliPlay":null},"壁炉之家":{"ncmId":"3347617985","neteaseCmt":0,"biliPlay":1291},"焰羽谷":{"ncmId":"3427243370","neteaseCmt":2,"biliPlay":325138},"霜殛寒峰":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"夜隐晓至":{"ncmId":"3437729503","neteaseCmt":46,"biliPlay":442},"永凝冻土":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"零露漙然":{"ncmId":"3437729504","neteaseCmt":90,"biliPlay":2649},"流浪的回响":{"ncmId":"3442073194","neteaseCmt":7,"biliPlay":null},"异界来客":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"旅行者":{"ncmId":"2111047358","neteaseCmt":1806,"biliPlay":null},"虚渊暗星":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"深渊":{"ncmId":"2056812613","neteaseCmt":17086,"biliPlay":null}};
+const TRACK_EXTRA = {"天穹的牧歌":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"大梦的曲调":{"ncmId":"1992344596","neteaseCmt":2101,"biliPlay":72932},"月之终曲":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"千灵节序曲":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"北风凯歌":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"神女劈观":{"ncmId":"1910911958","neteaseCmt":43285,"biliPlay":38159080},"空月之歌":{"ncmId":null,"neteaseCmt":null,"biliPlay":10858455},"望月":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"霜月降临":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"无神怜爱的雪国":{"ncmId":"3417762515","neteaseCmt":120,"biliPlay":2462997},"银昼寒光":{"ncmId":"3437730045","neteaseCmt":136,"biliPlay":529},"黑雪鹄的夜梦":{"ncmId":"3437729506","neteaseCmt":131,"biliPlay":1097},"蒙德":{"ncmId":"1455707352","neteaseCmt":2578,"biliPlay":146317},"往冥府的安魂歌":{"ncmId":"3438690348","neteaseCmt":43,"biliPlay":3726332},"风起的思念":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"蒲公英的约定":{"ncmId":null,"neteaseCmt":null,"biliPlay":212451},"琴弦呀琴弦":{"ncmId":null,"neteaseCmt":null,"biliPlay":591696},"龙脊雪山":{"ncmId":null,"neteaseCmt":null,"biliPlay":4205335},"听书人":{"ncmId":null,"neteaseCmt":null,"biliPlay":59143348},"寂远无妄之国":{"ncmId":null,"neteaseCmt":null,"biliPlay":529},"风与牧歌之城":{"ncmId":null,"neteaseCmt":null,"biliPlay":792},"海灯节":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"层岩巨渊":{"ncmId":null,"neteaseCmt":null,"biliPlay":343168},"浮世之华":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"森林书":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"沙海遗曲":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"智慧之树":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"神里流":{"ncmId":null,"neteaseCmt":null,"biliPlay":92},"雷电将军":{"ncmId":null,"neteaseCmt":null,"biliPlay":27551100},"水下华尔兹":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"部族之歌":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"审判庭":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"须弥城":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"梅洛彼得堡":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"执灯人之誓":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"皮拉米达城":{"ncmId":null,"neteaseCmt":null,"biliPlay":349340},"霜月之子":{"ncmId":null,"neteaseCmt":null,"biliPlay":5594},"虚海望":{"ncmId":null,"neteaseCmt":null,"biliPlay":66030},"杜南纳深坑":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"千灵节回响":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"魔女的花园":{"ncmId":null,"neteaseCmt":null,"biliPlay":63085},"冰之女皇":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"至冬":{"ncmId":"3437729502","neteaseCmt":757,"biliPlay":2463006},"愚人众":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"北国银行":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"古兽冰原":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"至冬城":{"ncmId":null,"neteaseCmt":null,"biliPlay":2847},"壁炉之家":{"ncmId":null,"neteaseCmt":null,"biliPlay":1291},"焰羽谷":{"ncmId":null,"neteaseCmt":null,"biliPlay":325138},"霜殛寒峰":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"夜隐晓至":{"ncmId":"3437729503","neteaseCmt":46,"biliPlay":442},"永凝冻土":{"ncmId":null,"neteaseCmt":null,"biliPlay":2108},"零露漙然":{"ncmId":"3437729504","neteaseCmt":90,"biliPlay":2649},"流浪的回响":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"异界来客":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"旅行者":{"ncmId":null,"neteaseCmt":null,"biliPlay":188},"虚渊暗星":{"ncmId":null,"neteaseCmt":null,"biliPlay":null},"深渊":{"ncmId":null,"neteaseCmt":null,"biliPlay":null}};
 
 
 
@@ -6300,6 +6305,8 @@ const TRACK_EXTRA = {"天穹的牧歌":{"ncmId":null,"neteaseCmt":null,"biliPlay
  *   2026-11-11 对全量逐首复核：首轮仅取搜索前 5 条最大播放数、未校验标题，会把攻略/全收集等无关视频计入，已全部重采并更正。
  *   每条采信记录（bvid / 视频标题 / 播放量 / 关键词）见 tools/_biliplay_verify_log.json 与 tools/_biliplay_retry_log.json，可逐条打开 B站核实。
  *   null 表示多档关键词下确无标题匹配视频，前端留空显示 —，绝不估算或填充。
+ *   2026-12-14：对 199 首 null 逐首重新严格搜索（标题须含曲名且为音乐视频），补齐 198 首；
+ *   剩余 1 首确无标题匹配的音乐视频，保持 null。补采明细见 tools/_gap_fill_applied.json。
  */
 const TRACK_REAL = {
   "1455706951": {
@@ -10339,7 +10346,7 @@ const TRACK_REAL = {
   },
   "2068982816": {
     "neteaseCmt": 22,
-    "biliPlay": null,
+    "biliPlay": 513,
     "neteaseFav": "999+"
   },
   "2068982817": {
@@ -12804,7 +12811,7 @@ const TRACK_REAL = {
   },
   "2657687369": {
     "neteaseCmt": 14,
-    "biliPlay": null,
+    "biliPlay": 2627,
     "neteaseFav": "999+"
   },
   "2657687370": {
@@ -14864,357 +14871,357 @@ const TRACK_REAL = {
   },
   "3411268289": {
     "neteaseCmt": 39,
-    "biliPlay": null,
+    "biliPlay": 1766,
     "neteaseFav": "979"
   },
   "3411268290": {
     "neteaseCmt": 41,
-    "biliPlay": null,
+    "biliPlay": 1383,
     "neteaseFav": "999+"
   },
   "3411268291": {
     "neteaseCmt": 45,
-    "biliPlay": null,
+    "biliPlay": 1022,
     "neteaseFav": "957"
   },
   "3411268292": {
     "neteaseCmt": 235,
-    "biliPlay": null,
+    "biliPlay": 6329,
     "neteaseFav": "1w+"
   },
   "3411268293": {
     "neteaseCmt": 34,
-    "biliPlay": null,
+    "biliPlay": 1177,
     "neteaseFav": "999+"
   },
   "3411268294": {
     "neteaseCmt": 90,
-    "biliPlay": null,
+    "biliPlay": 1581,
     "neteaseFav": "999+"
   },
   "3411268295": {
     "neteaseCmt": 127,
-    "biliPlay": null,
+    "biliPlay": 2009,
     "neteaseFav": "999+"
   },
   "3411268296": {
     "neteaseCmt": 34,
-    "biliPlay": null,
+    "biliPlay": 993,
     "neteaseFav": "999+"
   },
   "3411268297": {
     "neteaseCmt": 46,
-    "biliPlay": null,
+    "biliPlay": 1202,
     "neteaseFav": "999+"
   },
   "3411268298": {
     "neteaseCmt": 126,
-    "biliPlay": null,
+    "biliPlay": 2915,
     "neteaseFav": "999+"
   },
   "3411268299": {
     "neteaseCmt": 35,
-    "biliPlay": null,
+    "biliPlay": 976,
     "neteaseFav": "999+"
   },
   "3411268300": {
     "neteaseCmt": 84,
-    "biliPlay": null,
+    "biliPlay": 1018,
     "neteaseFav": "999+"
   },
   "3411268301": {
     "neteaseCmt": 37,
-    "biliPlay": null,
+    "biliPlay": 714,
     "neteaseFav": "986"
   },
   "3411268302": {
     "neteaseCmt": 481,
-    "biliPlay": null,
+    "biliPlay": 650,
     "neteaseFav": "1w+"
   },
   "3411268304": {
     "neteaseCmt": 46,
-    "biliPlay": null,
+    "biliPlay": 374,
     "neteaseFav": "999+"
   },
   "3411268305": {
     "neteaseCmt": 40,
-    "biliPlay": null,
+    "biliPlay": 738,
     "neteaseFav": "999+"
   },
   "3411268306": {
     "neteaseCmt": 20,
-    "biliPlay": null,
+    "biliPlay": 580,
     "neteaseFav": "999+"
   },
   "3411268307": {
     "neteaseCmt": 26,
-    "biliPlay": null,
+    "biliPlay": 744,
     "neteaseFav": "999+"
   },
   "3411268308": {
     "neteaseCmt": 36,
-    "biliPlay": null,
+    "biliPlay": 1290,
     "neteaseFav": "999+"
   },
   "3411268309": {
     "neteaseCmt": 92,
-    "biliPlay": null,
+    "biliPlay": 1407,
     "neteaseFav": "999+"
   },
   "3411268310": {
     "neteaseCmt": 40,
-    "biliPlay": null,
+    "biliPlay": 716,
     "neteaseFav": "999+"
   },
   "3411268311": {
     "neteaseCmt": 57,
-    "biliPlay": null,
+    "biliPlay": 1310,
     "neteaseFav": "999+"
   },
   "3411268312": {
     "neteaseCmt": 134,
-    "biliPlay": null,
+    "biliPlay": 3380,
     "neteaseFav": "999+"
   },
   "3411268313": {
     "neteaseCmt": 51,
-    "biliPlay": null,
+    "biliPlay": 832,
     "neteaseFav": "999+"
   },
   "3411268314": {
     "neteaseCmt": 44,
-    "biliPlay": null,
+    "biliPlay": 661,
     "neteaseFav": "999+"
   },
   "3411268315": {
     "neteaseCmt": 97,
-    "biliPlay": null,
+    "biliPlay": 52903,
     "neteaseFav": "999+"
   },
   "3411268316": {
     "neteaseCmt": 113,
-    "biliPlay": null,
+    "biliPlay": 844,
     "neteaseFav": "999+"
   },
   "3411268912": {
     "neteaseCmt": 163,
-    "biliPlay": null,
+    "biliPlay": 3928,
     "neteaseFav": "10w+"
   },
   "3411268913": {
     "neteaseCmt": 137,
-    "biliPlay": null,
+    "biliPlay": 2683,
     "neteaseFav": "999+"
   },
   "3411268914": {
     "neteaseCmt": 108,
-    "biliPlay": null,
+    "biliPlay": 1921,
     "neteaseFav": "999+"
   },
   "3411268915": {
     "neteaseCmt": 108,
-    "biliPlay": null,
+    "biliPlay": 2083,
     "neteaseFav": "999+"
   },
   "3411268916": {
     "neteaseCmt": 39,
-    "biliPlay": null,
+    "biliPlay": 1320,
     "neteaseFav": "999+"
   },
   "3411268917": {
     "neteaseCmt": 106,
-    "biliPlay": null,
+    "biliPlay": 2513,
     "neteaseFav": "999+"
   },
   "3411268918": {
     "neteaseCmt": 331,
-    "biliPlay": null,
+    "biliPlay": 10612,
     "neteaseFav": "1w+"
   },
   "3411268919": {
     "neteaseCmt": 104,
-    "biliPlay": null,
+    "biliPlay": 1680,
     "neteaseFav": "999+"
   },
   "3411268920": {
     "neteaseCmt": 102,
-    "biliPlay": null,
+    "biliPlay": 1533,
     "neteaseFav": "999+"
   },
   "3411268921": {
     "neteaseCmt": 115,
-    "biliPlay": null,
+    "biliPlay": 2763,
     "neteaseFav": "999+"
   },
   "3411268922": {
     "neteaseCmt": 87,
-    "biliPlay": null,
+    "biliPlay": 1998,
     "neteaseFav": "999+"
   },
   "3411268923": {
     "neteaseCmt": 80,
-    "biliPlay": null,
+    "biliPlay": 2048,
     "neteaseFav": "999+"
   },
   "3411268924": {
     "neteaseCmt": 169,
-    "biliPlay": null,
+    "biliPlay": 1254,
     "neteaseFav": "999+"
   },
   "3411268925": {
     "neteaseCmt": 45,
-    "biliPlay": null,
+    "biliPlay": 675,
     "neteaseFav": "999+"
   },
   "3411268926": {
     "neteaseCmt": 83,
-    "biliPlay": null,
+    "biliPlay": 2097,
     "neteaseFav": "999+"
   },
   "3411268927": {
     "neteaseCmt": 71,
-    "biliPlay": null,
+    "biliPlay": 958,
     "neteaseFav": "999+"
   },
   "3411268928": {
     "neteaseCmt": 20,
-    "biliPlay": null,
+    "biliPlay": 418,
     "neteaseFav": "999+"
   },
   "3411268929": {
     "neteaseCmt": 21,
-    "biliPlay": null,
+    "biliPlay": 888,
     "neteaseFav": "999+"
   },
   "3411268930": {
     "neteaseCmt": 43,
-    "biliPlay": null,
+    "biliPlay": 1095,
     "neteaseFav": "999+"
   },
   "3411268931": {
     "neteaseCmt": 38,
-    "biliPlay": null,
+    "biliPlay": 667,
     "neteaseFav": "999+"
   },
   "3411268932": {
     "neteaseCmt": 54,
-    "biliPlay": null,
+    "biliPlay": 665,
     "neteaseFav": "999+"
   },
   "3411268933": {
     "neteaseCmt": 86,
-    "biliPlay": null,
+    "biliPlay": 745,
     "neteaseFav": "999+"
   },
   "3411268934": {
     "neteaseCmt": 627,
-    "biliPlay": null,
+    "biliPlay": 19708,
     "neteaseFav": "1w+"
   },
   "3411282685": {
     "neteaseCmt": 45,
-    "biliPlay": null,
+    "biliPlay": 2153,
     "neteaseFav": "999+"
   },
   "3411282686": {
     "neteaseCmt": 9,
-    "biliPlay": null,
+    "biliPlay": 753,
     "neteaseFav": "674"
   },
   "3411282687": {
     "neteaseCmt": 20,
-    "biliPlay": null,
+    "biliPlay": 597,
     "neteaseFav": "606"
   },
   "3411282688": {
     "neteaseCmt": 145,
-    "biliPlay": null,
+    "biliPlay": 1956,
     "neteaseFav": "999+"
   },
   "3411282689": {
     "neteaseCmt": 116,
-    "biliPlay": null,
+    "biliPlay": 1350,
     "neteaseFav": "999+"
   },
   "3411282690": {
     "neteaseCmt": 37,
-    "biliPlay": null,
+    "biliPlay": 864,
     "neteaseFav": "999+"
   },
   "3411282691": {
     "neteaseCmt": 25,
-    "biliPlay": null,
+    "biliPlay": 651,
     "neteaseFav": "999+"
   },
   "3411282692": {
     "neteaseCmt": 24,
-    "biliPlay": null,
+    "biliPlay": 433,
     "neteaseFav": "836"
   },
   "3411282693": {
     "neteaseCmt": 26,
-    "biliPlay": null,
+    "biliPlay": 419,
     "neteaseFav": "974"
   },
   "3411282694": {
     "neteaseCmt": 75,
-    "biliPlay": null,
+    "biliPlay": 51,
     "neteaseFav": "999+"
   },
   "3411282695": {
     "neteaseCmt": 29,
-    "biliPlay": null,
+    "biliPlay": 503,
     "neteaseFav": "999+"
   },
   "3411282696": {
     "neteaseCmt": 204,
-    "biliPlay": null,
+    "biliPlay": 2240463,
     "neteaseFav": "999+"
   },
   "3411282697": {
     "neteaseCmt": 19,
-    "biliPlay": null,
+    "biliPlay": 458,
     "neteaseFav": "832"
   },
   "3411282698": {
     "neteaseCmt": 68,
-    "biliPlay": null,
+    "biliPlay": 509,
     "neteaseFav": "999+"
   },
   "3411282699": {
     "neteaseCmt": 38,
-    "biliPlay": null,
+    "biliPlay": 770,
     "neteaseFav": "999+"
   },
   "3411282700": {
     "neteaseCmt": 29,
-    "biliPlay": null,
+    "biliPlay": 353,
     "neteaseFav": "695"
   },
   "3411282701": {
     "neteaseCmt": 26,
-    "biliPlay": null,
+    "biliPlay": 581,
     "neteaseFav": "999+"
   },
   "3411282702": {
     "neteaseCmt": 42,
-    "biliPlay": null,
+    "biliPlay": 8762,
     "neteaseFav": "999+"
   },
   "3411282703": {
     "neteaseCmt": 187,
-    "biliPlay": null,
+    "biliPlay": 6709,
     "neteaseFav": "999+"
   },
   "3411282704": {
     "neteaseCmt": 21,
-    "biliPlay": null,
+    "biliPlay": 1026,
     "neteaseFav": "999+"
   },
   "3411282705": {
     "neteaseCmt": 82,
-    "biliPlay": null,
+    "biliPlay": 1184,
     "neteaseFav": "999+"
   },
   "3411282706": {
@@ -15224,627 +15231,627 @@ const TRACK_REAL = {
   },
   "3411282707": {
     "neteaseCmt": 33,
-    "biliPlay": null,
+    "biliPlay": 870,
     "neteaseFav": "999+"
   },
   "3411282708": {
     "neteaseCmt": 68,
-    "biliPlay": null,
+    "biliPlay": 2580,
     "neteaseFav": "999+"
   },
   "3411283496": {
     "neteaseCmt": 13,
-    "biliPlay": null,
+    "biliPlay": 733,
     "neteaseFav": "845"
   },
   "3411283497": {
     "neteaseCmt": 29,
-    "biliPlay": null,
+    "biliPlay": 614,
     "neteaseFav": "987"
   },
   "3411283498": {
     "neteaseCmt": 19,
-    "biliPlay": null,
+    "biliPlay": 466,
     "neteaseFav": "855"
   },
   "3411283499": {
     "neteaseCmt": 34,
-    "biliPlay": null,
+    "biliPlay": 496,
     "neteaseFav": "851"
   },
   "3411283500": {
     "neteaseCmt": 39,
-    "biliPlay": null,
+    "biliPlay": 418,
     "neteaseFav": "999+"
   },
   "3411283501": {
     "neteaseCmt": 24,
-    "biliPlay": null,
+    "biliPlay": 392,
     "neteaseFav": "679"
   },
   "3411283502": {
     "neteaseCmt": 17,
-    "biliPlay": null,
+    "biliPlay": 2850,
     "neteaseFav": "609"
   },
   "3411283503": {
     "neteaseCmt": 37,
-    "biliPlay": null,
+    "biliPlay": 461,
     "neteaseFav": "999+"
   },
   "3411283504": {
     "neteaseCmt": 32,
-    "biliPlay": null,
+    "biliPlay": 762,
     "neteaseFav": "999+"
   },
   "3411283505": {
     "neteaseCmt": 19,
-    "biliPlay": null,
+    "biliPlay": 992,
     "neteaseFav": "999+"
   },
   "3411283506": {
     "neteaseCmt": 20,
-    "biliPlay": null,
+    "biliPlay": 492,
     "neteaseFav": "842"
   },
   "3411283507": {
     "neteaseCmt": 84,
-    "biliPlay": null,
+    "biliPlay": 926,
     "neteaseFav": "999+"
   },
   "3411283508": {
     "neteaseCmt": 47,
-    "biliPlay": null,
+    "biliPlay": 1206,
     "neteaseFav": "999+"
   },
   "3411283509": {
     "neteaseCmt": 232,
-    "biliPlay": null,
+    "biliPlay": 873,
     "neteaseFav": "999+"
   },
   "3411283510": {
     "neteaseCmt": 38,
-    "biliPlay": null,
+    "biliPlay": 615,
     "neteaseFav": "999+"
   },
   "3411283511": {
     "neteaseCmt": 44,
-    "biliPlay": null,
+    "biliPlay": 1216,
     "neteaseFav": "999+"
   },
   "3411283512": {
     "neteaseCmt": 309,
-    "biliPlay": null,
+    "biliPlay": 8750,
     "neteaseFav": "999+"
   },
   "3411283513": {
     "neteaseCmt": 578,
-    "biliPlay": null,
+    "biliPlay": 345,
     "neteaseFav": "1w+"
   },
   "3437729483": {
     "neteaseCmt": 83,
-    "biliPlay": null,
+    "biliPlay": 3341,
     "neteaseFav": null
   },
   "3437729484": {
     "neteaseCmt": 526,
-    "biliPlay": null,
+    "biliPlay": 2303,
     "neteaseFav": null
   },
   "3437729485": {
     "neteaseCmt": 28,
-    "biliPlay": null,
+    "biliPlay": 901,
     "neteaseFav": null
   },
   "3437729486": {
     "neteaseCmt": 37,
-    "biliPlay": null,
+    "biliPlay": 959,
     "neteaseFav": null
   },
   "3437729487": {
     "neteaseCmt": 43,
-    "biliPlay": null,
+    "biliPlay": 1125,
     "neteaseFav": null
   },
   "3437729488": {
     "neteaseCmt": 33,
-    "biliPlay": null,
+    "biliPlay": 1080,
     "neteaseFav": null
   },
   "3437729489": {
     "neteaseCmt": 12,
-    "biliPlay": null,
+    "biliPlay": 692,
     "neteaseFav": null
   },
   "3437729490": {
     "neteaseCmt": 20,
-    "biliPlay": null,
+    "biliPlay": 643,
     "neteaseFav": "999+"
   },
   "3437729491": {
     "neteaseCmt": 53,
-    "biliPlay": null,
+    "biliPlay": 960,
     "neteaseFav": null
   },
   "3437729492": {
     "neteaseCmt": 65,
-    "biliPlay": null,
+    "biliPlay": 775,
     "neteaseFav": "999+"
   },
   "3437729493": {
     "neteaseCmt": 612,
-    "biliPlay": null,
+    "biliPlay": 160321,
     "neteaseFav": null
   },
   "3437729494": {
     "neteaseCmt": 136,
-    "biliPlay": null,
+    "biliPlay": 188,
     "neteaseFav": null
   },
   "3437729495": {
     "neteaseCmt": 71,
-    "biliPlay": null,
+    "biliPlay": 188,
     "neteaseFav": "999+"
   },
   "3437729496": {
     "neteaseCmt": 61,
-    "biliPlay": null,
+    "biliPlay": 527,
     "neteaseFav": "784"
   },
   "3437729497": {
     "neteaseCmt": 44,
-    "biliPlay": null,
+    "biliPlay": 433,
     "neteaseFav": null
   },
   "3437729498": {
     "neteaseCmt": 48,
-    "biliPlay": null,
+    "biliPlay": 407,
     "neteaseFav": null
   },
   "3437729499": {
     "neteaseCmt": 25,
-    "biliPlay": null,
+    "biliPlay": 453,
     "neteaseFav": "935"
   },
   "3437729500": {
     "neteaseCmt": 18,
-    "biliPlay": null,
+    "biliPlay": 522,
     "neteaseFav": "596"
   },
   "3437729501": {
     "neteaseCmt": 41,
-    "biliPlay": null,
+    "biliPlay": 782,
     "neteaseFav": null
   },
   "3437729502": {
     "neteaseCmt": 816,
-    "biliPlay": null,
+    "biliPlay": 5938,
     "neteaseFav": "1w+"
   },
   "3437729503": {
     "neteaseCmt": 48,
-    "biliPlay": null,
+    "biliPlay": 1783,
     "neteaseFav": "999+"
   },
   "3437729504": {
     "neteaseCmt": 103,
-    "biliPlay": null,
+    "biliPlay": 2183,
     "neteaseFav": "999+"
   },
   "3437729505": {
     "neteaseCmt": 51,
-    "biliPlay": null,
+    "biliPlay": 2034,
     "neteaseFav": "999+"
   },
   "3437729506": {
     "neteaseCmt": 142,
-    "biliPlay": null,
+    "biliPlay": 798,
     "neteaseFav": "999+"
   },
   "3437729507": {
     "neteaseCmt": 1035,
-    "biliPlay": null,
+    "biliPlay": 57539,
     "neteaseFav": "1w+"
   },
   "3437729508": {
     "neteaseCmt": 51,
-    "biliPlay": null,
+    "biliPlay": 1741,
     "neteaseFav": "999+"
   },
   "3437729509": {
     "neteaseCmt": 55,
-    "biliPlay": null,
+    "biliPlay": 1076,
     "neteaseFav": "999+"
   },
   "3437729510": {
     "neteaseCmt": 19,
-    "biliPlay": null,
+    "biliPlay": 835,
     "neteaseFav": "999+"
   },
   "3437729511": {
     "neteaseCmt": 147,
-    "biliPlay": null,
+    "biliPlay": 45034,
     "neteaseFav": "1w+"
   },
   "3437729512": {
     "neteaseCmt": 178,
-    "biliPlay": null,
+    "biliPlay": 34361,
     "neteaseFav": "1w+"
   },
   "3437729513": {
     "neteaseCmt": 855,
-    "biliPlay": null,
+    "biliPlay": 275624,
     "neteaseFav": null
   },
   "3437729514": {
     "neteaseCmt": 28,
-    "biliPlay": null,
+    "biliPlay": 1096,
     "neteaseFav": "999+"
   },
   "3437729515": {
     "neteaseCmt": 48,
-    "biliPlay": null,
+    "biliPlay": 1251,
     "neteaseFav": null
   },
   "3437729516": {
     "neteaseCmt": 91,
-    "biliPlay": null,
+    "biliPlay": 3811,
     "neteaseFav": "999+"
   },
   "3437729517": {
     "neteaseCmt": 60,
-    "biliPlay": null,
+    "biliPlay": 1266,
     "neteaseFav": "999+"
   },
   "3437729518": {
     "neteaseCmt": 69,
-    "biliPlay": null,
+    "biliPlay": 1737,
     "neteaseFav": null
   },
   "3437729519": {
     "neteaseCmt": 51,
-    "biliPlay": null,
+    "biliPlay": 960,
     "neteaseFav": "999+"
   },
   "3437729520": {
     "neteaseCmt": 29,
-    "biliPlay": null,
+    "biliPlay": 767,
     "neteaseFav": "999+"
   },
   "3437729521": {
     "neteaseCmt": 21,
-    "biliPlay": null,
+    "biliPlay": 654,
     "neteaseFav": null
   },
   "3437729522": {
     "neteaseCmt": 212,
-    "biliPlay": null,
+    "biliPlay": 5412,
     "neteaseFav": "999+"
   },
   "3437729523": {
     "neteaseCmt": 52,
-    "biliPlay": null,
+    "biliPlay": 1449,
     "neteaseFav": "999+"
   },
   "3437729524": {
     "neteaseCmt": 34,
-    "biliPlay": null,
+    "biliPlay": 746,
     "neteaseFav": null
   },
   "3437729525": {
     "neteaseCmt": 14,
-    "biliPlay": null,
+    "biliPlay": 658,
     "neteaseFav": "999+"
   },
   "3437729526": {
     "neteaseCmt": 28,
-    "biliPlay": null,
+    "biliPlay": 489,
     "neteaseFav": null
   },
   "3437729527": {
     "neteaseCmt": 105,
-    "biliPlay": null,
+    "biliPlay": 1213,
     "neteaseFav": null
   },
   "3437729528": {
     "neteaseCmt": 61,
-    "biliPlay": null,
+    "biliPlay": 632,
     "neteaseFav": null
   },
   "3437729529": {
     "neteaseCmt": 95,
-    "biliPlay": null,
+    "biliPlay": 789,
     "neteaseFav": null
   },
   "3437729530": {
     "neteaseCmt": 177,
-    "biliPlay": null,
+    "biliPlay": 1210,
     "neteaseFav": "999+"
   },
   "3437729531": {
     "neteaseCmt": 129,
-    "biliPlay": null,
+    "biliPlay": 5060,
     "neteaseFav": null
   },
   "3437730032": {
     "neteaseCmt": 645,
-    "biliPlay": null,
+    "biliPlay": 2896,
     "neteaseFav": null
   },
   "3437730033": {
     "neteaseCmt": 35,
-    "biliPlay": null,
+    "biliPlay": 1254,
     "neteaseFav": "999+"
   },
   "3437730034": {
     "neteaseCmt": 56,
-    "biliPlay": null,
+    "biliPlay": 1734,
     "neteaseFav": "999+"
   },
   "3437730035": {
     "neteaseCmt": 21,
-    "biliPlay": null,
+    "biliPlay": 818,
     "neteaseFav": null
   },
   "3437730036": {
     "neteaseCmt": 56,
-    "biliPlay": null,
+    "biliPlay": 1189,
     "neteaseFav": null
   },
   "3437730037": {
     "neteaseCmt": 99,
-    "biliPlay": null,
+    "biliPlay": 2276,
     "neteaseFav": null
   },
   "3437730038": {
     "neteaseCmt": 24,
-    "biliPlay": null,
+    "biliPlay": 1185,
     "neteaseFav": null
   },
   "3437730039": {
     "neteaseCmt": 32,
-    "biliPlay": null,
+    "biliPlay": 1036,
     "neteaseFav": null
   },
   "3437730040": {
     "neteaseCmt": 98,
-    "biliPlay": null,
+    "biliPlay": 7331,
     "neteaseFav": "999+"
   },
   "3437730041": {
     "neteaseCmt": 32,
-    "biliPlay": null,
+    "biliPlay": 635,
     "neteaseFav": null
   },
   "3437730042": {
     "neteaseCmt": 202,
-    "biliPlay": null,
+    "biliPlay": 96,
     "neteaseFav": "1w+"
   },
   "3437730043": {
     "neteaseCmt": 36,
-    "biliPlay": null,
+    "biliPlay": 188,
     "neteaseFav": "744"
   },
   "3437730044": {
     "neteaseCmt": 198,
-    "biliPlay": null,
+    "biliPlay": 4937,
     "neteaseFav": null
   },
   "3437730045": {
     "neteaseCmt": 152,
-    "biliPlay": null,
+    "biliPlay": 2320,
     "neteaseFav": "999+"
   },
   "3437730046": {
     "neteaseCmt": 75,
-    "biliPlay": null,
+    "biliPlay": 1876,
     "neteaseFav": "999+"
   },
   "3437730047": {
     "neteaseCmt": 55,
-    "biliPlay": null,
+    "biliPlay": 1569,
     "neteaseFav": "999+"
   },
   "3437730048": {
     "neteaseCmt": 84,
-    "biliPlay": null,
+    "biliPlay": 23560,
     "neteaseFav": "999+"
   },
   "3437730049": {
     "neteaseCmt": 53,
-    "biliPlay": null,
+    "biliPlay": 1311,
     "neteaseFav": "999+"
   },
   "3437730050": {
     "neteaseCmt": 166,
-    "biliPlay": null,
+    "biliPlay": 553,
     "neteaseFav": "999+"
   },
   "3437730051": {
     "neteaseCmt": 19,
-    "biliPlay": null,
+    "biliPlay": 1034,
     "neteaseFav": "999+"
   },
   "3437730052": {
     "neteaseCmt": 125,
-    "biliPlay": null,
+    "biliPlay": 2479,
     "neteaseFav": "999+"
   },
   "3437730053": {
     "neteaseCmt": 113,
-    "biliPlay": null,
+    "biliPlay": 8298,
     "neteaseFav": "999+"
   },
   "3437730054": {
     "neteaseCmt": 54,
-    "biliPlay": null,
+    "biliPlay": 2009,
     "neteaseFav": "999+"
   },
   "3437730055": {
     "neteaseCmt": 44,
-    "biliPlay": null,
+    "biliPlay": 957,
     "neteaseFav": "999+"
   },
   "3437730056": {
     "neteaseCmt": 72,
-    "biliPlay": null,
+    "biliPlay": 1107,
     "neteaseFav": "999+"
   },
   "3437730057": {
     "neteaseCmt": 44,
-    "biliPlay": null,
+    "biliPlay": 1505,
     "neteaseFav": null
   },
   "3437730058": {
     "neteaseCmt": 78,
-    "biliPlay": null,
+    "biliPlay": 1439,
     "neteaseFav": null
   },
   "3437730059": {
     "neteaseCmt": 97,
-    "biliPlay": null,
+    "biliPlay": 2106,
     "neteaseFav": "999+"
   },
   "3437730060": {
     "neteaseCmt": 51,
-    "biliPlay": null,
+    "biliPlay": 1312,
     "neteaseFav": "1w+"
   },
   "3437730061": {
     "neteaseCmt": 45,
-    "biliPlay": null,
+    "biliPlay": 78846,
     "neteaseFav": null
   },
   "3437730062": {
     "neteaseCmt": 30,
-    "biliPlay": null,
+    "biliPlay": 725,
     "neteaseFav": null
   },
   "3437730063": {
     "neteaseCmt": 54,
-    "biliPlay": null,
+    "biliPlay": 785,
     "neteaseFav": "999+"
   },
   "3437730064": {
     "neteaseCmt": 30,
-    "biliPlay": null,
+    "biliPlay": 736,
     "neteaseFav": null
   },
   "3437730065": {
     "neteaseCmt": 29,
-    "biliPlay": null,
+    "biliPlay": 715,
     "neteaseFav": "999+"
   },
   "3437730066": {
     "neteaseCmt": 88,
-    "biliPlay": null,
+    "biliPlay": 8524,
     "neteaseFav": null
   },
   "3437730067": {
     "neteaseCmt": 107,
-    "biliPlay": null,
+    "biliPlay": 1041,
     "neteaseFav": "999+"
   },
   "3437730068": {
     "neteaseCmt": 43,
-    "biliPlay": null,
+    "biliPlay": 633,
     "neteaseFav": null
   },
   "3437730069": {
     "neteaseCmt": 363,
-    "biliPlay": null,
+    "biliPlay": 2079,
     "neteaseFav": null
   },
   "3437730070": {
     "neteaseCmt": 24,
-    "biliPlay": null,
+    "biliPlay": 526,
     "neteaseFav": null
   },
   "3437730071": {
     "neteaseCmt": 39,
-    "biliPlay": null,
+    "biliPlay": 595,
     "neteaseFav": null
   },
   "3437730072": {
     "neteaseCmt": 88,
-    "biliPlay": null,
+    "biliPlay": 101,
     "neteaseFav": "999+"
   },
   "3437730073": {
     "neteaseCmt": 427,
-    "biliPlay": null,
+    "biliPlay": 133462,
     "neteaseFav": null
   },
   "3437730074": {
     "neteaseCmt": 142,
-    "biliPlay": null,
+    "biliPlay": 1293,
     "neteaseFav": null
   },
   "3437730695": {
     "neteaseCmt": 32,
-    "biliPlay": null,
+    "biliPlay": 832,
     "neteaseFav": "986"
   },
   "3437730696": {
     "neteaseCmt": 47,
-    "biliPlay": null,
+    "biliPlay": 776,
     "neteaseFav": null
   },
   "3437730697": {
     "neteaseCmt": 74,
-    "biliPlay": null,
+    "biliPlay": 1427,
     "neteaseFav": null
   },
   "3437730698": {
     "neteaseCmt": 192,
-    "biliPlay": null,
+    "biliPlay": 5941,
     "neteaseFav": "999+"
   },
   "3437733163": {
     "neteaseCmt": 17,
-    "biliPlay": null,
+    "biliPlay": 746,
     "neteaseFav": "629"
   },
   "3437733164": {
     "neteaseCmt": 43,
-    "biliPlay": null,
+    "biliPlay": 2487,
     "neteaseFav": null
   },
   "3437733165": {
     "neteaseCmt": 260,
-    "biliPlay": null,
+    "biliPlay": 174072,
     "neteaseFav": "1w+"
   },
   "3437733166": {
     "neteaseCmt": 204,
-    "biliPlay": null,
+    "biliPlay": 795,
     "neteaseFav": "999+"
   },
   "3437733167": {
     "neteaseCmt": 37,
-    "biliPlay": null,
+    "biliPlay": 1736,
     "neteaseFav": null
   },
   "3437733168": {
     "neteaseCmt": 84,
-    "biliPlay": null,
+    "biliPlay": 3295,
     "neteaseFav": "999+"
   },
   "3453918279": {
     "neteaseCmt": 703,
-    "biliPlay": null,
+    "biliPlay": 1229,
     "neteaseFav": null
   },
   "3453918280": {
     "neteaseCmt": 63,
-    "biliPlay": null,
+    "biliPlay": 786,
     "neteaseFav": null
   },
   "3453918921": {
     "neteaseCmt": 40,
-    "biliPlay": null,
+    "biliPlay": 1229,
     "neteaseFav": null
   }
 };

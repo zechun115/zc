@@ -255,12 +255,30 @@ window.renderCharCard = function(c) {
         <img src="assets/img/icons/旋曜玉帛.png" style="width:9px;height:9px;vertical-align:-1px;" onerror="this.style.display='none'"/>
         ${Math.round(c.fav * 1000).toLocaleString()}
       </span>
-    </div>` : `
+    </div>` : (c.officialVideo ? (() => {
+    const ov = c.officialVideo;
+    const ovTxt = v => v >= 10000 ? (v / 10000).toFixed(1).replace(/\.0$/, '') + '万' : v.toLocaleString();
+    return `
     <div class="char-card-heat-basis"
-         data-tooltip="该角色没有 B站「原神」官方账号发布的官方角色视频，三项指标均无法核实，故不展示、不参与任何统计与排名。"
-         style="margin-top:8px;padding:6px 8px;border-radius:8px;background:rgba(148,163,184,0.06);border:1px dashed rgba(148,163,184,0.25);font-size:10px;color:var(--text-quaternary);text-align:center;">
-      暂无官方角色视频数据
+         data-tooltip="该角色没有「角色演示 / 角色PV / 角色预告」，但「原神」官方账号发布过${ov.type}
+• ${ov.title}（${ov.date}）
+• 播放 ${ov.play.toLocaleString()}（bilibili.com/${ov.bvid}）
+• 收藏 ${ov.favorite.toLocaleString()} · 弹幕 ${ov.danmaku.toLocaleString()}
+${ov.type}与角色演示不是同一类内容，量级偏低，仅作补充展示，不参与任何排名与统计"
+         style="margin-top:8px;padding:6px 8px;border-radius:8px;background:rgba(148,163,184,0.07);border:1px dashed rgba(201,162,39,0.34);font-size:10px;color:var(--text-tertiary);display:flex;flex-direction:column;gap:3px;">
+      <span style="color:var(--gold-light);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">官方${ov.type}</span>
+      <span style="display:flex;align-items:center;justify-content:space-between;gap:4px;white-space:nowrap;">
+        <span style="color:#FB7299;font-weight:600;">播 ${ovTxt(ov.play)}</span>
+        <span style="width:1px;height:8px;background:rgba(201,162,39,0.15);flex:0 0 auto;"></span>
+        <span style="color:#FE2C55;font-weight:600;">藏 ${ovTxt(ov.favorite)}</span>
+      </span>
     </div>`;
+  })() : `
+    <div class="char-card-heat-basis"
+         data-tooltip="已核对 B站「原神」官方账号（uid 401742377）：该角色没有角色演示 / 角色PV / 角色预告 / 拾枝杂谈等官方角色视频，三项指标无法核实，故不展示、不参与任何统计与排名。"
+         style="margin-top:8px;padding:6px 8px;border-radius:8px;background:rgba(148,163,184,0.06);border:1px dashed rgba(148,163,184,0.25);font-size:10px;color:var(--text-quaternary);text-align:center;">
+      官方未发布该角色视频
+    </div>`);
 
   // 角色主题 OST 预览：《闪耀的群星》按官方曲目表与角色演示/角色PV 一一对应。
   // 未发行主题曲的角色不拿地区曲目顶替，直接留空说明。

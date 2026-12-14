@@ -80,6 +80,8 @@ function renderCharacterDetail(char) {
   const pctText = v => v === null ? '—' : (v >= 100 ? '高于其余全部角色' : `超过 <em>${v}%</em> 的角色`);
   const pctShort = v => v === null ? '—' : (v >= 100 ? '全样本最高' : `超过${v}%`);
   const hasData = typeof char.pv === 'number';
+  // 没有角色演示/PV/预告、但官方账号发过拾枝杂谈的角色：仅作补充展示，不进入任何统计
+  const ov = (!hasData && char.officialVideo) ? char.officialVideo : null;
 
   // ---- 比值指标（次/万播放）：剥离曝光规模后的互动效率，与绝对值榜单互补 ----
   const favRateOf = c => (typeof c.pv === 'number' && typeof c.fav === 'number' && c.pv > 0) ? (c.fav / c.pv * 1000) : null;
@@ -225,12 +227,14 @@ function renderCharacterDetail(char) {
           `同地区角色都由官方同一渠道发布，宣传资源相近，所以地区内排名更多反映角色本身受关注的程度。`
         : `该地区有官方角色视频数据的角色不足 2 人，无法做地区内比较。`]);
   } else {
-    conclItems.push(['无官方角色视频数据', '该角色没有 B站「原神」官方账号发布的官方角色视频，所有角色级指标（播放 / 收藏 / 弹幕）缺失，因此不参与任何排名、百分位与分组统计——缺失不按 0 计入。下方的曲目数据属于曲目级指标，与角色级不同源。']);
+    conclItems.push(['无角色演示数据', ov
+      ? `该角色没有「角色演示 / 角色PV / 角色预告」，官方账号只发布过${ov.type}「${ov.title.replace(/^.*?-(「.*」)$/, '$1')}」：播放 ${fmt(ov.play)}、收藏 ${fmt(ov.favorite)}、弹幕 ${fmt(ov.danmaku)}（bilibili.com/${ov.bvid}）。${ov.type}与角色演示不是同一类内容、量级偏低，故本页只在顶部展示这三项，不参与任何排名、百分位与分组统计——缺失不按 0 计入。`
+      : '已核对 B站「原神」官方账号（uid 401742377）：该角色没有角色演示 / 角色PV / 角色预告 / 拾枝杂谈等官方角色视频，播放 / 收藏 / 弹幕三项均无法核实，因此不参与任何排名、百分位与分组统计——缺失不按 0 计入。下方的曲目数据属于曲目级指标，与角色级不同源。']);
   }
   const profileConclHtml = `
     <!-- 数据画像小结 -->
     <div class="card" style="margin-top:20px;">
-      <h3>${ic('assets/img/deco/UI_ItemIcon_105.png')}数据画像小结 <span class="method-tag" style="margin-left:8px;">${hasData ? `n = ${validChars.length}` : '无有效指标'}</span></h3>
+      <h3>${ic('assets/img/deco/UI_ItemIcon_105.png')}数据画像小结 <span class="method-tag" style="margin-left:8px;">${hasData ? `n = ${validChars.length}` : (ov ? '仅官方拾枝杂谈' : '无有效指标')}</span></h3>
       <p class="subtitle">以下结论全部由当前数据动态计算；跨平台曲目指标不在本卡范围内。</p>
       <ol class="an-concl-list">
         ${conclItems.map(([t, b], i) => `
@@ -272,16 +276,16 @@ function renderCharacterDetail(char) {
         <div class="char-desc">${char.desc}</div>
         <div class="char-stats-grid">
           <div class="char-stat">
-            <div class="v" style="color:${color};">${hasData ? char.pv.toLocaleString() + '万' : '—'}</div>
-            <div class="l">${hasData ? `B站官方视频播放 · 第${pvRank}/${validChars.length}名 · ${pctShort(pvPct)}` : '无官方角色视频数据'}</div>
+            <div class="v" style="color:${color};">${hasData ? char.pv.toLocaleString() + '万' : (ov ? fmt(ov.play) : '—')}</div>
+            <div class="l">${hasData ? `B站官方视频播放 · 第${pvRank}/${validChars.length}名 · ${pctShort(pvPct)}` : (ov ? `官方${ov.type}播放 · 不参与排名` : '无官方角色视频数据')}</div>
           </div>
           <div class="char-stat">
-            <div class="v">${hasData ? fmt(char.fav * 1000) : '—'}</div>
-            <div class="l">${hasData ? `视频收藏 · 第${favRank}/${validChars.length}名 · ${pctShort(favPct)}` : '无官方角色视频数据'}</div>
+            <div class="v">${hasData ? fmt(char.fav * 1000) : (ov ? fmt(ov.favorite) : '—')}</div>
+            <div class="l">${hasData ? `视频收藏 · 第${favRank}/${validChars.length}名 · ${pctShort(favPct)}` : (ov ? `官方${ov.type}收藏 · 不参与排名` : '无官方角色视频数据')}</div>
           </div>
           <div class="char-stat">
-            <div class="v">${hasData ? fmt(char.danmaku * 1000) : '—'}</div>
-            <div class="l">官方视频弹幕 · ${hasData ? pctShort(dmPct) : '—'}</div>
+            <div class="v">${hasData ? fmt(char.danmaku * 1000) : (ov ? fmt(ov.danmaku) : '—')}</div>
+            <div class="l">官方视频弹幕 · ${hasData ? pctShort(dmPct) : (ov ? `来自${ov.type} · 不参与排名` : '—')}</div>
           </div>
         </div>
       </div>
@@ -345,7 +349,9 @@ function renderCharacterDetail(char) {
           </div>
         </div>` : `
         <div style="text-align:center;padding:48px 16px;color:var(--text-tertiary);font-size:13px;line-height:1.9;">
-          该角色暂无「原神」官方账号发布的官方角色视频，<br>没有可核实的播放/收藏/弹幕数据，因此不参与任何排名与统计。
+          ${ov ? `该角色没有「角色演示 / 角色PV / 角色预告」，<br>官方账号仅发布过${ov.type}「${ov.title.replace(/^.*?-(「.*」)$/, '$1')}」，
+          上面展示的播放 / 收藏 / 弹幕即来自该视频（bilibili.com/${ov.bvid}）。<br>${ov.type}与角色演示不是同类内容，量级偏低，故不参与任何排名与统计。`
+          : `已核对 B站「原神」官方账号（uid 401742377）：该角色<strong>没有</strong>角色演示 / 角色PV / 角色预告 / 拾枝杂谈等官方角色视频，<br>播放、收藏、弹幕三项均无法核实，因此不参与任何排名与统计。`}
         </div>`}
       </div>
 

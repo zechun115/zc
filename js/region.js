@@ -179,6 +179,15 @@ function renderRegion() {
       matched.heatScore = getTrackHeatScore(matched);
       return { ...bt, ...matched, _source: 'album' };
     }
+    // 未进专辑曲目库的曲名：回查补充表（TRACK_EXTRA）的实测评论 / 播放，有值就展示，不留「暂无」
+    const extra = (typeof getRealByName === 'function') ? getRealByName(bt.name) : null;
+    if (extra && (extra.neteaseCmt !== null && extra.neteaseCmt !== undefined
+        || extra.biliPlay !== null && extra.biliPlay !== undefined)) {
+      const row = { ...bt, trackName: bt.name, _source: 'extra',
+        neteaseCmt: extra.neteaseCmt ?? null, biliPlay: extra.biliPlay ?? null, neteaseFav: extra.neteaseFav ?? null };
+      if (typeof getTrackHeatScore === 'function') row.heatScore = getTrackHeatScore(row);
+      return row;
+    }
     return { ...bt, heatScore: 0, _source: 'basic' };
   });
   
