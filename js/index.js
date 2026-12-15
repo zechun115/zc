@@ -146,6 +146,42 @@ document.addEventListener('DOMContentLoaded', () => {
 
   renderRankLists();
   renderHomeConclusions();
+  renderRegionGlance();
   initSearch();
   initMapLoading();
 });
+
+// ====== 九地区数据速览：与地区页同源口径 ======
+function renderRegionGlance() {
+  const el = document.getElementById('regionGlance');
+  if (!el || typeof REGIONS === 'undefined' || typeof getTracksByRegion !== 'function') return;
+  const isNum = v => typeof v === 'number' && isFinite(v);
+  const rows = REGIONS.map(r => {
+    const tks = getTracksByRegion(r.id);
+    const valid = tks.filter(t => isNum(t.neteaseCmt) || isNum(t.biliPlay));
+    const cmts = valid.map(t => t.neteaseCmt).filter(isNum);
+    return {
+      r,
+      chars: CHARACTERS.filter(c => c.region === r.id).length,
+      tracks: valid.length,
+      med: cmts.length && typeof statMedian === 'function' ? statMedian(cmts) : null
+    };
+  });
+  const maxTracks = Math.max(...rows.map(x => x.tracks), 1);
+  el.innerHTML = rows.map(x => {
+    const c = x.r.color || 'var(--gold)';
+    return `<a class="rg-card" href="region.html?r=${encodeURIComponent(x.r.id)}" style="--rg-color:${c};">
+        <div class="rg-head">
+          <span class="rg-dot"></span>
+          <span class="rg-name">${x.r.name}</span>
+          <span class="rg-arrow">→</span>
+        </div>
+        <div class="rg-stats">
+          <div class="rg-stat"><b>${x.chars}</b><span>角色</span></div>
+          <div class="rg-stat"><b>${x.tracks}</b><span>曲目</span></div>
+          <div class="rg-stat"><b>${x.med === null ? '—' : fmt(Math.round(x.med))}</b><span>评论中位数</span></div>
+        </div>
+        <div class="rg-bar"><span style="width:${(x.tracks / maxTracks * 100).toFixed(1)}%"></span></div>
+      </a>`;
+  }).join('');
+}

@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="css/ui-polish.css?v=20261210p">
 <link rel="stylesheet" href="css/reading.css?v=20261210c">
 <link rel="stylesheet" href="css/visual.css?v=20261214c">
+<link rel="stylesheet" href="css/unify.css?v=20261214a">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <title>原神音乐热度数据可视化 - 地图中枢</title>
 <!-- 页面预加载：优化导航切换体验 -->
@@ -169,42 +170,49 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
       <h3><img src="assets/img/deco/UI_ItemIcon_108.png" alt="" onerror="this.style.display='none'" style="width:18px;height:18px;vertical-align:-3px;margin-right:6px;"/>实时数据概览</h3>
       <div class="data-section-subtitle">提瓦特角色视频与曲目数据总览 · 截至 2026 年 11 月 · 角色级指标与曲目级指标分开统计，不同源、不可换算</div>
     </div>
-    <div class="data-grid">
-      <div class="data-card">
-        <div class="value" id="statPv"></div>
-        <div class="label">B站官方角色视频总播放</div>
+    <div class="kpi-banner" style="max-width:1400px;margin:0 auto;">
+      <div class="kpi-card" title="仅统计有官方角色视频的角色，B站 @原神 官方账号">
+        <div class="kpi-icon"><img src="assets/img/deco/UI_NameCardIcon_0.png" onerror="this.style.display='none'" class="kpi-icon-img" alt=""></div>
+        <div class="kpi-content"><div class="kpi-value" id="statPv">—</div><div class="kpi-label">B站官方角色视频总播放</div></div>
       </div>
-      <div class="data-card">
-        <div class="value" id="statFav"></div>
-        <div class="label">B站官方角色视频总收藏</div>
+      <div class="kpi-card" title="B站 @原神 官方账号角色视频收藏数合计">
+        <div class="kpi-icon"><img src="assets/img/items/UI_ItemIcon_210.png" onerror="this.style.display='none'" class="kpi-icon-img" alt=""></div>
+        <div class="kpi-content"><div class="kpi-value" id="statFav">—</div><div class="kpi-label">B站官方角色视频总收藏</div></div>
       </div>
-      <div class="data-card">
-        <div class="value" id="statCmt"></div>
-        <div class="label">B站官方角色视频总弹幕</div>
+      <div class="kpi-card" title="B站 @原神 官方账号角色视频弹幕数合计">
+        <div class="kpi-icon"><img src="assets/img/items/UI_ItemIcon_201.png" onerror="this.style.display='none'" class="kpi-icon-img" alt=""></div>
+        <div class="kpi-content"><div class="kpi-value" id="statCmt">—</div><div class="kpi-label">B站官方角色视频总弹幕</div></div>
       </div>
-      <div class="data-card">
-        <div class="value" id="statChars"></div>
-        <div class="label">可玩角色总数</div>
+      <div class="kpi-card" title="角色目录中的可玩角色总数">
+        <div class="kpi-icon"><img src="assets/img/items/UI_ItemIcon_112001.png" onerror="this.style.display='none'" class="kpi-icon-img" alt=""></div>
+        <div class="kpi-content"><div class="kpi-value" id="statChars">—</div><div class="kpi-label">可玩角色总数</div></div>
       </div>
-      <div class="data-card">
-        <div class="value" id="statRegions"></div>
-        <div class="label">地区数量</div>
+      <div class="kpi-card" title="按地区分组的地区数量（含“其他”）">
+        <div class="kpi-icon"><img src="assets/img/icons/秘境.png" onerror="this.style.display='none'" class="kpi-icon-img" alt=""></div>
+        <div class="kpi-content"><div class="kpi-value" id="statRegions">—</div><div class="kpi-label">地区数量</div></div>
       </div>
-      <div class="data-card">
-        <div class="value" id="statTracks"></div>
-        <div class="label">官方专辑收录曲目</div>
+      <div class="kpi-card" title="43 张官方专辑的曲目总数">
+        <div class="kpi-icon"><img src="assets/img/items/UI_ItemIcon_202.png" onerror="this.style.display='none'" class="kpi-icon-img" alt=""></div>
+        <div class="kpi-content"><div class="kpi-value" id="statTracks">—</div><div class="kpi-label">官方专辑收录曲目</div></div>
       </div>
-      <div class="data-card">
-        <div class="value" id="statTrackFav"></div>
-        <div class="label">网易云红心实测曲目</div>
+      <div class="kpi-card" title="有网易云客户端 UI 红心标签的曲目数">
+        <div class="kpi-icon"><img src="assets/img/deco/UI_ItemIcon_105.png" onerror="this.style.display='none'" class="kpi-icon-img" alt=""></div>
+        <div class="kpi-content"><div class="kpi-value" id="statTrackFav">—</div><div class="kpi-label">网易云红心实测曲目</div></div>
       </div>
     </div>
 
     <!-- 全局数据画像（由当前数据动态计算）：结论先行，置于数据总览之后、排行榜明细之前 -->
     <div class="card" style="max-width:1400px;margin:20px auto 0;">
-      <h3 style="display:flex;align-items:center;gap:8px;"><img src="assets/img/deco/UI_ItemIcon_105.png" onerror="this.style.display='none'" style="width:18px;height:18px;" alt="">全局数据画像</h3>
+      <h3><img src="assets/img/deco/UI_ItemIcon_105.png" onerror="this.style.display='none'" style="width:18px;height:18px;" alt="">核心结论 · 全局数据画像 <span class="method-tag">动态计算</span></h3>
       <p class="subtitle">角色级与曲目级指标分开统计、不同源不可换算；以下结论全部由当前数据动态计算，先读结论再看下方排行榜，详细分析见各分页。</p>
       <ol class="an-concl-list" id="homeConclusions"></ol>
+    </div>
+
+    <!-- 九地区数据速览：由首页直接进入各地区页 -->
+    <div class="card" style="max-width:1400px;margin:20px auto 0;">
+      <h3>提瓦特九地区 · 数据速览 <span class="method-tag">点击卡片进入地区页</span></h3>
+      <p class="subtitle">把地图上的九个地区压成九张卡片：角色数、至少有一项实测指标的曲目数，以及这些曲目网易云评论的中位数。数值与地区页同源同口径，只做速览，详细排名与风格雷达见地区页。</p>
+      <div class="rg-glance" id="regionGlance"></div>
     </div>
 
     <div class="data-row" style="max-width:1400px;margin:20px auto 0;">
@@ -260,5 +268,6 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
 <script src="js/page-hero.js?v=20261108g"></script>
 <script src="js/visual.js?v=20261214"></script>
 <script src="js/optimize.js?v=20261109b"></script>
+<script src="js/page-shell.js?v=20261214a"></script>
 </body>
 </html>

@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="css/ui-polish.css?v=20261210p">
 <link rel="stylesheet" href="css/reading.css?v=20261210c">
 <link rel="stylesheet" href="css/visual.css?v=20261214c">
+<link rel="stylesheet" href="css/unify.css?v=20261214a">
 <!-- 页面预加载：优化导航切换体验 -->
 <link rel="prefetch" href="index.html">
 <link rel="prefetch" href="character.html">
@@ -94,14 +95,11 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
   <!-- 本页导览：分区快捷跳转（吸顶），由 story.js 按各卡片标题生成 -->
   <nav class="section-nav" id="storyNav" aria-label="本页导览"></nav>
 
-  <!-- 版本评论快照 -->
+  <!-- 版本评论快照：对数点阵 -->
   <div class="card">
-    <h3>各版本剧情曲当前评论快照 <span class="method-tag">版本聚合比较</span></h3>
-    <p class="subtitle">先在每个版本内取“有有效评论数”的剧情曲，再计算该版本评论中位数；柱上标注有效 n。所有指标来自同一次采集快照，因此这不是版本上线后的时间演化，也不能据此判断热度升降。</p>
-    <div class="chart-scroll">
-      <svg id="versionTrendSvg" viewBox="0 0 720 320" style="width:100%;height:auto;min-width:640px;display:block;"></svg>
-    </div>
-    <div id="versionTrendLegend" style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:8px;font-size:12px;"></div>
+    <h3>各版本评论中位数 · 对数点阵 <span class="method-tag">版本聚合比较</span></h3>
+    <p class="subtitle">先在每个版本内取“有有效评论数”的剧情曲，再计算该版本评论中位数。7 个版本的中位数相差约 500 倍，线性柱状图会把多数版本压成一条贴地的细线，所以这里改用对数刻度点阵：只编码位置、不编码面积，横轴等距代表 10 倍量级差，刻度上标的是真实条数。所有指标来自同一次采集快照，不表示版本上线后的时间演化。</p>
+    <div id="versionTrend"></div>
   </div>
 
   <!-- 版本热点解读 -->
@@ -118,11 +116,18 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
     <div class="version-timeline" id="versionTimeline"></div>
   </div>
 
-  <!-- 剧情音乐热度对比 -->
+  <!-- 剧情曲排行：双指标横向柱状图 -->
   <div class="card">
-    <h3>剧情曲评论数排序（有效样本）</h3>
-    <p class="subtitle">仅展示有实测网易云评论数的剧情曲，按评论数降序；B站播放和红心作为辅助信息，缺失不按 0 处理。</p>
-    <div class="bar-chart" id="storyBars" style="margin-top:16px;"></div>
+    <h3>剧情曲排行 · 两个平台各看一次 <span class="method-tag">可切换指标与刻度</span></h3>
+    <p class="subtitle">评论从 43 条到 4.3 万、播放从 798 到 372 万，都是长尾分布：直接画等比柱，末尾几首会细得看不见。默认用<strong>平方根压缩</strong>的柱长看清量级次序，数值始终是实测原值；切到“等比”可看真实比例。评论与播放衡量的是不同平台的互动，切换指标时排序会变，这不是数据不一致，而是两件事。</p>
+    <div id="storyBars" style="margin-top:8px;"></div>
+  </div>
+
+  <!-- 两平台排名错位 -->
+  <div class="card">
+    <h3>两个平台的排名错位 <span class="method-tag">名次差 · 描述性</span></h3>
+    <p class="subtitle">同一批曲目，在“网易云评论”和“B站相关视频播放”里的名次并不一致。下图以本页两平台都有实测值的曲目为样本，把两个名次相减：向左（红）表示 B站排名更靠前，向右（青）表示网易云排名更靠前，长度就是名次差。名次差不是质量差，只说明两个平台把注意力放在不同的地方。</p>
+    <div id="rankShift" style="margin-top:14px;"></div>
   </div>
 
   <!-- 版本 × 地区 热度矩阵 -->
@@ -137,6 +142,13 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
     <h3>剧情曲与角色视频的单条内容播放中位数 <span class="method-tag">描述性对照</span></h3>
     <p class="subtitle">同一地区内，分别计算“人工选择的剧情曲”和“官方角色视频”的单条内容 B站播放中位数，并标注各自 n。两组样本来源与选择机制不同，图示只描述当前两组内容的差异，不比较地区总量，也不推断哪一种内容传播更强。</p>
     <div id="storyVsChar" style="margin-top:16px;"></div>
+  </div>
+
+  <!-- 曲目档案 -->
+  <div class="card">
+    <h3>曲目档案 · 每首歌落在哪张专辑 <span class="method-tag">可逐条核对</span></h3>
+    <p class="subtitle">指标之外，每首剧情曲都有一个确定的出处：哪张专辑、哪一天发行、在专辑里排第几首。卡片全部由官方专辑曲目表生成，与页面指标使用同一套曲名匹配规则，因此“数字”和“出处”指向同一条目；曲序进度条只表示曲目在专辑中的位置，不代表热度。</p>
+    <div id="dossier"></div>
   </div>
 
   <!-- 剧情音乐的人文注脚 -->
@@ -177,7 +189,7 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
       </div>
       <div class="ds-item">
         <span class="ds-label">分析方法</span>
-        <span class="ds-value">评论快照 · 分位比较 · 交叉分组</span>
+        <span class="ds-value">评论快照 · 分位比较 · 交叉分组 · 对数刻度点阵 · 平台间名次差</span>
       </div>
     </div>
     <div class="ds-note">说明：① 所有指标为同一次采集快照，不具备时间序列含义；② 缺失值与真实 0 分开处理，缺失不进入对应统计；③ 版本说明中的曲目名与该版本对应专辑均来自本项目数据（曲目在网易云可查、专辑在官方发行列表可查），版本主题本身属于背景信息，不由统计自动验证；④ 剧情曲和角色视频的样本规模、选择方式不同，相关对照只作描述，不支持因果或传播强弱判断。</div>
@@ -189,7 +201,8 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
 <script src="js/data.js?v=20261214"></script>
 <script src="js/avatar-map.js?v=20261108g"></script>
 <script src="js/nav.js?v=20261108g"></script>
-<script src="js/story.js?v=20261214b"></script>
+<script src="js/story.js?v=20261214c"></script>
+<script src="js/page-shell.js?v=20261214a"></script>
 <script src="js/page-hero.js?v=20261108g"></script>
 <script src="js/visual.js?v=20261214"></script>
 <script src="js/optimize.js?v=20261109b"></script>

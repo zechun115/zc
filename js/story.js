@@ -185,9 +185,11 @@ const VERSION_DATES = {
   renderVersionHotspots();
   renderVersionTimeline();
   renderStoryBars();
+  renderRankShift();
   renderVersionRegionMatrix();
   renderStoryVsChar();
   renderStoryLore();
+  renderDossier();
   renderStoryNav();
   renderStoryTable();
 })();
@@ -286,13 +288,14 @@ function renderStoryConclusions() {
 }
 
 
-// ====== 各版本入选剧情曲的当前评论快照对比 ======
+// ====== 各版本剧情曲评论中位数（对数刻度点阵） ======
+// 为什么用点阵 + 对数：7 个版本的中位数从 43 条到 22,900 条，跨度约 500 倍。
+// 线性柱状图会把 5 个版本压成贴地的细线，无法比较；点阵只编码"位置"，对数轴让每个量级都看得见，
+// 且不产生"柱高 = 面积"的误导。刻度上标注的是真实条数，读数不依赖换算。
 function renderVersionTrend() {
-  const svg = document.getElementById('versionTrendSvg');
-  if (!svg) return;
-  svg.innerHTML = '';
+  const el = document.getElementById('versionTrend');
+  if (!el) return;
 
-  // 单次快照：每个版本聚合为「有效评论中位数」，不使用同一版本多首曲目依次连线。
   const versions = [...new Set(ST.map(t => t.version))]
     .filter(v => ST.some(t => t.version === v && storyIsNumber(t.neteaseCmt)))
     .sort((a, b) => parseFloat(a) - parseFloat(b));
@@ -310,130 +313,64 @@ function renderVersionTrend() {
       region: regions[0] || 'other'
     };
   });
+
   if (!versionStats.length) {
-    svg.innerHTML = `<text x="360" y="160" text-anchor="middle" font-size="13" fill="var(--text-tertiary)">暂无可核实的剧情曲评论数据</text>`;
+    el.innerHTML = '<div class="ds-note">暂无可核实的剧情曲评论数据。</div>';
     return;
   }
-  const maxHeat = Math.max(...versionStats.map(t => t.val), 1);
-  const M = { l: 58, r: 30, t: 34, b: 55 };
-  const W = 720, H = 320, w = W - M.l - M.r, h = H - M.t - M.b;
-  const ns = 'http://www.w3.org/2000/svg';
 
-  // 网格 + Y轴
-  for (let i = 0; i <= 4; i++) {
-    const y = M.t + (i / 4) * h;
-    const line = document.createElementNS(ns, 'line');
-    line.setAttribute('x1', M.l); line.setAttribute('y1', y);
-    line.setAttribute('x2', W - M.r); line.setAttribute('y2', y);
-    line.setAttribute('stroke', 'var(--border)'); line.setAttribute('stroke-width', '0.5');
-    line.setAttribute('stroke-dasharray', '3,3');
-    svg.appendChild(line);
-    const lab = document.createElementNS(ns, 'text');
-    lab.setAttribute('x', M.l - 8); lab.setAttribute('y', y + 3);
-    lab.setAttribute('text-anchor', 'end'); lab.setAttribute('font-size', '11');
-    lab.setAttribute('fill', 'var(--text-tertiary)');
-    lab.textContent = Math.round((1 - i / 4) * maxHeat) + 'k';
-    svg.appendChild(lab);
-  }
+  // 固定十个量级内的窗口：10 条 → 10 万条，刻度落在整数量级上
+  const lo = Math.log10(0.01), hi = Math.log10(100);
+  const pos = v => Math.max(0, Math.min(100, (Math.log10(Math.max(v, 0.01)) - lo) / (hi - lo) * 100));
+  const ticks = [[0.01, '10'], [0.1, '100'], [1, '1 千'], [10, '1 万'], [100, '10 万']];
 
-  // X轴标签
-  versionStats.forEach((d, i) => {
-    const x = M.l + ((i + 0.5) / versionStats.length) * w;
-    const lab = document.createElementNS(ns, 'text');
-    lab.setAttribute('x', x); lab.setAttribute('y', H - M.b + 18);
-    lab.setAttribute('text-anchor', 'middle'); lab.setAttribute('font-size', '11');
-    lab.setAttribute('fill', 'var(--text-secondary)');
-    lab.textContent = 'v' + d.version;
-    svg.appendChild(lab);
-  });
+  const rows = versionStats.map((d, i) => {
+    const c = rColor(d.region);
+    const p = pos(d.val);
+    const tip = `v${d.version}｜评论中位数 ${d.n ? storyFmtK(d.val) : '—'}｜有效 n=${d.n} / 定义 ${d.trackCount}｜真实 0 值 ${d.zeroCount} 首`;
+    return `<div class="dt-row" style="--rk-color:${c};--rk-i:${i}">
+        <div class="dt-label"><span class="dt-dot-region"></span>v${d.version}<span class="dt-n">n=${d.n}</span></div>
+        <div class="dt-lane">
+          <div class="dt-lead" style="left:0;width:${p}%"></div>
+          <div class="dt-point" style="left:${p}%" data-tip="${tip}" role="img" aria-label="${tip}"></div>
+        </div>
+        <div class="dt-value${d.n ? '' : ' is-empty'}">${d.n ? Math.round(d.val * 1000).toLocaleString() : '—'}</div>
+      </div>`;
+  }).join('');
 
-  // 轴标题
-  const xt = document.createElementNS(ns, 'text');
-  xt.setAttribute('x', W / 2); xt.setAttribute('y', H - 8);
-  xt.setAttribute('text-anchor', 'middle'); xt.setAttribute('font-size', '12');
-  xt.setAttribute('fill', 'var(--text-secondary)'); xt.setAttribute('font-weight', '500');
-  xt.textContent = '游戏版本（单次快照，不表示时间演化）'; svg.appendChild(xt);
-  const yt = document.createElementNS(ns, 'text');
-  yt.setAttribute('x', 14); yt.setAttribute('y', H / 2);
-  yt.setAttribute('text-anchor', 'middle'); yt.setAttribute('font-size', '12');
-  yt.setAttribute('fill', 'var(--text-secondary)'); yt.setAttribute('font-weight', '500');
-  yt.setAttribute('transform', `rotate(-90,14,${H / 2})`);
-  // 刻度由 maxHeat（千条）四等分后直接加 'k'，即「43k」= 43,000 条；轴标题若再写「千条」会变成「43k 千条」的双重单位，故标题用「条」。
-  yt.textContent = '评论中位数（条）'; svg.appendChild(yt);
+  const axis = ticks.map(([v, label]) =>
+    `<span class="dt-tick" style="left:${pos(v)}%">${label}</span>`).join('');
 
-  const barW = Math.min(34, w / versionStats.length * 0.55);
+  const usedRegions = [...new Set(versionStats.map(t => t.region))];
+  const legend = usedRegions.map(rid =>
+    `<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${rColor(rid)};margin-right:5px;"></i>${rName(rid)}</span>`
+  ).join('');
 
-  // 渐变定义：每根柱按地区色上亮下深
-  const defs = document.createElementNS(ns, 'defs');
-  const usedRegionIds = [...new Set(versionStats.map(d => d.region))];
-  usedRegionIds.forEach(rid => {
-    const g = document.createElementNS(ns, 'linearGradient');
-    g.setAttribute('id', `stG-${rid}`);
-    g.setAttribute('x1', '0%'); g.setAttribute('y1', '0%');
-    g.setAttribute('x2', '0%'); g.setAttribute('y2', '100%');
-    g.innerHTML = `<stop offset="0%" stop-color="${rColor(rid)}" stop-opacity="0.95"/><stop offset="100%" stop-color="${rColor(rid)}" stop-opacity="0.45"/>`;
-    defs.appendChild(g);
-  });
-  svg.appendChild(defs);
+  el.innerHTML = `<div class="dt-chart">
+      <div class="dt-axis">${axis}</div>
+      ${rows}
+    </div>
+    <div class="dv-legend" style="margin-top:12px;">${legend}
+      <span style="margin-left:auto;color:var(--text-quaternary);">横轴＝评论中位数（条），对数刻度：等距代表 10 倍量级差，不代表等量差</span>
+    </div>
+    <div class="ds-note" style="margin-top:10px;">每行一个版本，圆点为该版本"评论有效剧情曲"的评论中位数；右侧数值为实测中位数（条）。版本之间样本量差异很大（n=1 至 n=4），中位数只描述当前这批曲目，不代表版本整体音乐水平，也不表示上线后的时间演化。</div>`;
 
-  versionStats.forEach((d, i) => {
-    const x = M.l + ((i + 0.5) / versionStats.length) * w - barW / 2;
-    const barH = d.val / maxHeat * h;
-    const y = M.t + h - barH;
-    const color = rColor(d.region);
-
-    const rect = document.createElementNS(ns, 'rect');
-    rect.setAttribute('x', x); rect.setAttribute('y', y);
-    rect.setAttribute('width', barW); rect.setAttribute('height', Math.max(1, barH));
-    rect.setAttribute('rx', '4'); rect.setAttribute('fill', `url(#stG-${d.region})`);
-    rect.setAttribute('stroke', color); rect.setAttribute('stroke-opacity', '0.55'); rect.setAttribute('stroke-width', '1');
-    rect.style.cursor = 'pointer';
-    rect.style.transition = 'filter 0.2s ease';
-    rect.addEventListener('mouseenter', (e) => {
-      rect.style.filter = 'brightness(1.3)';
+  el.querySelectorAll('.dt-point').forEach(node => {
+    node.addEventListener('mouseenter', (e) => {
+      const parts = (node.dataset.tip || '').split('｜');
       storyShowTip(e.clientX, e.clientY, {
-        title: `v${d.version} 剧情曲评论快照`,
-        items: [
-          ['有效评论中位数', storyFmtK(d.val)],
-          ['有效样本', `n=${d.n} / 定义 ${d.trackCount} 首`],
-          ['评论实测 0', `${d.zeroCount} 首`]
-        ]
+        title: parts[0],
+        items: parts.slice(1).map(x => x.split(' ')).map(a => [a[0], a.slice(1).join(' ')])
       });
     });
-    rect.addEventListener('mouseleave', () => { rect.style.filter = ''; storyHideTip(); });
-    svg.appendChild(rect);
-
-    const val = document.createElementNS(ns, 'text');
-    val.setAttribute('x', x + barW / 2); val.setAttribute('y', Math.max(M.t + 11, y - 11));
-    val.setAttribute('text-anchor', 'middle'); val.setAttribute('font-size', '10');
-    val.setAttribute('fill', 'var(--text-secondary)'); val.setAttribute('font-weight', '600');
-    val.setAttribute('paint-order', 'stroke');
-    val.setAttribute('stroke', 'var(--surface-elevated)');
-    val.setAttribute('stroke-width', '2.5');
-    val.textContent = d.n ? storyFmtK(d.val) : '—';
-    svg.appendChild(val);
-
-    const nLab = document.createElementNS(ns, 'text');
-    nLab.setAttribute('x', x + barW / 2); nLab.setAttribute('y', H - M.b + 32);
-    nLab.setAttribute('text-anchor', 'middle'); nLab.setAttribute('font-size', '9');
-    nLab.setAttribute('fill', 'var(--text-quaternary)');
-    nLab.textContent = `n=${d.n}`;
-    svg.appendChild(nLab);
+    node.addEventListener('mouseleave', storyHideTip);
   });
 
-  const legend = document.getElementById('versionTrendLegend');
-  if (legend) {
-    const usedRegions = [...new Set(versionStats.map(t => t.region))];
-    legend.innerHTML = usedRegions.map(rid =>
-      `<span style="color:var(--text-tertiary);"><span style="display:inline-block;width:10px;height:10px;background:${rColor(rid)};border-radius:2px;margin-right:4px;"></span>${rName(rid)}</span>`
-    ).join('') + `<span style="color:var(--text-tertiary);margin-left:auto;">每根柱 = 该版本有效评论中位数，悬停查看 n 与真实 0 值</span>`;
-  }
-
-  const trendCard = svg.closest('.card');
-  if (trendCard && !trendCard.querySelector('.export-btn')) {
+  const card = el.closest('.card');
+  if (card && !card.querySelector('.export-btn')) {
     const exportData = versionStats.map(t => ({
       版本: t.version,
-      评论中位数千: t.val,
+      评论中位数条: Math.round(t.val * 1000),
       有效评论曲目数: t.n,
       该版本定义曲目数: t.trackCount,
       评论实测0值曲目数: t.zeroCount
@@ -443,7 +380,7 @@ function renderVersionTrend() {
     btn.textContent = '导出数据';
     btn.setAttribute('aria-label', '导出剧情曲目版本快照数据');
     btn.addEventListener('click', () => window.exportData(exportData, '剧情曲目版本评论快照', 'csv'));
-    trendCard.appendChild(btn);
+    card.appendChild(btn);
   }
 }
 
@@ -577,34 +514,249 @@ function renderVersionRegionMatrix() {
   el.innerHTML = html;
 }
 
+// 曲名 → 官方专辑条目（与 getRealByName 同一套匹配顺序，保证指标与专辑信息指向同一条目）
+function storyAlbumOf(name) {
+  if (typeof ALBUMS === 'undefined') return null;
+  for (const album of ALBUMS) {
+    const tracks = album.tracks || [];
+    const idx = tracks.findIndex(x => x.name === name || (x.name.split(' ')[0] || '') === name);
+    if (idx >= 0) {
+      const copies = tracks.filter(x => x.name === name || (x.name.split(' ')[0] || '') === name).length;
+      return { album, idx, count: tracks.length, copies };
+    }
+  }
+  return null;
+}
+function storyAlbumShort(name) {
+  const hit = storyAlbumOf(name);
+  if (!hit) return '';
+  let n = hit.album.name.replace(/^原神-/, '');
+  // 官方专辑名形如「珍珠之歌 The Shimmering Voyage」，表格里只保留中文主语，避免截断英文
+  const m = n.match(/^(.*?)\s+[A-Za-z「]/);
+  if (m) n = m[1].trim();
+  return n.replace(/游戏原声EP专辑$/, ' EP').trim();
+}
+
 function renderStoryBars() {
   const el = document.getElementById('storyBars');
   if (!el) return;
-  const rows = ST.filter(t => storyIsNumber(t.neteaseCmt)).sort((a, b) => b.neteaseCmt - a.neteaseCmt);
+
+  const rows = ST.filter(t => storyIsNumber(t.neteaseCmt) || storyIsNumber(t.biliPlay));
   if (!rows.length) {
-    el.innerHTML = '<div class="ds-note">暂无可核实的剧情曲评论数据。</div>';
+    el.innerHTML = '<div class="ds-note">暂无可核实的剧情曲数据。</div>';
     return;
   }
-  const maxF = Math.max(...rows.map(t => t.neteaseCmt), 1);
-  el.innerHTML = rows.map(t => {
-    const lore = STORY_LORE[t.name] || null;
-    return `
-    <div class="bar-row">
-      <div class="bar-label">${t.name}</div>
-      <div class="bar-track">
-        <div class="bar-fill" style="width:${t.neteaseCmt / maxF * 100}%;background:var(--chart-1);"></div>
+
+  const METRICS = {
+    cmt: { name: '网易云评论', get: t => t.neteaseCmt },
+    bili: { name: 'B站播放', get: t => t.biliPlay }
+  };
+  let metric = 'cmt';
+  let scale = 'sqrt';
+
+  el.innerHTML = `
+    <div class="rk-toolbar">
+      <div class="rk-tabs" role="group" aria-label="选择指标">
+        <button type="button" class="rk-tab active" data-metric="cmt">网易云评论</button>
+        <button type="button" class="rk-tab" data-metric="bili">B站播放</button>
       </div>
-      <div class="bar-val">${fmt(t.neteaseCmt)}</div>
+      <div class="rk-tabs" role="group" aria-label="选择柱长刻度">
+        <button type="button" class="rk-tab active" data-scale="sqrt">平方根</button>
+        <button type="button" class="rk-tab" data-scale="linear">等比</button>
+      </div>
+      <span class="rk-hint" id="rkHint"></span>
     </div>
-    <div style="display:flex;gap:12px;margin-left:112px;margin-top:-4px;margin-bottom:6px;font-size:11px;color:var(--text-tertiary);">
-      <span>发行版本: v${t.version}</span>
-      <span>网易云评论 ${fmt(t.neteaseCmt)}</span>
-      <span title="${storyIsNumber(t.biliPlay) ? '' : '已逐首核实：B站没有标题含该曲名的音乐视频'}">B站播放 ${storyIsNumber(t.biliPlay) ? fmt(t.biliPlay) : '—'}</span>
-      ${t.fav ? `<span style="color:#E2556E;">红心 ${t.fav}</span>` : ''}
+    <div class="rk-chart" id="rkList"></div>
+    <div class="rk-axis">
+      <span></span><span></span>
+      <div class="rk-axis-ticks" id="rkAxisTicks"></div>
+      <span></span>
     </div>
-    ${lore ? `<div style="margin:-2px 0 12px 112px;font-size:12px;color:#C9BFB0;line-height:1.7;"><span style="color:var(--gold-light);">✦</span> ${lore.feeling}</div>` : ''}
-  `;
-  }).join('') + `<div class="ds-note" style="margin-top:10px;">评论有效 n=${rows.length}；真实 0 值 ${rows.filter(t => t.neteaseCmt === 0).length} 首。B站播放缺失显示“缺失”，不按 0 参与展示。</div>`;
+    <div class="ds-note" style="margin-top:8px;" id="rkNote"></div>`;
+
+  function draw() {
+    const get = METRICS[metric].get;
+    const list = rows.filter(t => storyIsNumber(get(t))).sort((a, b) => get(b) - get(a));
+    const max = Math.max(...list.map(get), 1);
+
+    document.getElementById('rkHint').textContent = scale === 'sqrt'
+      ? `最高 ${fmt(max)} · 柱长为平方根压缩，用来看清量级差异`
+      : `最高 ${fmt(max)} · 柱长与数值严格成正比`;
+
+    const tickRatios = scale === 'sqrt' ? [0, 1] : [0, 0.25, 0.5, 0.75, 1];
+    document.getElementById('rkAxisTicks').innerHTML = tickRatios.map(r => {
+      const v = scale === 'sqrt' ? max * r * r : max * r;
+      if (r === 1) return `<span style="color:var(--text-tertiary);">最高 ${fmt(Math.round(v))}</span>`;
+      return `<span>${r === 0 ? '0' : fmt(Math.round(v))}</span>`;
+    }).join('');
+
+    document.getElementById('rkList').innerHTML = list.map((t, i) => {
+      const v = get(t);
+      const p = scale === 'sqrt' ? Math.sqrt(v / max) * 100 : v / max * 100;
+      const color = rColor(t.region);
+      const secondary = metric === 'cmt'
+        ? `B站 ${storyIsNumber(t.biliPlay) ? fmt(t.biliPlay) : '—'}`
+        : `评论 ${storyIsNumber(t.neteaseCmt) ? fmt(t.neteaseCmt) : '—'}`;
+      const rankCls = i < 3 ? ` is-top is-${i + 1}` : '';
+      return `<div class="rk-row" data-i="${i}" style="--rk-color:${color};--rk-i:${i}">
+          <div class="rk-rank${rankCls}">${i + 1}</div>
+          <div class="rk-main">
+            <div class="rk-name">${t.name}<span class="rk-tag">${rName(t.region)}</span></div>
+            <div class="rk-sub">v${t.version}${storyAlbumShort(t.name) ? ' · 《' + storyAlbumShort(t.name) + '》' : ''}</div>
+          </div>
+          <div class="rk-track"><div class="rk-bar" style="width:${p.toFixed(2)}%"></div></div>
+          <div class="rk-val">${fmt(v)}<small>${secondary}${t.fav ? ' · 红心 ' + t.fav : ''}</small></div>
+        </div>`;
+    }).join('');
+
+    const missing = rows.length - list.length;
+    document.getElementById('rkNote').innerHTML =
+      `有效样本 n=${list.length}${missing ? `；另有 ${missing} 首缺该项实测值，不参与排序、不按 0 计入` : ''}。` +
+      `柱上数值为实测原始值；${scale === 'sqrt' ? '柱长经平方根压缩，不能按长度比例直接读倍数，倍数以数值为准。' : '柱长与数值成正比，可直接目测倍数，但极小值会被压得几乎不可见。'}` +
+      `红心为网易云客户端 UI 粗粒度标签（999+/1w+/10w+），仅作辅助信息。`;
+
+    el.querySelectorAll('.rk-row').forEach(row => {
+      const t = list[+row.dataset.i];
+      row.addEventListener('mouseenter', (e) => {
+        storyShowTip(e.clientX, e.clientY, {
+          title: `《${t.name}》 v${t.version}`,
+          items: [
+            ['地区', rName(t.region)],
+            ['网易云评论', storyIsNumber(t.neteaseCmt) ? fmt(t.neteaseCmt) : '—'],
+            ['B站播放', storyIsNumber(t.biliPlay) ? fmt(t.biliPlay) : '—'],
+            ['网易云红心', t.fav || '—'],
+            ['专辑', storyAlbumShort(t.name) || '—']
+          ]
+        });
+      });
+      row.addEventListener('mouseleave', storyHideTip);
+    });
+  }
+
+  el.querySelector('.rk-toolbar').addEventListener('click', (e) => {
+    const btn = e.target.closest('.rk-tab');
+    if (!btn) return;
+    if (btn.dataset.metric) {
+      metric = btn.dataset.metric;
+      el.querySelectorAll('[data-metric]').forEach(b => b.classList.toggle('active', b === btn));
+    } else if (btn.dataset.scale) {
+      scale = btn.dataset.scale;
+      el.querySelectorAll('[data-scale]').forEach(b => b.classList.toggle('active', b === btn));
+    }
+    draw();
+  });
+
+  draw();
+}
+
+// ====== 两个平台的排名错位：同一批曲目，在评论区与视频区的位置并不一致 ======
+function renderRankShift() {
+  const el = document.getElementById('rankShift');
+  if (!el) return;
+
+  const rows = ST.filter(t => storyIsNumber(t.neteaseCmt) && storyIsNumber(t.biliPlay));
+  if (rows.length < 3) {
+    el.innerHTML = '<div class="ds-note">两个平台都有实测值的曲目不足 3 首，无法比较排名。</div>';
+    return;
+  }
+
+  const byCmt = [...rows].sort((a, b) => b.neteaseCmt - a.neteaseCmt);
+  const byBili = [...rows].sort((a, b) => b.biliPlay - a.biliPlay);
+  const rankCmt = new Map(byCmt.map((t, i) => [t.name, i + 1]));
+  const rankBili = new Map(byBili.map((t, i) => [t.name, i + 1]));
+
+  const data = rows.map(t => ({
+    t,
+    rc: rankCmt.get(t.name),
+    rb: rankBili.get(t.name),
+    d: rankCmt.get(t.name) - rankBili.get(t.name)
+  })).sort((a, b) => b.d - a.d);
+
+  const maxAbs = Math.max(...data.map(x => Math.abs(x.d)), 1);
+  const samePlace = data.filter(x => x.d === 0).length;
+
+  el.innerHTML = `
+    <div class="dv-head">
+      <span>曲目 · 两个平台的排名</span>
+      <span class="dv-h-center">← B站更靠前　　｜　　网易云更靠前 →</span>
+      <span class="dv-h-right">名次差</span>
+    </div>
+    ${data.map(x => {
+      const w = Math.max(Math.abs(x.d) / maxAbs * 50, x.d === 0 ? 0 : 1.2);
+      const cls = x.d > 0 ? 'up' : (x.d < 0 ? 'down' : '');
+      const bar = x.d === 0
+        ? '<div class="dv-bar" style="left:50%;width:3px;transform:translate(-50%,-50%);background:rgba(227,190,107,0.5);"></div>'
+        : `<div class="dv-bar ${cls}" style="width:${w.toFixed(2)}%"></div>`;
+      return `<div class="dv-row">
+          <div class="dv-name">${x.t.name}<span class="dv-ranks">评论 #${x.rc} · 播放 #${x.rb}</span></div>
+          <div class="dv-lane"><div class="dv-zero"></div>${bar}</div>
+          <div class="dv-delta ${cls}">${x.d > 0 ? '+' : ''}${x.d === 0 ? '持平' : x.d}</div>
+        </div>`;
+    }).join('')}
+    <div class="dv-legend">
+      <span><i style="background:#E2556E;"></i>B站排名更靠前</span>
+      <span><i style="background:#4AD9D9;"></i>网易云排名更靠前</span>
+      <span style="margin-left:auto;color:var(--text-quaternary);">共 ${rows.length} 首两平台都有实测值的曲目，其中 ${samePlace} 首名次相同 · 最长条 = 名次差 ${maxAbs}</span>
+    </div>
+    <div class="ds-note" style="margin-top:10px;">名次由本页这 ${rows.length} 首曲目内部排定，不是全站榜单。B站播放来自"曲名 + 原神"的最相关视频，二创、演奏与官方 PV 都会汇入同一条记录；网易云评论则更贴近单曲页的互动。两边衡量的不是同一件事，名次差只能说明"两个平台的注意力落点不同"，不能据此判断哪首更受欢迎，也不构成因果。</div>`;
+
+  el.querySelectorAll('.dv-row').forEach((row, i) => {
+    const x = data[i];
+    row.addEventListener('mouseenter', (e) => {
+      storyShowTip(e.clientX, e.clientY, {
+        title: `《${x.t.name}》`,
+        items: [
+          ['网易云评论', fmt(x.t.neteaseCmt)],
+          ['B站播放', fmt(x.t.biliPlay)],
+          ['评论排名', `#${x.rc} / ${rows.length}`],
+          ['播放排名', `#${x.rb} / ${rows.length}`],
+          ['名次差', x.d === 0 ? '持平' : (x.d > 0 ? '+' + x.d : String(x.d))]
+        ]
+      });
+    });
+    row.addEventListener('mouseleave', storyHideTip);
+  });
+}
+
+// ====== 曲目档案：曲目 ↔ 官方专辑的坐标（可逐条核对） ======
+function renderDossier() {
+  const el = document.getElementById('dossier');
+  if (!el) return;
+
+  const TYPE = { ep: 'EP', scene: '场景 OST', character: '角色 OST', version: '版本合集' };
+  const items = ST.map(t => ({ t, hit: storyAlbumOf(t.name) })).filter(x => x.hit);
+  if (!items.length) {
+    el.innerHTML = '<div class="ds-note">暂无专辑档案数据。</div>';
+    return;
+  }
+
+  const sorted = [...items].sort((a, b) =>
+    (a.hit.album.releaseDate || '').localeCompare(b.hit.album.releaseDate || ''));
+
+  const cards = sorted.map(x => {
+    const { album, idx, count, copies } = x.hit;
+    const albumName = album.name.replace(/^原神-/, '');
+    const pct = Math.round((idx + 1) / count * 100);
+    const typeName = TYPE[album.type] || album.type || '专辑';
+    return `<div class="dd-card" style="--rk-color:${rColor(x.t.region)}">
+        <div class="dd-name">《${x.t.name}》</div>
+        <div class="dd-album">${albumName}</div>
+        <div class="dd-meta">
+          <span class="dd-chip is-type">${typeName}</span>
+          <span class="dd-chip">v${album.version || x.t.version}</span>
+          <span class="dd-chip">${album.releaseDate || '—'} 发行</span>
+          <span class="dd-chip">曲序 ${idx + 1} / ${count}</span>
+        </div>
+        <div class="dd-progress"><span style="width:${pct}%"></span></div>
+        <div class="dd-foot">${copies > 1 ? '同专辑另含伴奏版（同名条目）· ' : ''}全辑 ${count} 首 · ${rName(x.t.region)}</div>
+      </div>`;
+  }).join('');
+
+  const firstDate = sorted[0].hit.album.releaseDate || '';
+  const lastDate = sorted[sorted.length - 1].hit.album.releaseDate || '';
+
+  el.innerHTML = `<div class="dossier">${cards}</div>
+    <div class="ds-note" style="margin-top:12px;">曲目与专辑的对应关系直接取自官方专辑曲目表（先按同名、再按中文曲名前缀匹配，与页面指标同一套规则），曲序为该曲在专辑中的位置，进度条表示"曲目在专辑中的相对位置"而不是热度。${firstDate && lastDate ? `这 ${sorted.length} 首曲目分布在 ${firstDate} 至 ${lastDate} 发行的专辑里。` : ''}</div>`;
 }
 
 function renderStoryVsChar() {
@@ -751,7 +903,7 @@ function renderStoryNav() {
     return { id: c.id, label };
   });
   holder.innerHTML = '<span class="sec-nav-lead">本页导览</span>' +
-    items.map(it => `<a class="sec-nav-link" href="#${it.id}">${it.label}</a>`).join('');
+    items.map((it, i) => `<a class="sec-nav-link" href="#${it.id}"><span class="sec-nav-count">${i + 1 < 10 ? '0' : ''}${i + 1}</span>${it.label}</a>`).join('');
   holder.addEventListener('click', (e) => {
     const a = e.target.closest('a.sec-nav-link');
     if (!a) return;

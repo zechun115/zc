@@ -1,22 +1,22 @@
 {
  "index.html": {
-  "height": 2781,
+  "height": 3171,
   "errors": []
  },
  "story.html": {
-  "height": 14769,
+  "height": 15857,
   "errors": []
  },
  "region.html": {
-  "height": 5417,
+  "height": 5439,
   "errors": []
  },
  "album.html": {
-  "height": 6924,
+  "height": 7637,
   "errors": []
  },
  "character.html": {
-  "height": 10352,
+  "height": 10310,
   "errors": []
  },
  "character-detail.html": {
@@ -24,7 +24,7 @@
   "errors": []
  },
  "insight.html": {
-  "height": 8738,
+  "height": 8635,
   "errors": []
  }
 }

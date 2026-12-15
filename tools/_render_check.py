@@ -78,6 +78,8 @@ def main():
         raise RuntimeError('Edge 调试端口未就绪')
 
     cdp = CDP(page['webSocketDebuggerUrl'])
+    cdp._req('Network.enable')
+    cdp._req('Network.setCacheDisabled', {'cacheDisabled': True})
     cdp._req('Emulation.setDeviceMetricsOverride',
              {'width': 1440, 'height': 1000, 'deviceScaleFactor': 1, 'mobile': False})
     report = {}

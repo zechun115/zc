@@ -5,6 +5,8 @@ let rankMetric = 'heat';
 (function () {
   renderStats();
   renderRankings();
+  renderAlbumTimeline();
+  renderAlbumStrength();
   renderAlbumGrid();
 
   // 筛选器
@@ -76,12 +78,12 @@ function renderStats() {
     { v: fmtCN(playSum),    l: 'B站播放合计',          c: '#FB7299', icon: 'assets/img/deco/UI_NameCardIcon_0.png' }
   ];
   document.getElementById('albumStats').innerHTML = cards.map(c => `
-    <div class="album-stat">
-      <div class="stat-icon" style="background:${c.c}1f;box-shadow:0 0 14px ${c.c}2e;">
-        <img src="${c.icon}" onerror="this.style.display='none'" style="width:20px;height:20px;object-fit:contain;" alt="">
+    <div class="kpi-card" title="${c.l}">
+      <div class="kpi-icon"><img src="${c.icon}" onerror="this.style.display='none'" class="kpi-icon-img" alt=""></div>
+      <div class="kpi-content">
+        <div class="kpi-value">${c.v}</div>
+        <div class="kpi-label">${c.l}</div>
       </div>
-      <div class="stat-value" style="color:${c.c};">${c.v}</div>
-      <div class="stat-label">${c.l}</div>
     </div>`).join('');
 
   // 评论分布摘要：统一复用 data.js 的分位数实现，真实 0 保留在样本中。
@@ -433,4 +435,93 @@ function fmtCN(n) {
   if (n >= 100000000) return (n / 100000000).toFixed(1).replace(/\.0$/, '') + '亿';
   if (n >= 10000) return (n / 10000).toFixed(1).replace(/\.0$/, '') + '万';
   return n.toLocaleString();
+}
+
+
+/* ==================== 专辑发行编年（时间轴点阵） ==================== */
+function renderAlbumTimeline() {
+  const el = document.getElementById('albumTimeline');
+  if (!el) return;
+  const albums = ALBUMS.filter(a => typeof a.releaseDate === 'string' && /^\d{4}-\d{2}/.test(a.releaseDate))
+    .map(a => ({ a, ts: Date.parse(a.releaseDate.length === 7 ? a.releaseDate + '-01' : a.releaseDate) }))
+    .filter(x => !isNaN(x.ts))
+    .sort((x, y) => x.ts - y.ts);
+  if (albums.length < 3) {
+    el.innerHTML = '<div class="ds-note">暂无足够的发行日期数据。</div>';
+    return;
+  }
+  const min = albums[0].ts, max = albums[albums.length - 1].ts;
+  const span = Math.max(max - min, 1);
+  const pos = ts => 3 + (ts - min) / span * 94;
+  const maxTracks = Math.max(...albums.map(x => x.a.trackCount || 1));
+  const offsets = [0, -46, 42, -66, 60, -28, 26, -54, 50];
+
+  const dots = albums.map((x, i) => {
+    // 按顺序错开上下位置：发行日期密集时也不会在同一水平线上叠成一串
+    const off = offsets[i % offsets.length] || 0;
+    const r = 5 + Math.sqrt((x.a.trackCount || 1) / maxTracks) * 9;
+    const left = pos(x.ts);
+    const top = 84 + off;
+    const color = rColor(x.a.region || 'other');
+    const tip = `${x.a.name.replace(/^原神-/, '')}｜${x.a.releaseDate} 发行｜${x.a.trackCount} 首｜${rName(x.a.region || 'other')}`;
+    const stemH = Math.abs(off);
+    return `<div class="al-tl-stem" style="left:${left.toFixed(2)}%;top:${Math.min(84, top)}px;height:${stemH}px;${off === 0 ? 'display:none;' : ''}"></div>
+      <div class="al-tl-dot" style="left:${left.toFixed(2)}%;top:${top}px;width:${(r * 2).toFixed(1)}px;height:${(r * 2).toFixed(1)}px;--rk-color:${color};--rk-glow:${color}66;" title="${escAttr(tip)}"></div>`;
+  }).join('');
+
+  const y0 = new Date(min).getFullYear(), y1 = new Date(max).getFullYear();
+  let years = '';
+  for (let y = y0; y <= y1; y++) {
+    const ty = Date.parse(y + '-07-01');
+    const p = Math.max(2, Math.min(98, pos(Math.min(Math.max(ty, min), max))));
+    years += `<div class="al-tl-year" style="left:${p.toFixed(2)}%;top:150px;">${y}</div>`;
+  }
+
+  const regionCount = {};
+  albums.forEach(x => { const r = x.a.region || 'other'; regionCount[r] = (regionCount[r] || 0) + 1; });
+  const legend = Object.keys(regionCount).map(r =>
+    `<span><i style="background:${rColor(r)};"></i>${rName(r)} ${regionCount[r]} 张</span>`).join('');
+
+  el.innerHTML = `<div class="al-tl-plot">
+      <div class="al-tl-axis"></div>
+      ${years}${dots}
+    </div>
+    <div class="al-tl-legend">${legend}
+      <span style="margin-left:auto;color:var(--text-quaternary);">圆点面积 ∝ 收录曲目数（最大 ${maxTracks} 首）· 悬停查看专辑</span>
+    </div>
+    <div class="ds-note" style="margin-top:8px;">时间位置按发行日期线性排布，同一天发行的专辑向上/下错开显示以免重叠；共 ${albums.length} 张有发行日期的官方专辑。</div>`;
+}
+
+/* ==================== 单张专辑的评论强度（专辑级中位数） ==================== */
+function renderAlbumStrength() {
+  const el = document.getElementById('albumStrength');
+  if (!el) return;
+  const rows = ALBUMS.map(a => {
+    const vals = a.tracks.map(t => {
+      const r = TRACK_REAL && t.ncmId ? TRACK_REAL[t.ncmId] : null;
+      return r && typeof r.neteaseCmt === 'number' ? r.neteaseCmt : null;
+    }).filter(v => v !== null);
+    return { a, n: vals.length, med: vals.length >= 5 ? statMedian(vals) : null };
+  }).filter(x => x.med !== null && x.med > 0).sort((x, y) => y.med - x.med);
+  if (!rows.length) {
+    el.innerHTML = '<div class="ds-note">暂无满足条件（评论有效曲目 ≥ 5 首）的专辑。</div>';
+    return;
+  }
+  const top = rows.slice(0, 9);
+  const max = top[0].med || 1;
+  const TYPE = { ep: 'EP', scene: '场景 OST', character: '角色 OST', version: '版本合集' };
+  el.innerHTML = top.map((x, i) => {
+    const name = x.a.name.replace(/^原神-/, '');
+    const p = x.med / max * 100;
+    const tc = { scene: '#4AD9D9', character: '#E3BE6B', ep: '#E26A8D', version: '#9B7BE0' }[x.a.type] || '#9CA3AF';
+    return `<div class="as-row" style="--rk-color:${tc};--rk-i:${i};--rk-glow:${tc}55;">
+        <div class="as-rank">${i + 1}</div>
+        <div class="as-main">
+          <div class="as-name" title="${escAttr(name)}">${name}</div>
+          <span class="as-sub">${TYPE[x.a.type] || x.a.type || '专辑'} · ${rName(x.a.region || 'other')} · ${x.a.releaseDate || '—'} · 有效 ${x.n}/${x.a.trackCount} 首</span>
+        </div>
+        <div class="as-track"><div class="as-fill" style="width:${p.toFixed(2)}%;"></div></div>
+        <div class="as-val">${fmtNum(Math.round(x.med))}</div>
+      </div>`;
+  }).join('') + `<div class="ds-note" style="margin-top:10px;">共 ${rows.length} 张专辑满足“评论有效曲目 ≥ 5 首”；数值为该专辑评论有效曲目的中位数（条）。中位数描述的是专辑里“典型一首歌”的评论量，与专辑总评论量、单曲爆款表现不是同一件事。</div>`;
 }

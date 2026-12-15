@@ -193,13 +193,10 @@ function renderKPI() {
   ];
 
   el.innerHTML = kpis.map(k => `
-    <div class="kpi-card kpi-card-h">
-      <div class="kpi-glow" style="background:radial-gradient(circle at 20% 20%,${k.color}0a 0%,transparent 60%);"></div>
-      <div class="kpi-icon-box" style="--kpi-color:${k.color};">
-        <div class="kpi-icon-inner">${k.icon}</div>
-      </div>
-      <div class="kpi-text">
-        <div class="kpi-value" style="color:${k.color};text-shadow:0 0 14px ${k.color}44;">${k.value}<span class="kpi-unit">${k.unit}</span></div>
+    <div class="kpi-card" title="${k.label}">
+      <div class="kpi-icon">${k.icon}</div>
+      <div class="kpi-content">
+        <div class="kpi-value">${k.value}<span class="kpi-unit">${k.unit}</span></div>
         <div class="kpi-label">${k.label}</div>
       </div>
     </div>

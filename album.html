@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="css/ui-polish.css?v=20261210p">
 <link rel="stylesheet" href="css/reading.css?v=20261210c">
 <link rel="stylesheet" href="css/visual.css?v=20261214c">
+<link rel="stylesheet" href="css/unify.css?v=20261214a">
 <script>window.globalImgFallback=function(img){try{if(img)img.style.display='none';}catch(e){}};</script>
 </head>
 <body>
@@ -64,12 +65,23 @@
     <div class="page-hero-source">素材来源：原神官方互动地图 / enka.network · 仅作可视化展示</div>
   </section>
 
-  <!-- ============ 数据真实性 + 口径说明 ============ -->
-  <div class="card" style="margin-bottom:24px;border-left:4px solid var(--gold);background:linear-gradient(90deg,rgba(245,158,11,0.05),transparent);">
-    <h3 style="color:var(--gold);">
+  <!-- ============ KPI 总览 ============ -->
+  <div class="kpi-banner" id="albumStats"></div>
+
+  <!-- ============ 核心结论（由当前数据动态计算） ============ -->
+  <div class="card" style="margin-bottom:24px;">
+    <h3 style="display:flex;align-items:center;gap:8px;"><img src="assets/img/deco/UI_ItemIcon_105.png" onerror="this.style.display='none'" style="width:18px;height:18px;" alt="">核心结论</h3>
+    <p class="subtitle">以下结论全部由当前实测数据动态计算；跨平台指标不可相加或换算。</p>
+    <ol class="an-concl-list" id="albumAnalysis"></ol>
+  </div>
+
+  <!-- ============ 口径说明（可折叠：默认收起，避免首屏被长文本占满） ============ -->
+  <details class="card method-details" style="margin-bottom:24px;border-left:4px solid var(--gold);background:linear-gradient(90deg,rgba(245,158,11,0.05),transparent);">
+    <summary class="method-summary">
       <img src="assets/img/deco/UI_ItemIcon_211.png" alt="" onerror="this.style.display='none'" style="width:20px;height:20px;vertical-align:-4px;margin-right:8px;"/>
-      指标口径 · 热度依据（请先阅读）
-    </h3>
+      指标口径 · 热度依据
+      <span class="method-tag">点击展开 / 收起</span>
+    </summary>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px;">
       <div class="ds-item-box" style="padding:14px 16px;border-radius:12px;border:1px solid rgba(168,85,247,0.18);background:rgba(168,85,247,0.03);">
         <div class="ds-title-sub" style="font-weight:700;color:var(--chart-4);margin-bottom:8px;">✓ 已核实的三项指标</div>
@@ -91,17 +103,9 @@
     <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;line-height:1.8;color:var(--text-secondary);">
       <strong style="color:var(--gold-light);">角色主题 OST 与官方 PV 的对应：</strong>《闪耀的群星 The Stellar Moments》Vol.1–6 属于角色主题 OST，每首曲目对应该角色的角色演示 / 角色PV / 角色预告，<strong>曲名与 PV 名并不相同</strong>（例如演示「听书人」的曲目是《尘世闲游 Rex Incognito》）。对应关系与 BV 号可在 <a href="character.html" style="color:var(--gold-light);text-decoration:none;border-bottom:1px dashed var(--gold);">角色音乐</a> 页查看，单角色的完整曲目与 PV 对照见角色详情页。
     </div>
-  </div>
+  </details>
 
-  <!-- ============ KPI 总览 ============ -->
-  <div class="album-stats" id="albumStats"></div>
 
-  <!-- ============ 核心结论（由当前数据动态计算） ============ -->
-  <div class="card" style="margin-bottom:24px;">
-    <h3 style="display:flex;align-items:center;gap:8px;"><img src="assets/img/deco/UI_ItemIcon_105.png" onerror="this.style.display='none'" style="width:18px;height:18px;" alt="">核心结论</h3>
-    <p class="subtitle">以下结论全部由当前实测数据动态计算；跨平台指标不可相加或换算。</p>
-    <ol class="an-concl-list" id="albumAnalysis"></ol>
-  </div>
 
   <!-- ============ 排行榜 ============ -->
   <div class="card" style="margin-bottom:24px;">
@@ -114,6 +118,20 @@
       <button class="rank-tab" data-metric="play">B站播放 TOP 20</button>
     </div>
     <div id="rankList"></div>
+  </div>
+
+  <!-- ============ 专辑发行编年 ============ -->
+  <div class="card" style="margin-bottom:24px;">
+    <h3><img src="assets/img/deco/UI_ItemIcon_108.png" alt="" onerror="this.style.display='none'" style="width:18px;height:18px;" alt=""/>专辑发行编年 <span class="method-tag">时间分布</span></h3>
+    <p class="subtitle">把所有官方专辑按发行日期排到一条时间轴上：圆点越大表示收录曲目越多，颜色表示所属地区，悬停可见专辑名、发行日与曲目数。它能一眼看出哪几年是原声集中上线的节点，以及各地区专辑的发行节奏；日期取网易云专辑页的发行日期。</p>
+    <div class="al-tl" id="albumTimeline"></div>
+  </div>
+
+  <!-- ============ 专辑强度 ============ -->
+  <div class="card" style="margin-bottom:24px;">
+    <h3><img src="assets/img/deco/UI_ItemIcon_105.png" alt="" onerror="this.style.display='none'" style="width:18px;height:18px;" alt=""/>单张专辑的评论强度 <span class="method-tag">专辑级中位数</span></h3>
+    <p class="subtitle">把每张专辑里有评论实测的曲目取<strong>中位数</strong>，再在专辑之间比较：它回答的是“这张专辑的典型曲目能拿到多少评论”，而不是“专辑里有没有一首爆款”。只纳入评论有效曲目不少于 5 首的专辑，样本太小的不参与；中位数不受单曲极端值支配。</p>
+    <div id="albumStrength"></div>
   </div>
 
   <!-- ============ 专辑筛选 + 总览 ============ -->
@@ -177,5 +195,6 @@
 <script src="js/page-hero.js?v=20261108g"></script>
 <script src="js/visual.js?v=20261214"></script>
 <script src="js/optimize.js?v=20261109b"></script>
+<script src="js/page-shell.js?v=20261214a"></script>
 </body>
 </html>
