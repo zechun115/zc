@@ -1,0 +1,295 @@
+/* ============================================================
+   polish.css —— 视觉收尾层（加载顺序：unify.css 之后，可整层回滚）
+   目标：不改变信息结构，只把"顺眼"做扎实：
+     1. 导览条：紧凑胶囊 + 溢出渐隐 + 当前项自动滚入视野
+     2. 热力等级：多色跳变 → 单序渐变（钢蓝 → 金 → 橙 → 红）
+     3. 表格 / 卡片 / KPI / 徽章：统一的悬停、分隔与对比度
+     4. 剧情矩阵、洞察分组卡、专辑强度、地区雷达：局部排版修正
+   ============================================================ */
+
+/* ==================== 1. 基础：选中态与滚动条 ==================== */
+::selection {
+  background: rgba(227, 190, 107, 0.3);
+  color: #fff;
+}
+.heatmap-scroll,
+.card [style*="overflow-x:auto"] {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(227, 190, 107, 0.35) transparent;
+}
+.heatmap-scroll::-webkit-scrollbar,
+.card [style*="overflow-x:auto"]::-webkit-scrollbar {
+  height: 7px;
+}
+.heatmap-scroll::-webkit-scrollbar-thumb,
+.card [style*="overflow-x:auto"]::-webkit-scrollbar-thumb {
+  background: rgba(227, 190, 107, 0.32);
+  border-radius: 4px;
+}
+
+/* ==================== 2. 本页导览：胶囊 + 溢出渐隐 ==================== */
+.section-nav {
+  gap: 6px;
+  padding: 9px 14px;
+  border-color: rgba(227, 190, 107, 0.24);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(21, 28, 43, 0.94), rgba(11, 16, 26, 0.94));
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(227, 190, 107, 0.16);
+  scroll-behavior: smooth;
+  scroll-padding-inline: 14px;
+}
+.section-nav .sec-nav-lead {
+  font-size: 14px;
+  letter-spacing: 0.6px;
+  padding-right: 12px;
+  border-right-color: rgba(227, 190, 107, 0.22);
+  background: linear-gradient(180deg, #FFF1C6, #E3BE6B);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.section-nav .sec-nav-link {
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  color: var(--text-tertiary);
+}
+.section-nav .sec-nav-link:hover {
+  color: var(--gold-shine);
+  background: rgba(227, 190, 107, 0.09);
+  border-color: rgba(227, 190, 107, 0.3);
+}
+.section-nav .sec-nav-link.active {
+  color: #1A1306;
+  background: linear-gradient(180deg, #F6D98B 0%, #D9AE52 100%);
+  border-color: transparent;
+  box-shadow: 0 2px 12px rgba(227, 190, 107, 0.36);
+}
+.section-nav .sec-nav-link.active .sec-nav-count {
+  color: rgba(26, 19, 6, 0.65);
+}
+.section-nav .sec-nav-count {
+  font-size: 10.5px;
+  opacity: 0.8;
+  letter-spacing: 0.2px;
+}
+/* 需要横向滚动时，右缘做一层柔和的渐隐提示"还有内容" */
+.section-nav.nav-overflow {
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 36px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 36px), transparent 100%);
+}
+.section-nav.nav-overflow.nav-at-end {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* ==================== 3. 热力等级：单序渐变 ==================== */
+/* 低 → 高：钢蓝 → 金 → 橙 → 红，亮度单调递增，避免紫/金跳色造成的"数值错觉" */
+.hlvl-1 {
+  background: linear-gradient(135deg, rgba(74, 94, 130, 0.42), rgba(58, 74, 104, 0.28)) !important;
+  color: #D2DDEE !important;
+  border-color: rgba(110, 136, 180, 0.32) !important;
+}
+.hlvl-2 {
+  background: linear-gradient(135deg, rgba(94, 124, 168, 0.52), rgba(74, 98, 134, 0.38)) !important;
+  color: #E6EEFB !important;
+  border-color: rgba(124, 154, 202, 0.42) !important;
+}
+.hlvl-3 {
+  background: linear-gradient(135deg, rgba(178, 138, 64, 0.58), rgba(146, 112, 50, 0.42)) !important;
+  color: #FFF1C6 !important;
+  border-color: rgba(200, 158, 74, 0.48) !important;
+}
+.hlvl-4 {
+  background: linear-gradient(135deg, rgba(214, 118, 76, 0.68), rgba(184, 92, 58, 0.52)) !important;
+  color: #FFE3D0 !important;
+  border-color: rgba(223, 121, 92, 0.55) !important;
+}
+.hlvl-5 {
+  background: linear-gradient(135deg, rgba(214, 72, 64, 0.86), rgba(170, 44, 44, 0.74)) !important;
+  color: #FFE4DA !important;
+  border-color: rgba(228, 92, 86, 0.66) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 14px rgba(214, 72, 64, 0.28) !important;
+}
+.legend-swatch.hlvl-1 { background: linear-gradient(135deg, rgba(90, 112, 152, 0.6), rgba(70, 88, 122, 0.45)); }
+.legend-swatch.hlvl-2 { background: linear-gradient(135deg, rgba(112, 142, 188, 0.68), rgba(88, 114, 154, 0.52)); }
+.legend-swatch.hlvl-3 { background: linear-gradient(135deg, rgba(196, 154, 76, 0.72), rgba(160, 124, 58, 0.55)); }
+.legend-swatch.hlvl-4 { background: linear-gradient(135deg, rgba(224, 128, 84, 0.8), rgba(192, 100, 64, 0.62)); }
+.legend-swatch.hlvl-5 { background: linear-gradient(135deg, rgba(220, 80, 70, 0.92), rgba(176, 48, 46, 0.8)); }
+
+/* 热力格：悬停轻微抬升，提示可交互 */
+.story-heatmap .heat-cell {
+  transition: transform 0.18s ease, filter 0.2s ease;
+  cursor: default;
+}
+.story-heatmap .heat-cell:hover {
+  transform: scale(1.035);
+  z-index: 3;
+  filter: brightness(1.08);
+}
+
+/* ==================== 4. 剧情页：版本 × 地区矩阵 ==================== */
+.story-heatmap > div:first-child,
+.story-heatmap > div:nth-child(n+2):nth-child(-n+8) {
+  white-space: nowrap;
+  letter-spacing: 0.4px;
+}
+.story-heatmap .heat-cell.is-empty {
+  color: rgba(255, 255, 255, 0.16) !important;
+  background: rgba(255, 255, 255, 0.012) !important;
+  font-size: 15px;
+  letter-spacing: 0;
+  font-weight: 400 !important;
+}
+.story-heatmap .heat-cell.is-empty::after {
+  content: "·";
+}
+.story-heatmap .heat-cell[data-v="0"]:not(.is-empty) {
+  color: var(--text-quaternary) !important;
+  font-size: 11px !important;
+  letter-spacing: 0 !important;
+}
+
+/* ==================== 5. 剧情页：版本热点卡 & 时间轴 ==================== */
+.vh-card {
+  border-radius: 12px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.008)),
+    linear-gradient(90deg, rgba(227, 190, 107, 0.035), transparent 55%),
+    var(--surface-raised);
+}
+.vh-panel {
+  border-radius: 10px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.006));
+}
+.version-timeline {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+.tl-card {
+  border-color: rgba(227, 190, 107, 0.16);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.028), rgba(255, 255, 255, 0.006)), var(--surface-raised);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+.tl-card:hover {
+  border-color: rgba(227, 190, 107, 0.4);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34), 0 0 20px rgba(227, 190, 107, 0.08);
+}
+.tl-node {
+  box-shadow: 0 0 0 4px rgba(10, 14, 22, 0.9), 0 0 14px currentColor;
+}
+
+/* ==================== 6. 表格：悬停与末行 ==================== */
+.card table tbody tr {
+  transition: background 0.18s ease;
+}
+.card table tbody tr:hover {
+  background: rgba(227, 190, 107, 0.055);
+}
+.card table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.card table tbody td:first-child {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== 7. 洞察页：元素分组卡排成 4 + 3 ==================== */
+@media (min-width: 1101px) {
+  .element-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1100px) and (min-width: 621px) {
+  .element-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ==================== 8. 专辑强度排行：轨道与数值对齐 ==================== */
+.as-row {
+  border-radius: 8px;
+  padding: 8px 6px;
+  transition: background 0.18s ease;
+}
+.as-track {
+  height: 8px;
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.as-fill {
+  box-shadow: 0 0 10px var(--rk-glow, rgba(227, 190, 107, 0.25)), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.as-row:hover .as-rank {
+  color: var(--gold-light);
+}
+
+/* ==================== 9. 详情/榜单小徽章：统一金属质感 ==================== */
+.rk-rank,
+.rank-badge,
+.region-rank-no {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== 10. 窄屏兜底 ==================== */
+@media (max-width: 900px) {
+  .section-nav {
+    padding: 8px 10px;
+    gap: 4px;
+  }
+  .section-nav .sec-nav-link {
+    max-width: 170px;
+    font-size: 12.5px;
+    padding: 4px 10px;
+  }
+  .section-nav .sec-nav-lead {
+    font-size: 13px;
+    padding-right: 9px;
+  }
+}
+
+/* ==================== 11. 剧情页：版本时间轴改为左侧单边 ==================== */
+/* 原样式卡片定宽 50% 且 tl-item 居中，左右卡都压在轴线上、两侧留白；
+   改为轴线靠左、卡片通栏，段落左对齐后更易读，页面也更紧凑。 */
+.version-timeline {
+  padding-left: 0;
+  padding-right: 0;
+}
+.version-timeline::before {
+  left: 24px;
+  transform: none;
+  width: 2px;
+  background: linear-gradient(180deg, rgba(227, 190, 107, 0.55) 0%, rgba(227, 190, 107, 0.16) 85%, transparent 100%);
+}
+.tl-item {
+  justify-content: flex-start;
+  margin-bottom: 18px;
+}
+.tl-node {
+  left: 24px;
+  top: 18px;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 26px;
+  box-shadow: 0 0 0 4px var(--surface, #0d121d), 0 0 14px currentColor;
+}
+.tl-node:hover {
+  transform: translateX(-50%) scale(1.16);
+}
+.tl-left .tl-card,
+.tl-right .tl-card {
+  width: calc(100% - 60px);
+  margin: 0 0 0 60px;
+  text-align: left;
+}
+@media (max-width: 768px) {
+  .tl-left .tl-card,
+  .tl-right .tl-card {
+    width: calc(100% - 54px);
+    margin-left: 54px;
+  }
+  .tl-node { left: 22px; }
+  .version-timeline::before { left: 22px; }
+}

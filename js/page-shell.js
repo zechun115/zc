@@ -86,7 +86,7 @@
     holder.setAttribute('aria-label', '本页导览');
     holder.innerHTML = '<span class="sec-nav-lead">本页导览</span>' +
       items.map(function (it, i) {
-        return '<a class="sec-nav-link" href="#' + it.id + '">' +
+        return '<a class="sec-nav-link" href="#' + it.id + '" title="' + it.label.replace(/"/g, '&quot;') + '">' +
           '<span class="sec-nav-count">' + (i + 1 < 10 ? '0' : '') + (i + 1) + '</span>' + it.label + '</a>';
       }).join('');
 
@@ -147,4 +147,57 @@
   } else {
     build();
   }
+})();
+
+
+// ==================== 导览条增强：溢出提示 + 当前项自动滚入视野 ====================
+// 适用于全站所有 .section-nav（含剧情页自建的 #storyNav）。
+// 不改变结构，只补：① 可横向滚动时右缘渐隐；② 滚动页面时把 active 胶囊滚进可视区。
+(function () {
+  'use strict';
+
+  function enhance(nav) {
+    if (!nav || nav.dataset.navPolished === '1') return;
+    nav.dataset.navPolished = '1';
+
+    function syncOverflow() {
+      var max = nav.scrollWidth - nav.clientWidth;
+      var canScroll = max > 2;
+      nav.classList.toggle('nav-overflow', canScroll);
+      nav.classList.toggle('nav-at-end', !canScroll || nav.scrollLeft >= max - 2);
+    }
+
+    nav.addEventListener('scroll', syncOverflow, { passive: true });
+    window.addEventListener('resize', syncOverflow, { passive: true });
+
+    var raf = null;
+    function keepActive() {
+      raf = null;
+      var a = nav.querySelector('.sec-nav-link.active');
+      if (!a) return;
+      var nr = nav.getBoundingClientRect();
+      var ar = a.getBoundingClientRect();
+      if (ar.left < nr.left + 64 || ar.right > nr.right - 12) {
+        var target = nav.scrollLeft + (ar.left - nr.left) - Math.max(64, (nr.width - ar.width) / 2);
+        if (nav.scrollTo) nav.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+        else nav.scrollLeft = Math.max(0, target);
+      }
+    }
+    window.addEventListener('scroll', function () {
+      if (raf) return;
+      raf = window.requestAnimationFrame(keepActive);
+    }, { passive: true });
+
+    syncOverflow();
+    setTimeout(syncOverflow, 200);
+    setTimeout(syncOverflow, 800);
+  }
+
+  function init() {
+    [].forEach.call(document.querySelectorAll('.section-nav'), enhance);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+  window.addEventListener('load', init);
 })();

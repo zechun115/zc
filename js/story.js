@@ -468,6 +468,7 @@ function renderVersionRegionMatrix() {
   // 中位数只使用评论有效值（含真实 0）；定义曲目数、有效 n、0 值数分别记录。
   const matrix = {};
   let maxVal = 0;
+  let minVal = Infinity;
   versions.forEach(v => {
     matrix[v] = {};
     regions.forEach(r => {
@@ -481,11 +482,16 @@ function renderVersionRegionMatrix() {
         zeroCount: vals.filter(x => x === 0).length
       };
       if (val !== null && val > maxVal) maxVal = val;
+      if (val !== null && val > 0 && val < minVal) minVal = val;
     });
   });
+  // 数值从 43 条到 4.3 万条、跨度约 1,000 倍：在线性比例下中段曲目会被压成同一档，
+  // 这里按对数位置分 5 档，让"极高 / 高 / 中 / 低"在颜色上真正拉开。
+  const logMax = maxVal > 0 ? Math.log(maxVal) : 0;
+  const logMin = isFinite(minVal) && minVal > 0 && minVal < maxVal ? Math.log(minVal) : logMax - 1;
 
-  let html = `<div class="story-heatmap" style="display:grid;grid-template-columns:68px repeat(${regions.length},1fr);gap:1px;background:var(--border);border-radius:12px;overflow:hidden;border:1.5px solid var(--border-gold);box-shadow:var(--shadow-sm);min-width:560px;">`;
-  html += `<div style="background:var(--surface-elevated);padding:12px 8px;font-size:12px;font-weight:600;text-align:center;color:var(--gold-light);">版本\\地区</div>`;
+  let html = `<div class="heatmap-scroll" style="overflow-x:auto;"><div class="story-heatmap" style="display:grid;grid-template-columns:68px repeat(${regions.length},1fr);gap:1px;background:var(--border);border-radius:12px;overflow:hidden;border:1.5px solid var(--border-gold);box-shadow:var(--shadow-sm);min-width:560px;">`;
+  html += `<div style="background:var(--surface-elevated);padding:12px 8px;font-size:11.5px;font-weight:600;text-align:center;color:var(--gold-light);white-space:nowrap;">版本\\地区</div>`;
   regions.forEach(r => {
     html += `<div style="background:var(--surface-elevated);padding:12px 8px;font-size:12px;font-weight:600;text-align:center;color:var(--gold-light);border-left:1px solid rgba(201,162,39,0.15);">${rName(r)}</div>`;
   });
@@ -495,17 +501,18 @@ function renderVersionRegionMatrix() {
     regions.forEach(r => {
       const cell = matrix[v][r];
       if (cell.defined === 0) {
-        html += `<div class="heatmap-cell heat-cell hlvl-0" data-v="0" title="v${v} ${rName(r)}：该版本此地区未定义剧情曲">无曲目</div>`;
+        html += `<div class="heatmap-cell heat-cell hlvl-0 is-empty" data-v="0" title="v${v} ${rName(r)}：该版本此地区未定义剧情曲"></div>`;
       } else if (cell.val === null) {
         html += `<div class="heatmap-cell heat-cell hlvl-0" data-v="0" title="v${v} ${rName(r)}：定义 ${cell.defined} 首，均无有效评论数">无数据</div>`;
       } else {
         const ratio = maxVal > 0 ? cell.val / maxVal : 0;
-        let lvl = ratio < 0.22 ? 1 : (ratio < 0.42 ? 2 : (ratio < 0.62 ? 3 : (ratio < 0.82 ? 4 : 5)));
+        const pos = cell.val > 0 && logMax > logMin ? (Math.log(cell.val) - logMin) / (logMax - logMin) : 0;
+        let lvl = pos < 0.22 ? 1 : (pos < 0.45 ? 2 : (pos < 0.66 ? 3 : (pos < 0.85 ? 4 : 5)));
         html += `<div class="heatmap-cell heat-cell hlvl-${lvl}" data-v="${Math.round(ratio * 100)}" title="v${v} ${rName(r)}：评论中位数 ${storyFmtK(cell.val)}；有效 n=${cell.n}/${cell.defined}（真实 0 值 ${cell.zeroCount} 首）">${storyFmtK(cell.val)}</div>`;
       }
     });
   });
-  html += '</div>';
+  html += '</div></div>';
   html += `<div class="legend legend-bottom" style="margin-top:12px;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
     <span style="font-size:11px;color:var(--text-tertiary);margin-right:6px;">相对评论强度</span>
     <span class="legend-item"><span class="legend-swatch" style="background:rgba(255,255,255,0.02);border:1px solid var(--border);"></span>无数据</span>
@@ -917,7 +924,7 @@ function renderStoryNav() {
     return { id: c.id, label };
   });
   holder.innerHTML = '<span class="sec-nav-lead">本页导览</span>' +
-    items.map((it, i) => `<a class="sec-nav-link" href="#${it.id}"><span class="sec-nav-count">${i + 1 < 10 ? '0' : ''}${i + 1}</span>${it.label}</a>`).join('');
+    items.map((it, i) => `<a class="sec-nav-link" href="#${it.id}" title="${it.label}"><span class="sec-nav-count">${i + 1 < 10 ? '0' : ''}${i + 1}</span>${it.label}</a>`).join('');
   holder.addEventListener('click', (e) => {
     const a = e.target.closest('a.sec-nav-link');
     if (!a) return;

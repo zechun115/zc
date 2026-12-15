@@ -1,22 +1,22 @@
 {
  "index.html": {
-  "height": 3226,
+  "height": 3221,
   "errors": []
  },
  "story.html": {
-  "height": 17874,
+  "height": 17346,
   "errors": []
  },
  "region.html": {
-  "height": 5439,
+  "height": 5433,
   "errors": []
  },
  "album.html": {
-  "height": 7637,
+  "height": 7632,
   "errors": []
  },
  "character.html": {
-  "height": 10381,
+  "height": 10374,
   "errors": []
  },
  "character-detail.html": {
@@ -24,9 +24,7 @@
   "errors": []
  },
  "insight.html": {
-  "height": 8706,
-  "errors": [
-   "LOG: Failed to load resource: net::ERR_NO_BUFFER_SPACE @0.0.1:8123/assets/img/elements/UI_Element_Rock.png"
-  ]
+  "height": 8635,
+  "errors": []
  }
 }
