@@ -48,7 +48,7 @@ function findStoryAlbumData(name) {
   return null;
 }
 
-// netease/cmt 为网易云评论数（千），biliK 为 B站相关视频播放量（千）；原始计数同时保留。
+// netease/cmt 为网易云评论数（千），biliK 为 B站对应视频播放量（千）；原始计数同时保留。
 const ST = ((typeof STORY_TRACKS !== 'undefined' ? STORY_TRACKS : null) || []).map(t => {
   const r = (typeof getRealByName === 'function') ? getRealByName(t.name) : null;
   const neteaseCmt = r && storyIsNumber(r.neteaseCmt) ? r.neteaseCmt : null;
@@ -76,12 +76,14 @@ const ST = ((typeof STORY_TRACKS !== 'undefined' ? STORY_TRACKS : null) || []).m
 // desc 只陈述本项目数据里能核实的曲目名与该版本专辑，不写数据外的剧情细节。
 const VERSION_EVENTS = {
   "1.6": { event: "版本 OST《珍珠之歌》发行", desc: "《珍珠之歌 The Shimmering Voyage》（68 首）收录《岩壑之崩》。", region: "liyue" },
-  "2.4": { event: "稻妻与海灯节双发行", desc: "《佚落迁忘之岛》（稻妻场景 OST，60 首）与《飞彩镌流年》EP（3 首）发行，收录《哀息之茧》《神女劈观·唤情》。", region: "inazuma" },
-  "3.0": { event: "须弥开放 · 两张专辑", desc: "《智妙明论之林》（须弥场景 OST，100 首）与《流星的轨迹》（53 首）发行，收录《和合大梦的曲调》《捕风的归客》《无神怜爱的雪国》《往冥府的安魂歌》。", region: "sumeru" },
+  "2.4": { event: "海灯节与稻妻主题发行", desc: "《飞彩镌流年》EP（3 首）收录《神女劈观·唤情》；《佚落迁忘之岛》（稻妻场景 OST，60 首）收录《哀息之茧》。", region: "liyue" },
+  "3.0": { event: "须弥开放 · 场景 OST", desc: "《智妙明论之林》（须弥场景 OST，100 首）发行，收录《和合大梦的曲调》。", region: "sumeru" },
   "4.0": { event: "枫丹开放", desc: "《白露澈明之泉》（枫丹场景 OST，96 首）发行，收录《咏歌与凯旋》。", region: "fontaine" },
   "4.2": { event: "《轻涟》EP 发行", desc: "EP《轻涟 La vaguelette》（2 首：原曲与伴奏版）收录《轻涟》。", region: "fontaine" },
   "5.0": { event: "纳塔开放", desc: "《炽炎交逐之原》（纳塔场景 OST，78 首）发行，收录《炽烈的还魂诗·众灵颂》。", region: "natlan" },
-  "7.0": { event: "至冬 EP 发行", desc: "《悯宥慈怜之垠》（至冬 EP，102 首）发行，收录《银昼寒光》《黑雪鹄的夜梦》《琴弦呀，琴弦》。", region: "snezhnaya" }
+  "6.5": { event: "6.5 版本PV「捕风的归客」", desc: "版本PV主题曲《捕风的归客》收录于持续更新的版本PV主题 OST《流星的轨迹》（专辑发布标记为 3.0，曲目随版本 PV 陆续追加）。", region: "mondstadt" },
+  "7.0": { event: "至冬篇开启", desc: "7.0 版本PV「无神怜爱的雪国」主题曲收录于《流星的轨迹》；至冬篇 EP《悯宥慈怜之垠》（102 首）收录《银昼寒光》《黑雪鹄的夜梦》《琴弦呀，琴弦》。", region: "snezhnaya" },
+  "7.1": { event: "7.1 版本PV「往冥府的安魂歌」", desc: "版本PV主题曲《往冥府的安魂歌》收录于《流星的轨迹》。", region: "snezhnaya" }
 };
 
 // ==================== 剧情音乐·人文注脚 ====================
@@ -132,21 +134,21 @@ const STORY_LORE = {
     feeling: "人声一层层叠上去，像火苗被风推着往上走。"
   },
   "捕风的归客": {
-    role: "《流星的轨迹》· 3.0",
-    theme: "官方原声",
-    story: "收录于《流星的轨迹 Footprints of the Traveler》（3.0，53 首）。",
+    role: "《流星的轨迹》· 6.5 版本PV主题曲",
+    theme: "版本PV主题曲 · 官方原声",
+    story: "收录于版本PV主题 OST《流星的轨迹 Footprints of the Traveler》（持续更新，53 首）；对应 6.5 版本PV「捕风的归客」（官方账号「原神」发布）。",
     feeling: "木管先探路，弦乐在后面慢慢把地平线铺开。"
   },
   "无神怜爱的雪国": {
-    role: "《流星的轨迹》· 3.0 · 7.0 版本 PV 同名",
-    theme: "官方原声 · 版本 PV 同名",
-    story: "收录于《流星的轨迹》（3.0，53 首）；7.0 版本 PV 亦以「无神怜爱的雪国」为题。",
+    role: "《流星的轨迹》· 7.0 版本PV主题曲",
+    theme: "版本PV主题曲 · 官方原声",
+    story: "收录于版本PV主题 OST《流星的轨迹》（53 首）；对应 7.0 版本PV「无神怜爱的雪国」（官方账号「原神」发布）。",
     feeling: "冷冽的开场，像推开门就是一整片没有回声的雪。"
   },
   "往冥府的安魂歌": {
-    role: "《流星的轨迹》· 3.0 · 7.1 版本 PV 同名",
-    theme: "官方原声 · 版本 PV 同名",
-    story: "收录于《流星的轨迹》（3.0，53 首）；7.1 版本 PV 亦以「往冥府的安魂歌」为题。",
+    role: "《流星的轨迹》· 7.1 版本PV主题曲",
+    theme: "版本PV主题曲 · 官方原声",
+    story: "收录于版本PV主题 OST《流星的轨迹》（53 首）；对应 7.1 版本PV「往冥府的安魂歌」（官方账号「原神」发布）。",
     feeling: "低音持续往下沉，旋律却始终留着一线向上的光。"
   },
   "银昼寒光": {
@@ -172,10 +174,10 @@ const STORY_LORE = {
 // ==================== 版本时间轴数据（真实指标驱动） ====================
 // 各版本上线时间与主题事件（官方公开版本节点），用于时间轴排序与事件标注
 // 曲目、网易云评论、B站播放等指标全部在渲染时从 ST（真实采集数据）中读取，不预设任何模拟值
+// 日期取该版本剧情曲所属官方专辑的发行月份（来源：ALBUMS.releaseDate）
 const VERSION_DATES = {
-  '1.2':'2020-12','1.5':'2021-04','2.4':'2022-01','2.5':'2022-02','3.0':'2022-08',
-  '4.2':'2023-11','4.3':'2023-12','5.0':'2024-08','6.0':'2025-04','6.4':'2025-10',
-  '6.7':'2026-06','7.0':'2026-08','7.1':'2026-09'
+  '1.6':'2021-07','2.4':'2022-01','3.0':'2022-10','4.0':'2023-10','4.2':'2023-11',
+  '5.0':'2024-10','6.5':'2026-03','7.0':'2026-09','7.1':'2026-10'
 };
 
 (function () {
@@ -210,7 +212,7 @@ function renderStoryKpis() {
   const cards = [
     { icon: 'assets/img/deco/UI_ItemIcon_210.png', v: defined, l: '剧情曲定义数', tip: 'STORY_TRACKS 中定义的剧情曲总数' },
     { icon: 'assets/img/items/UI_ItemIcon_112001.png', v: cmtValid.length, l: '评论有效 n', tip: `网易云评论有实测值的曲目数${defined > cmtValid.length ? `（缺失 ${defined - cmtValid.length} 首不按 0 计）` : ''}` },
-    { icon: 'assets/img/deco/UI_NameCardIcon_0.png', v: playValid.length, l: 'B站播放有效 n', tip: 'B站相关视频有实测播放量的曲目数' },
+    { icon: 'assets/img/deco/UI_NameCardIcon_0.png', v: playValid.length, l: 'B站播放有效 n', tip: 'B站有对应同曲视频（官方账号优先，其次原曲投稿）的曲目数' },
     { icon: 'assets/img/items/UI_ItemIcon_202.png', v: fmt(cmtSum), l: '评论总量', tip: `仅累计 ${cmtValid.length} 首有效样本；总播放 ${playSum ? fmt(playSum) : '—'}` },
     { icon: 'assets/img/items/UI_ItemIcon_201.png', v: versions, l: '覆盖版本数', tip: `红心实测 ${favValid.length} 首（客户端 UI 粗粒度标签）` },
     { icon: 'assets/img/deco/UI_ItemIcon_105.png', v: medCmt === null ? '—' : fmt(Math.round(medCmt)), l: '评论中位数', tip: `全样本 ${cmtValid.length} 首有效评论的中位数，代表典型水平` }
@@ -250,9 +252,11 @@ function renderStoryConclusions() {
   const noCmt = defined - cmtValid.length;
   const noPlay = defined - playValid.length;
   const both = ST.filter(t => storyIsNumber(t.neteaseCmt) && storyIsNumber(t.biliPlay)).length;
-  push('两个平台的覆盖范围不对齐，不能交叉填充',
-    `${defined} 首剧情曲中，评论有效 <em>${cmtValid.length}</em> 首（缺失 ${noCmt} 首）、B站播放有效 <em>${playValid.length}</em> 首（缺失 ${noPlay} 首），两项同时有效仅 <em>${both}</em> 首。` +
-    `缺失一律显示“—”而不按 0 处理，评论榜与播放榜也各自只在其有效样本内排序；两榜名次不能互相比较或拼合。`);
+  push(noCmt || noPlay ? '两个平台的覆盖范围不对齐，不能交叉填充' : '两个平台在全部剧情曲上都有实测值，但不可互相换算',
+    `${defined} 首剧情曲中，评论有效 <em>${cmtValid.length}</em> 首（缺失 ${noCmt} 首）、B站对应视频播放有效 <em>${playValid.length}</em> 首（缺失 ${noPlay} 首），两项同时有效 <em>${both}</em> 首。` +
+    (noCmt || noPlay
+      ? `缺失一律显示“—”而不按 0 处理，评论榜与播放榜也各自只在其有效样本内排序；两榜名次不能互相比较或拼合。`
+      : `样本完全重叠，但评论衡量的是网易云单曲页的互动，B站播放衡量的是该曲对应视频（官方同曲视频优先）的播放，两者不是同一件事，名次差异只描述注意力落点不同。`));
 
   const byVersion = {};
   cmtValid.forEach(t => { byVersion[t.version] = (byVersion[t.version] || 0) + 1; });
@@ -289,7 +293,7 @@ function renderStoryConclusions() {
 
 
 // ====== 各版本剧情曲评论中位数（对数刻度点阵） ======
-// 为什么用点阵 + 对数：7 个版本的中位数从 43 条到 22,900 条，跨度约 500 倍。
+// 为什么用点阵 + 对数：9 个版本的中位数从 43 条到 22,892 条，跨度约 530 倍。
 // 线性柱状图会把 5 个版本压成贴地的细线，无法比较；点阵只编码"位置"，对数轴让每个量级都看得见，
 // 且不产生"柱高 = 面积"的误导。刻度上标注的是真实条数，读数不依赖换算。
 function renderVersionTrend() {
@@ -441,8 +445,8 @@ function renderVersionHotspots() {
         <div class="vh-panel-value">${fmt(t.neteaseCmt)}</div>
         <div class="vh-panel-sub">全样本中位数 ${heatRatio} 倍 · 分位 ${pct === null ? '—' : 'P' + pct.toFixed(0)}</div>
         <div class="vh-panel-row">
-          <span>B站相关视频播放</span>
-          <b class="vh-bili"${storyIsNumber(t.biliPlay) ? '' : ' title="已逐首核实：B站没有标题含该曲名的音乐视频，缺失不按 0 处理"'}><img src="assets/img/deco/UI_NameCardIcon_0.png" alt="" onerror="this.style.display=\'none\'"/>${storyIsNumber(t.biliPlay) ? fmt(t.biliPlay) : '—'}</b>
+          <span>B站对应视频播放</span>
+          <b class="vh-bili"${storyIsNumber(t.biliPlay) ? '' : ' title="未找到符合口径的B站同曲视频（官方同曲视频优先，其次原曲投稿），缺失不按 0 处理"'}><img src="assets/img/deco/UI_NameCardIcon_0.png" alt="" onerror="this.style.display=\'none\'"/>${storyIsNumber(t.biliPlay) ? fmt(t.biliPlay) : '—'}</b>
         </div>
         <div class="vh-panel-row">
           <span>网易云评论</span>
@@ -613,17 +617,19 @@ function renderStoryBars() {
     document.getElementById('rkNote').innerHTML =
       `有效样本 n=${list.length}${missing ? `；另有 ${missing} 首缺该项实测值，不参与排序、不按 0 计入` : ''}。` +
       `柱上数值为实测原始值；${scale === 'sqrt' ? '柱长经平方根压缩，不能按长度比例直接读倍数，倍数以数值为准。' : '柱长与数值成正比，可直接目测倍数，但极小值会被压得几乎不可见。'}` +
-      `红心为网易云客户端 UI 粗粒度标签（999+/1w+/10w+），仅作辅助信息。`;
+      `红心为网易云客户端 UI 粗粒度标签（999+/1w+/10w+），仅作辅助信息。B站播放为「对应同曲视频」的播放量：官方账号（原神 / HOYO-MiX）发布的剧情PV、版本PV、OST宣传MV优先，其次该曲原声投稿，不采信翻唱与二创合集。`;
 
     el.querySelectorAll('.rk-row').forEach(row => {
       const t = list[+row.dataset.i];
+      const bv = (typeof STORY_BILI_VIDEO !== 'undefined') ? STORY_BILI_VIDEO[t.name] : null;
       row.addEventListener('mouseenter', (e) => {
         storyShowTip(e.clientX, e.clientY, {
           title: `《${t.name}》 v${t.version}`,
           items: [
             ['地区', rName(t.region)],
             ['网易云评论', storyIsNumber(t.neteaseCmt) ? fmt(t.neteaseCmt) : '—'],
-            ['B站播放', storyIsNumber(t.biliPlay) ? fmt(t.biliPlay) : '—'],
+            ['B站对应视频', storyIsNumber(t.biliPlay) ? fmt(t.biliPlay) : '—'],
+            ['B站视频类型', bv ? (bv.type + ' · ' + bv.author) : '—'],
             ['网易云红心', t.fav || '—'],
             ['专辑', storyAlbumShort(t.name) || '—']
           ]
@@ -698,7 +704,7 @@ function renderRankShift() {
       <span><i style="background:#4AD9D9;"></i>网易云排名更靠前</span>
       <span style="margin-left:auto;color:var(--text-quaternary);">共 ${rows.length} 首两平台都有实测值的曲目，其中 ${samePlace} 首名次相同 · 最长条 = 名次差 ${maxAbs}</span>
     </div>
-    <div class="ds-note" style="margin-top:10px;">名次由本页这 ${rows.length} 首曲目内部排定，不是全站榜单。B站播放来自"曲名 + 原神"的最相关视频，二创、演奏与官方 PV 都会汇入同一条记录；网易云评论则更贴近单曲页的互动。两边衡量的不是同一件事，名次差只能说明"两个平台的注意力落点不同"，不能据此判断哪首更受欢迎，也不构成因果。</div>`;
+    <div class="ds-note" style="margin-top:10px;">名次由本页这 ${rows.length} 首曲目内部排定，不是全站榜单。B站播放取该曲对应的同曲视频（官方账号发布的剧情PV、版本PV或OST宣传MV优先，其次原曲投稿）；网易云评论则更贴近单曲页的互动。两边衡量的不是同一件事，名次差只能说明"两个平台的注意力落点不同"，不能据此判断哪首更受欢迎，也不构成因果。</div>`;
 
   el.querySelectorAll('.dv-row').forEach((row, i) => {
     const x = data[i];
@@ -738,13 +744,21 @@ function renderDossier() {
     const albumName = album.name.replace(/^原神-/, '');
     const pct = Math.round((idx + 1) / count * 100);
     const typeName = TYPE[album.type] || album.type || '专辑';
+    // 《流星的轨迹》是持续更新的版本PV主题OST：专辑首发标记 3.0，但单曲按各自版本PV标注
+    const rolling = album.type === 'version' && album.region === null && String(album.version) !== String(x.t.version);
+    const verChips = rolling
+      ? `<span class="dd-chip">v${x.t.version} 版本PV</span><span class="dd-chip">专辑首发 v${album.version}</span>`
+      : `<span class="dd-chip">v${album.version || x.t.version}</span>`;
+    const dateChip = rolling
+      ? `${album.releaseDate || '—'} 专辑首版`
+      : `${album.releaseDate || '—'} 发行`;
     return `<div class="dd-card" style="--rk-color:${rColor(x.t.region)}">
         <div class="dd-name">《${x.t.name}》</div>
         <div class="dd-album">${albumName}</div>
         <div class="dd-meta">
           <span class="dd-chip is-type">${typeName}</span>
-          <span class="dd-chip">v${album.version || x.t.version}</span>
-          <span class="dd-chip">${album.releaseDate || '—'} 发行</span>
+          ${verChips}
+          <span class="dd-chip">${dateChip}</span>
           <span class="dd-chip">曲序 ${idx + 1} / ${count}</span>
         </div>
         <div class="dd-progress"><span style="width:${pct}%"></span></div>
@@ -756,7 +770,7 @@ function renderDossier() {
   const lastDate = sorted[sorted.length - 1].hit.album.releaseDate || '';
 
   el.innerHTML = `<div class="dossier">${cards}</div>
-    <div class="ds-note" style="margin-top:12px;">曲目与专辑的对应关系直接取自官方专辑曲目表（先按同名、再按中文曲名前缀匹配，与页面指标同一套规则），曲序为该曲在专辑中的位置，进度条表示"曲目在专辑中的相对位置"而不是热度。${firstDate && lastDate ? `这 ${sorted.length} 首曲目分布在 ${firstDate} 至 ${lastDate} 发行的专辑里。` : ''}</div>`;
+    <div class="ds-note" style="margin-top:12px;">曲目与专辑的对应关系直接取自官方专辑曲目表（先按同名、再按中文曲名前缀匹配，与页面指标同一套规则），曲序为该曲在专辑中的位置，进度条表示"曲目在专辑中的相对位置"而不是热度。${firstDate && lastDate ? `这 ${sorted.length} 首曲目分布在 ${firstDate} 至 ${lastDate} 发行的专辑里。` : ''}其中《流星的轨迹》是持续更新的版本PV主题OST（专辑 2022-09-19 首版、标记 v3.0），《捕风的归客》《无神怜爱的雪国》《往冥府的安魂歌》随 6.5 / 7.0 / 7.1 版本PV追加，故版本与发行时间按各自版本PV标注。</div>`;
 }
 
 function renderStoryVsChar() {
@@ -835,7 +849,7 @@ function renderStoryLore() {
         `《${topCmt.name}》 · v${topCmt.version} · ${rName(topCmt.region)}`,
         `在 ${cmtValid.length} 首评论有效的剧情曲中位列第 1。` + (STORY_LORE[topCmt.name] ? `<span class="coord-quote">「${STORY_LORE[topCmt.name].feeling}」</span>` : ''),
         rColor(topCmt.region)) : ''}
-      ${topPlay ? coordCard('B站相关视频播放最高', fmt(topPlay.biliPlay),
+      ${topPlay ? coordCard('B站对应视频播放最高', fmt(topPlay.biliPlay),
         `《${topPlay.name}》 · v${topPlay.version} · ${rName(topPlay.region)}`,
         `在 ${playValid.length} 首播放有效的剧情曲中位列第 1。` + (STORY_LORE[topPlay.name] ? `<span class="coord-quote">「${STORY_LORE[topPlay.name].feeling}」</span>` : ''),
         rColor(topPlay.region)) : ''}
@@ -946,11 +960,15 @@ function renderStoryTable() {
 
   el.innerHTML = sorted.map((t, i) => {
     const ad = t.albumData;
+    const bv = (typeof STORY_BILI_VIDEO !== 'undefined') ? STORY_BILI_VIDEO[t.name] : null;
+    const escA = v => String(v || '').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    const biliHref = bv ? ('https://www.bilibili.com/video/' + bv.bvid) : (ad ? ad.bilibiliUrl : '');
+    const biliTip = bv ? `B站 · ${bv.type}：${bv.title}（UP主 ${bv.author}）` : 'B站';
     const platformLinks = ad ? `
       <td>
         <div style="display:flex;gap:3px;">
           ${ad.neteaseUrl ? `<a href="${ad.neteaseUrl}" target="_blank" rel="noopener" style="color:#FE2C55;font-size:11px;text-decoration:none;" title="网易云"><img src="assets/img/items/UI_ItemIcon_112001.png" style="width:11px;height:11px;vertical-align:-1px;" onerror="this.style.display='none'"/></a>` : ''}
-          ${ad.bilibiliUrl ? `<a href="${ad.bilibiliUrl}" target="_blank" rel="noopener" style="color:#FB7299;font-size:11px;text-decoration:none;" title="B站"><img src="assets/img/deco/UI_NameCardIcon_0.png" style="width:11px;height:11px;vertical-align:-1px;" onerror="this.style.display='none'"/></a>` : ''}
+          ${biliHref ? `<a href="${biliHref}" target="_blank" rel="noopener" style="color:#FB7299;font-size:11px;text-decoration:none;" title="${escA(biliTip)}"><img src="assets/img/deco/UI_NameCardIcon_0.png" style="width:11px;height:11px;vertical-align:-1px;" onerror="this.style.display='none'"/></a>` : ''}
         </div>
       </td>` : '<td>—</td>';
 
@@ -968,7 +986,7 @@ function renderStoryTable() {
       <td style="font-size:11px;">
         ${t.fav ? `<span style="color:#E2556E;" title="网易云红心/收藏数（客户端 UI 显示值）">红心${t.fav}</span> ` : ''}${storyIsNumber(t.neteaseCmt) ? `<span style="color:#FE2C55;"><img src="assets/img/items/UI_ItemIcon_112001.png" style="width:11px;height:11px;vertical-align:-1px;" onerror="this.style.display='none'"/>评${fmt(t.neteaseCmt)}</span>` : '<span style="color:var(--text-quaternary);">评论缺失</span>'}
       </td>
-      <td>${storyIsNumber(t.biliPlay) ? fmt(t.biliPlay) : '<span style="color:var(--text-quaternary);" title="已逐首核实：B站没有标题含该曲名的音乐视频">—</span>'}</td>
+      <td title="${escA(bv ? bv.type + '：' + bv.title + '（' + bv.author + '）' : '未找到符合口径的B站同曲视频')}">${storyIsNumber(t.biliPlay) ? fmt(t.biliPlay) : '<span style="color:var(--text-quaternary);">—</span>'}</td>
       ${platformLinks}
     </tr>`;
   }).join('');
@@ -1064,8 +1082,8 @@ function renderVersionTimeline() {
           </div>
           <div class="tl-metric">
             <div class="tl-metric-header">
-              <span class="tl-metric-label" style="font-size:11px;color:var(--text-tertiary);">B站相关视频播放
-                <span class="tl-metric-src" title="来源：bilibili.com「原神 + 曲名」搜索最相关视频播放量（真实）"
+              <span class="tl-metric-label" style="font-size:11px;color:var(--text-tertiary);">B站对应视频播放
+                <span class="tl-metric-src" title="来源：B站该曲对应视频播放量（官方同曲视频优先，其次原曲投稿）"
                       style="font-size:9px;padding:1px 4px;border-radius:4px;background:rgba(251,114,153,0.08);color:#FB7299;font-weight:600;margin-left:3px;">
                   <img src="assets/img/deco/UI_NameCardIcon_0.png" style="width:8px;height:8px;vertical-align:-1px;" onerror="this.style.display='none'"/>B站
                 </span>
@@ -1082,7 +1100,7 @@ function renderVersionTimeline() {
           <div>
             <span>剧情曲评论中位数 ${median === null ? '—' : fmt(Math.round(median))}（n=${heats.length}）</span>
           </div>
-          <div class="tl-source" style="font-size:10px;color:var(--text-quaternary);">数据来源：网易云音乐单曲评论 · B站相关视频播放（均为实测）</div>
+          <div class="tl-source" style="font-size:10px;color:var(--text-quaternary);">数据来源：网易云音乐单曲评论 · B站对应视频播放（均为实测）</div>
         </div>
       </div>
     </div>`;

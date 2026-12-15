@@ -355,22 +355,48 @@ const ELEMENT_COLORS = {
  *   2026-12-14 校正：删除无法在官方发行中核实的曲名（地点名 / 专辑名 / 自拟标题），
  *   只保留官方专辑曲目，曲名一律用官方原名，版本取该曲所属专辑版本。
  * ════════════════════════════════════════════════════════════════ */
-// 剧情音乐（2026-12-14 校正：仅保留可在官方专辑中逐条核实的曲目，曲名用官方原名）
+// 剧情音乐（2026-12-14 校正；2026-12-15 复核版本归属）
+// 版本＝曲目所属官方专辑的版本；《流星的轨迹》是持续更新的版本PV主题OST（专辑发布版标记 3.0），
+// 其中《捕风的归客》《无神怜爱的雪国》《往冥府的安魂歌》分别对应 6.5 / 7.0 / 7.1 版本PV，按各自版本标注。
 const STORY_TRACKS = [
-  { name: "神女劈观·唤情", region: "liyue", version: "2.4" },
-  { name: "轻涟", region: "fontaine", version: "4.2" },
   { name: "岩壑之崩", region: "liyue", version: "1.6" },
+  { name: "神女劈观·唤情", region: "liyue", version: "2.4" },
   { name: "哀息之茧", region: "inazuma", version: "2.4" },
   { name: "和合大梦的曲调", region: "sumeru", version: "3.0" },
   { name: "咏歌与凯旋", region: "fontaine", version: "4.0" },
+  { name: "轻涟", region: "fontaine", version: "4.2" },
   { name: "炽烈的还魂诗·众灵颂", region: "natlan", version: "5.0" },
-  { name: "捕风的归客", region: "mondstadt", version: "3.0" },
-  { name: "无神怜爱的雪国", region: "snezhnaya", version: "3.0" },
-  { name: "往冥府的安魂歌", region: "snezhnaya", version: "3.0" },
+  { name: "捕风的归客", region: "mondstadt", version: "6.5" },
+  { name: "无神怜爱的雪国", region: "snezhnaya", version: "7.0" },
   { name: "银昼寒光", region: "snezhnaya", version: "7.0" },
   { name: "黑雪鹄的夜梦", region: "snezhnaya", version: "7.0" },
-  { name: "琴弦呀，琴弦", region: "snezhnaya", version: "7.0" }
+  { name: "琴弦呀，琴弦", region: "snezhnaya", version: "7.0" },
+  { name: "往冥府的安魂歌", region: "snezhnaya", version: "7.1" }
 ];
+
+/* ════════════════════════════════════════════════════════════════
+ * STORY_BILI_VIDEO 剧情曲 ↔ B站对应视频（2026-12-15 逐首人工核对）
+ *   口径：官方账号（原神 / HOYO-MiX）发布的同曲视频优先——官方视频标题常与网易云曲名不同
+ *         （如网易云《神女劈观·唤情》对应官方剧情PV《神女劈观》、《轻涟》对应官方剧情PV《轻涟》、
+ *          《咏歌与凯旋》对应官方 OST 宣传 MV、版本PV主题曲对应同名版本PV）；
+ *         官方没有同曲视频的曲目，取该曲原声投稿/试听/现场演奏，不采信翻唱、二创合集与攻略视频。
+ *   每条的 bvid / 视频标题 / UP主 / 播放量见 tools/_story_bili_curated.json，可逐条打开核实。
+ * ════════════════════════════════════════════════════════════════ */
+const STORY_BILI_VIDEO = {
+  "岩壑之崩": { bvid: "BV1d8411a7na", title: "燃爆！圣彼得堡原神交响音乐会现场【若陀龙王主题曲 岩壑之崩】", author: "托利亞", type: "现场演奏", play: 971929 },
+  "神女劈观·唤情": { bvid: "BV1kS4y1T7kK", title: "《原神》剧情PV-「神女劈观」", author: "原神", type: "官方剧情PV", play: 38247824 },
+  "哀息之茧": { bvid: "BV1HN411C7Zq", title: "双语｜Chrysalis Suspirii 哀息之茧", author: "silomia", type: "原曲投稿", play: 7286 },
+  "和合大梦的曲调": { bvid: "BV12V4y1U7Bt", title: "Melody of Brave Seeds 和合大梦的曲调", author: "silomia", type: "原曲投稿", play: 24805 },
+  "咏歌与凯旋": { bvid: "BV1pF411U7mn", title: "「咏歌与凯旋」：《原神》枫丹篇OST宣传MV", author: "原神", type: "官方OST MV", play: 2338178 },
+  "轻涟": { bvid: "BV1Jg4y197YW", title: "《原神》剧情PV-「轻涟」", author: "原神", type: "官方剧情PV", play: 21360857 },
+  "炽烈的还魂诗·众灵颂": { bvid: "BV1xD1zY3EyD", title: "双语｜炽烈的还魂诗·众灵颂 Ode of Resurrection Doxology", author: "silomia", type: "原曲投稿", play: 2954 },
+  "捕风的归客": { bvid: "BV1mpcezbE1i", title: "《原神》「空月之歌·变奏」版本PV：「捕风的归客」", author: "原神", type: "官方版本PV", play: 2672436 },
+  "无神怜爱的雪国": { bvid: "BV1EpGA6uEDX", title: "《原神》7.0版本PV：「无神怜爱的雪国」", author: "原神", type: "官方版本PV", play: 4352739 },
+  "银昼寒光": { bvid: "BV16AaT6KEX3", title: "银昼寒光 A Day Filled With Frigid Light", author: "silomia", type: "原曲投稿", play: 2340 },
+  "黑雪鹄的夜梦": { bvid: "BV1cAaT6TEXE", title: "黑雪鹄的夜梦 Dream of the Black Snow Swan", author: "silomia", type: "原曲投稿", play: 5115 },
+  "琴弦呀，琴弦": { bvid: "BV1vUe76AEvL", title: "《原神》至冬堡夜晚主题曲「琴弦呀，琴弦」百万级录音棚试听", author: "JLRS-jayfm", type: "原曲试听", play: 930285 },
+  "往冥府的安魂歌": { bvid: "BV1yuY96rEL7", title: "《原神》7.1版本PV：「往冥府的安魂歌」", author: "原神", type: "官方版本PV", play: 3759385 }
+};
 
 // 地区音乐（含版本信息）
 /* ════════════════════════════════════════════════════════════════
@@ -6287,6 +6313,9 @@ const TRACK_EXTRA = {};
  *   null 表示多档关键词下确无标题匹配视频，前端留空显示 —，绝不估算或填充。
  *   2026-12-14：对 199 首 null 逐首重新严格搜索（标题须含曲名且为音乐视频），补齐 198 首；
  *   剩余 1 首确无标题匹配的音乐视频，保持 null。补采明细见 tools/_gap_fill_applied.json。
+ *   2026-12-15：逐首复核 13 首剧情曲的 B站对应关系。原先按曲名硬匹配，导致《神女劈观·唤情》命中俄语翻唱（513）、
+ *   《轻涟》命中英文翻唱（7.4 万）、《流星的轨迹》曲目把版本PV或合集误记为 3.0 专辑曲。现改为
+ *   「官方同曲视频优先（含剧情PV/版本PV/OST宣传MV），否则取该曲原声投稿」，明细见 STORY_BILI_VIDEO 与 tools/_story_bili_curated.json。
  */
 const TRACK_REAL = {
   "1455706951": {
@@ -7406,7 +7435,7 @@ const TRACK_REAL = {
   },
   "1861578703": {
     "neteaseCmt": 15012,
-    "biliPlay": 4861,
+    "biliPlay": 971929,
     "neteaseFav": "10w+"
   },
   "1861578765": {
@@ -7846,7 +7875,7 @@ const TRACK_REAL = {
   },
   "1910911958": {
     "neteaseCmt": 43303,
-    "biliPlay": 513,
+    "biliPlay": 38247824,
     "neteaseFav": "100w+"
   },
   "1910966474": {
@@ -8256,7 +8285,7 @@ const TRACK_REAL = {
   },
   "1937114515": {
     "neteaseCmt": 2481,
-    "biliPlay": 41722,
+    "biliPlay": 7286,
     "neteaseFav": "1w+"
   },
   "1937114528": {
@@ -10611,7 +10640,7 @@ const TRACK_REAL = {
   },
   "2085833561": {
     "neteaseCmt": 1673,
-    "biliPlay": 2333386,
+    "biliPlay": 2338178,
     "neteaseFav": "1w+"
   },
   "2085833562": {
@@ -10881,7 +10910,7 @@ const TRACK_REAL = {
   },
   "2100334024": {
     "neteaseCmt": 10114,
-    "biliPlay": 74127,
+    "biliPlay": 21360857,
     "neteaseFav": "10w+"
   },
   "2106464965": {
@@ -12481,7 +12510,7 @@ const TRACK_REAL = {
   },
   "2635292784": {
     "neteaseCmt": 139,
-    "biliPlay": 2888,
+    "biliPlay": 2954,
     "neteaseFav": "999+"
   },
   "2635292785": {
@@ -14466,7 +14495,7 @@ const TRACK_REAL = {
   },
   "3348530646": {
     "neteaseCmt": 55,
-    "biliPlay": 2666249,
+    "biliPlay": 2672436,
     "neteaseFav": "999+"
   },
   "3358779439": {
@@ -15426,12 +15455,12 @@ const TRACK_REAL = {
   },
   "3437729506": {
     "neteaseCmt": 142,
-    "biliPlay": 798,
+    "biliPlay": 5115,
     "neteaseFav": "999+"
   },
   "3437729507": {
     "neteaseCmt": 1035,
-    "biliPlay": 57539,
+    "biliPlay": 930285,
     "neteaseFav": "1w+"
   },
   "3437729508": {
@@ -15621,7 +15650,7 @@ const TRACK_REAL = {
   },
   "3437730045": {
     "neteaseCmt": 152,
-    "biliPlay": 2320,
+    "biliPlay": 2340,
     "neteaseFav": "999+"
   },
   "3437730046": {
@@ -15836,12 +15865,12 @@ const TRACK_REAL = {
   },
   "3417762515": {
     "neteaseCmt": 130,
-    "biliPlay": 2462997,
+    "biliPlay": 4352739,
     "neteaseFav": "999+"
   },
   "3438690348": {
     "neteaseCmt": 43,
-    "biliPlay": 3726332,
+    "biliPlay": 3759385,
     "neteaseFav": "999+"
   },
   "3455084118": {

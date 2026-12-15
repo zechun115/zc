@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="css/ui-polish.css?v=20261210p">
 <link rel="stylesheet" href="css/reading.css?v=20261210c">
 <link rel="stylesheet" href="css/visual.css?v=20261214c">
-<link rel="stylesheet" href="css/unify.css?v=20261214a">
+<link rel="stylesheet" href="css/unify.css?v=20261215a">
 <!-- 页面预加载：优化导航切换体验 -->
 <link rel="prefetch" href="index.html">
 <link rel="prefetch" href="character.html">
@@ -98,35 +98,35 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
   <!-- 版本评论快照：对数点阵 -->
   <div class="card">
     <h3>各版本评论中位数 · 对数点阵 <span class="method-tag">版本聚合比较</span></h3>
-    <p class="subtitle">先在每个版本内取“有有效评论数”的剧情曲，再计算该版本评论中位数。7 个版本的中位数相差约 500 倍，线性柱状图会把多数版本压成一条贴地的细线，所以这里改用对数刻度点阵：只编码位置、不编码面积，横轴等距代表 10 倍量级差，刻度上标的是真实条数。所有指标来自同一次采集快照，不表示版本上线后的时间演化。</p>
+    <p class="subtitle">先在每个版本内取“有有效评论数”的剧情曲，再计算该版本评论中位数。9 个版本的中位数从 43 条到 2.29 万条、相差约 530 倍，线性柱状图会把多数版本压成一条贴地的细线，所以这里改用对数刻度点阵：只编码位置、不编码面积，横轴等距代表 10 倍量级差，刻度上标的是真实条数。所有指标来自同一次采集快照，不表示版本上线后的时间演化。</p>
     <div id="versionTrend"></div>
   </div>
 
   <!-- 版本热点解读 -->
   <div class="card">
     <h3>各版本评论最高剧情曲 <span class="method-tag">有效样本内比较</span></h3>
-    <p class="subtitle">只在各版本“评论数有效”的剧情曲中选取最高者，比较其相对全样本<strong>中位数</strong>的倍数与百分位；缺失值不参与最高值比较。卡片同时展示网易云红心标签与 B站播放（缺失则明确标注）。版本事件仅作背景说明，不代表版本整体质量或传播因果。</p>
+    <p class="subtitle">只在各版本“评论数有效”的剧情曲中选取最高者，比较其相对全样本<strong>中位数</strong>的倍数与百分位；缺失值不参与最高值比较。卡片同时展示网易云红心标签与 B站对应视频播放（官方账号同曲视频优先；缺失则明确标注）。版本事件仅作背景说明，不代表版本整体质量或传播因果。</p>
     <div id="versionHotspots" style="margin-top:16px;"></div>
   </div>
 
   <!-- 版本时间轴·实测指标 -->
   <div class="card">
     <h3>版本音乐时间轴 · 实测指标 <span class="method-tag">分位比较</span></h3>
-    <p class="subtitle">沿版本顺序排列各版本代表剧情曲的<strong>当前评论快照</strong>与 B站相关视频播放；分位标签表示该曲在全部有效剧情曲样本中的位置。数值为单次采集，缺失值显示“—”，不使用模拟舆论或估算指数。剧情曲清单只保留能在官方专辑中逐条核实的曲目（2026-12-14 校正），清单外不再混入地点名或自拟标题；缺失项一律留空，不借用攻略、任务或合集视频的播放量。</p>
+    <p class="subtitle">沿版本顺序排列各版本代表剧情曲的<strong>当前评论快照</strong>与 B站对应视频播放；分位标签表示该曲在全部有效剧情曲样本中的位置。数值为单次采集，缺失值显示“—”，不使用模拟舆论或估算指数。剧情曲清单只保留能在官方专辑中逐条核实的曲目（2026-12-14 校正），清单外不再混入地点名或自拟标题；B站播放取该曲对应的同曲视频（官方账号发布的剧情PV、版本PV、OST宣传MV优先，其次原曲投稿），不借用翻唱、二创合集或同名版本PV误配的播放量。</p>
     <div class="version-timeline" id="versionTimeline"></div>
   </div>
 
   <!-- 剧情曲排行：双指标横向柱状图 -->
   <div class="card">
     <h3>剧情曲排行 · 两个平台各看一次 <span class="method-tag">可切换指标与刻度</span></h3>
-    <p class="subtitle">评论从 43 条到 4.3 万、播放从 798 到 372 万，都是长尾分布：直接画等比柱，末尾几首会细得看不见。默认用<strong>平方根压缩</strong>的柱长看清量级次序，数值始终是实测原值；切到“等比”可看真实比例。评论与播放衡量的是不同平台的互动，切换指标时排序会变，这不是数据不一致，而是两件事。</p>
+    <p class="subtitle">评论从 43 条到 4.3 万、B站对应视频播放从 2,340 到 3,825 万，都是长尾分布：直接画等比柱，末尾几首会细得看不见。默认用<strong>平方根压缩</strong>的柱长看清量级次序，数值始终是实测原值；切到“等比”可看真实比例。评论与播放衡量的是不同平台的互动，切换指标时排序会变，这不是数据不一致，而是两件事。</p>
     <div id="storyBars" style="margin-top:8px;"></div>
   </div>
 
   <!-- 两平台排名错位 -->
   <div class="card">
     <h3>两个平台的排名错位 <span class="method-tag">名次差 · 描述性</span></h3>
-    <p class="subtitle">同一批曲目，在“网易云评论”和“B站相关视频播放”里的名次并不一致。下图以本页两平台都有实测值的曲目为样本，把两个名次相减：向左（红）表示 B站排名更靠前，向右（青）表示网易云排名更靠前，长度就是名次差。名次差不是质量差，只说明两个平台把注意力放在不同的地方。</p>
+    <p class="subtitle">同一批曲目，在“网易云评论”和“B站对应视频播放”里的名次并不一致。下图以本页两平台都有实测值的曲目为样本，把两个名次相减：向左（红）表示 B站排名更靠前，向右（青）表示网易云排名更靠前，长度就是名次差。名次差不是质量差，只说明两个平台把注意力放在不同的地方。</p>
     <div id="rankShift" style="margin-top:14px;"></div>
   </div>
 
@@ -169,6 +169,7 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
         <tbody id="storyTable"></tbody>
       </table>
     </div>
+    <div class="ds-note" style="margin-top:10px;">B站播放取该曲对应的同曲视频：官方账号（原神 / HOYO-MiX）发布的剧情PV、版本PV、OST宣传MV优先，官方没有同曲视频时取该曲原声投稿 / 试听 / 现场演奏；不采信翻唱、二创合集与攻略视频。网易云曲名与B站视频名可能不同（如《神女劈观·唤情》↔ 官方剧情PV「神女劈观」、《轻涟》↔ 官方剧情PV「轻涟」），逐条对应关系与 bvid 见 tools/_story_bili_curated.json，点击每行 B站图标可直接打开对应视频。</div>
   </div>
 
   <!-- 数据来源说明 -->
@@ -177,7 +178,7 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
     <div class="ds-grid">
       <div class="ds-item">
         <span class="ds-label">剧情音乐数据</span>
-        <span class="ds-value">网易云评论 · B站视频播放（逐条标题校验 + 音乐内容裁定）</span>
+        <span class="ds-value">网易云评论 · B站对应视频播放（官方同曲视频优先，逐首核对 bvid）</span>
       </div>
       <div class="ds-item">
         <span class="ds-label">版本热点事件</span>
@@ -185,7 +186,7 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
       </div>
       <div class="ds-item">
         <span class="ds-label">采集时间</span>
-        <span class="ds-value">2026年11月（网易云评论 11-04 · 红心 11-07/11-11/11-16 · B站播放 11-11）；2026-12-14 校正曲名（仅保留官方专辑曲目）并重写版本说明与注脚</span>
+        <span class="ds-value">2026年11月（网易云评论 11-04 · 红心 11-07/11-11/11-16 · B站播放 11-11）；2026-12-14 校正曲名（仅保留官方专辑曲目）并重写版本说明与注脚；2026-12-15 复核 13 首剧情曲的版本归属与 B站对应视频（官方同曲视频优先）</span>
       </div>
       <div class="ds-item">
         <span class="ds-label">分析方法</span>
@@ -198,11 +199,11 @@ window.globalImgFallback = function(img){try{if(img)img.style.display='none';}ca
 
 </div>
 
-<script src="js/data.js?v=20261214"></script>
+<script src="js/data.js?v=20261215a"></script>
 <script src="js/avatar-map.js?v=20261108g"></script>
 <script src="js/nav.js?v=20261108g"></script>
-<script src="js/story.js?v=20261214c"></script>
-<script src="js/page-shell.js?v=20261214a"></script>
+<script src="js/story.js?v=20261215a"></script>
+<script src="js/page-shell.js?v=20261215a"></script>
 <script src="js/page-hero.js?v=20261108g"></script>
 <script src="js/visual.js?v=20261214"></script>
 <script src="js/optimize.js?v=20261109b"></script>

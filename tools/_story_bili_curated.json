@@ -1,0 +1,129 @@
+{
+ "说明": "2026-12-15 剧情曲 B站对应视频逐首核对；播放量为 B站搜索接口 2026-12-15 快照值",
+ "口径": "官方账号（原神/HOYO-MiX）同曲视频（剧情PV/版本PV/OST宣传MV）优先，其次该曲原声投稿/试听/现场演奏；不采信翻唱、二创合集、攻略",
+ "tracks": {
+  "岩壑之崩": {
+   "ncmId": "1861578703",
+   "bvid": "BV1d8411a7na",
+   "title": "燃爆！圣彼得堡原神交响音乐会现场【若陀龙王主题曲 岩壑之崩】",
+   "author": "托利亞",
+   "play": 971929,
+   "type": "现场演奏",
+   "old": 4861
+  },
+  "神女劈观·唤情": {
+   "ncmId": "1910911958",
+   "bvid": "BV1kS4y1T7kK",
+   "title": "《原神》剧情PV-「神女劈观」",
+   "author": "原神",
+   "play": 38247824,
+   "type": "官方剧情PV",
+   "old": 513,
+   "note": "官方视频名省去副标题「·唤情」"
+  },
+  "哀息之茧": {
+   "ncmId": "1937114515",
+   "bvid": "BV1HN411C7Zq",
+   "title": "双语｜Chrysalis Suspirii 哀息之茧",
+   "author": "silomia",
+   "play": 7286,
+   "type": "原曲投稿",
+   "old": 41722,
+   "note": "旧值为钢琴独奏翻奏视频"
+  },
+  "和合大梦的曲调": {
+   "ncmId": "1992344596",
+   "bvid": "BV12V4y1U7Bt",
+   "title": "Melody of Brave Seeds 和合大梦的曲调",
+   "author": "silomia",
+   "play": 24805,
+   "type": "原曲投稿",
+   "old": 24805
+  },
+  "咏歌与凯旋": {
+   "ncmId": "2085833561",
+   "bvid": "BV1pF411U7mn",
+   "title": "「咏歌与凯旋」：《原神》枫丹篇OST宣传MV",
+   "author": "原神",
+   "play": 2338178,
+   "type": "官方OST MV",
+   "old": 2333386
+  },
+  "轻涟": {
+   "ncmId": "2100334024",
+   "bvid": "BV1Jg4y197YW",
+   "title": "《原神》剧情PV-「轻涟」",
+   "author": "原神",
+   "play": 21360857,
+   "type": "官方剧情PV",
+   "old": 74127,
+   "note": "旧值为英文翻唱"
+  },
+  "炽烈的还魂诗·众灵颂": {
+   "ncmId": "2635292784",
+   "bvid": "BV1xD1zY3EyD",
+   "title": "双语｜炽烈的还魂诗·众灵颂 Ode of Resurrection Doxology",
+   "author": "silomia",
+   "play": 2954,
+   "type": "原曲投稿",
+   "old": 2888
+  },
+  "捕风的归客": {
+   "ncmId": "3348530646",
+   "bvid": "BV1mpcezbE1i",
+   "title": "《原神》「空月之歌·变奏」版本PV：「捕风的归客」",
+   "author": "原神",
+   "play": 2672436,
+   "type": "官方版本PV",
+   "old": 2666249,
+   "note": "6.5 版本PV，非 3.0 专辑曲"
+  },
+  "无神怜爱的雪国": {
+   "ncmId": "3417762515",
+   "bvid": "BV1EpGA6uEDX",
+   "title": "《原神》7.0版本PV：「无神怜爱的雪国」",
+   "author": "原神",
+   "play": 4352739,
+   "type": "官方版本PV",
+   "old": 2462997,
+   "note": "7.0 版本PV，旧值为二创合集"
+  },
+  "银昼寒光": {
+   "ncmId": "3437730045",
+   "bvid": "BV16AaT6KEX3",
+   "title": "银昼寒光 A Day Filled With Frigid Light",
+   "author": "silomia",
+   "play": 2340,
+   "type": "原曲投稿",
+   "old": 2320
+  },
+  "黑雪鹄的夜梦": {
+   "ncmId": "3437729506",
+   "bvid": "BV1cAaT6TEXE",
+   "title": "黑雪鹄的夜梦 Dream of the Black Snow Swan",
+   "author": "silomia",
+   "play": 5115,
+   "type": "原曲投稿",
+   "old": 798
+  },
+  "琴弦呀，琴弦": {
+   "ncmId": "3437729507",
+   "bvid": "BV1vUe76AEvL",
+   "title": "《原神》至冬堡夜晚主题曲「琴弦呀，琴弦」百万级录音棚试听",
+   "author": "JLRS-jayfm",
+   "play": 930285,
+   "type": "原曲试听",
+   "old": 57539
+  },
+  "往冥府的安魂歌": {
+   "ncmId": "3438690348",
+   "bvid": "BV1yuY96rEL7",
+   "title": "《原神》7.1版本PV：「往冥府的安魂歌」",
+   "author": "原神",
+   "play": 3759385,
+   "type": "官方版本PV",
+   "old": 3726332,
+   "note": "7.1 版本PV，旧值非官方同曲视频"
+  }
+ }
+}

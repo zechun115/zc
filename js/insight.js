@@ -162,7 +162,7 @@ function renderExecutiveSummary() {
     const albumTrackTotal = (typeof ALBUMS !== 'undefined' ? ALBUMS : []).reduce((s, a) => s + ((a.tracks || []).length), 0);
     const albumCensusN = census.filter(t => t.album).length;
     const extraCensusN = census.length - albumCensusN;
-    lim.innerHTML = `分析局限：① 播放、收藏、弹幕虽来自同一支视频，但属于不同互动行为，不能换算为同一用户行为；② B站曲目播放量取搜索最相关视频，同专辑曲目可能共用同一支视频；③ 数据为 2026 年 11—12 月快照（网易云红心数为 2026-11 至 12 月客户端 UI 粗粒度标签：999+/1w+/10w+/100w+，&lt;1000 为精确值，统计取下限不估算精确值），无法据此推断长期趋势；④ 曲目样本按中文曲名去重后共 <strong>${census.length}</strong> 首：其中官方专辑收录 ${albumTrackTotal} 首、去重后 ${albumCensusN} 首${extraCensusN ? '，另有剧情曲与地区代表曲 ' + extraCensusN + ' 首' : '；剧情曲与地区代表曲均取自上述专辑，去重后无额外样本'}；仅计有真实接口数据的作品，存在收录偏差。`;
+    lim.innerHTML = `分析局限：① 播放、收藏、弹幕虽来自同一支视频，但属于不同互动行为，不能换算为同一用户行为；② B站曲目播放量取该曲对应视频（官方账号发布的剧情PV、版本PV、OST宣传MV优先，其次标题含曲名的原曲投稿），官方同曲视频可能覆盖多首曲目（如曲目与伴奏版）；③ 数据为 2026 年 11—12 月快照（网易云红心数为 2026-11 至 12 月客户端 UI 粗粒度标签：999+/1w+/10w+/100w+，&lt;1000 为精确值，统计取下限不估算精确值），无法据此推断长期趋势；④ 曲目样本按中文曲名去重后共 <strong>${census.length}</strong> 首：其中官方专辑收录 ${albumTrackTotal} 首、去重后 ${albumCensusN} 首${extraCensusN ? '，另有剧情曲与地区代表曲 ' + extraCensusN + ' 首' : '；剧情曲与地区代表曲均取自上述专辑，去重后无额外样本'}；仅计有真实接口数据的作品，存在收录偏差。`;
   }
 }
 
